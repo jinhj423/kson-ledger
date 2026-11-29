@@ -1,8 +1,8 @@
 """Score the collected data for parsing problems. Run: python tests/audit_data.py <data dir>
 
-  ① 한국 trade parsed=false        ② 수량은 있는데 단가 0 (px 없는 옛 기록은 따로 셈)
+  ① 한국 trade parsed=false        ② 수량은 있는데 단가 0 (px 없는 옛 기록, 원문도 단가가 빈 것은 따로 셈)
   ③ '단가 확인 필요' 플래그          ④ debug/ 견본 중 지금 파서로도 못 읽는 것
-  ⑤ runs.log 최근 24시간 실패·남은 대기   ⑥ 미국 단가 이상치인데 플래그 없는 것
+  ⑤ runs.log 최근 24시간 실패·남은 대기   ⑥ 미국 단가 이상치인데 플래그 없는 것 (원문 값 그대로인 것은 따로 셈)
 """
 import datetime as dt
 import glob
@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "collect"))
 from build import _key, price_flag  # noqa: E402
 from dart import parse_trade_rows  # noqa: E402
+from sec import parse_form4  # noqa: E402
 
 MAX_IDS = 20
 
@@ -37,6 +38,32 @@ def _no_price(e):
         if q and sum(x[2] for x in e["px"] if x[1] == side) < q - 0.5:
             return True
     return False
+
+
+def _raw(data, mk, eid):
+    """The saved original (debug/kr_<id>.xml, debug/us_<id>.txt) read by today's parser, as buyQ/sellQ/px; None if absent."""
+    p = os.path.join(data, "debug", f"{mk}_{eid}.{'xml' if mk == 'kr' else 'txt'}")
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        text = f.read()
+    try:
+        if mk == "us":
+            return parse_form4(text)
+        rows = [r for r in parse_trade_rows(text) if r["cat"] in ("buy", "sell") and r["stock"]]
+    except Exception:
+        return None
+    return {"buyQ": sum(r["qty"] for r in rows if r["cat"] == "buy"), "sellQ": sum(r["qty"] for r in rows if r["cat"] == "sell"),
+            "px": [[r["date"], r["cat"][0], r["qty"], r["price"]] for r in rows if r["qty"] and r["price"]]}
+
+
+def _split_raw(data, mk, ids, same):
+    """Split problem ids into (still open, confirmed from the original): `same(event_id, raw)` decides."""
+    open_, done = [], []
+    for eid in ids:
+        r = _raw(data, mk, eid)
+        (done if r is not None and same(eid, r) else open_).append(eid)
+    return open_, done
 
 
 def _us_odd(trades, flagged):
@@ -111,21 +138,28 @@ def audit(data):
             if not parse_trade_rows(f.read()):
                 debug.append(os.path.basename(p)[3:-4])
     runs, det = _runs(os.path.join(data, "runs.log"))
+    # ② whose original has no price either (cell empty / 0), ⑥ whose original says the same price: not misreads
+    zk, rk = _split_raw(data, "kr", [e["id"] for e in kt if "px" in e and _no_price(e)], lambda i, r: _no_price(r))
+    zu, ru = _split_raw(data, "us", [e["id"] for e in ut if "px" in e and _no_price(e)], lambda i, r: _no_price(r))
+    pxs = {e["id"]: e.get("px") for e in ut}
+    ou, ro = _split_raw(data, "us", _us_odd(ut, flag_us), lambda i, r: r["px"] == pxs[i])
     return {
         "kr_trades": len(kt), "us_trades": len(ut),
         "parsed": _res(e["id"] for e in kt if not e.get("parsed")),
-        "zero_kr": _res(e["id"] for e in kt if "px" in e and _no_price(e)),
+        "zero_kr": _res(zk), "raw_nopx_kr": _res(rk),
         "old_kr": _res(e["id"] for e in kt if "px" not in e),
-        "zero_us": _res(e["id"] for e in ut if "px" in e and _no_price(e)),
+        "zero_us": _res(zu), "raw_nopx_us": _res(ru),
         "flag_kr": _res(price_flag(kr)), "flag_us": _res(flag_us),
         "debug": _res(debug), "runs": runs, "runs_detail": det,
-        "us_odd": _res(_us_odd(ut, flag_us)),
+        "us_odd": _res(ou), "odd_raw": _res(ro),
     }
 
 
 ROWS = (("parsed", "① 한국 trade parsed=false"), ("zero_kr", "② 단가 0 (한국)"), ("zero_us", "② 단가 0 (미국)"),
+        ("raw_nopx_kr", "   원문도 단가 칸 비어 있음·0 (원문 확인, 한국)"), ("raw_nopx_us", "   원문도 단가 칸 비어 있음·0 (원문 확인, 미국)"),
         ("old_kr", "   옛 기록(px 없음, 한국)"), ("flag_kr", "③ 단가 확인 필요 (한국)"), ("flag_us", "③ 단가 확인 필요 (미국)"),
-        ("debug", "④ debug 견본 못 읽음"), ("runs", "⑤ 최근 24시간 실패+남은 대기"), ("us_odd", "⑥ 미국 이상치(플래그 없음)"))
+        ("debug", "④ debug 견본 못 읽음"), ("runs", "⑤ 최근 24시간 실패+남은 대기"), ("us_odd", "⑥ 미국 이상치(플래그 없음)"),
+        ("odd_raw", "   원문 값 그대로 (원문 확인, 미국)"))
 
 
 def main():

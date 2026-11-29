@@ -117,6 +117,30 @@ def resample_us(data, listing, fetch, log, limit=10):
         log(f"US: 원문 다시 받음 {acc}")
 
 
+def reread_us(data, store, log):
+    """Apply the current Form 4 parser to stored US trades whose original is in debug/us_<acc>.txt
+    (saved by resample_us), so a parser fix reaches reports read before it. Returns how many changed."""
+    raws = {os.path.basename(p)[3:-4]: p for p in glob.glob(os.path.join(data, "debug", "us_*.txt"))}
+    n = 0
+    for ev in store.prune_and_load() if raws else []:
+        if ev.get("t") != "trade" or ev["id"] not in raws:
+            continue
+        try:
+            with open(raws[ev["id"]], encoding="utf-8") as f:
+                info = sec.parse_form4(f.read())
+        except Exception:  # cut short or not a Form 4: leave the stored event as it is
+            continue
+        if not info or not info.pop("trade"):
+            continue
+        info.pop("codes", None)
+        new = dict(ev, **info)
+        if new != ev:
+            store.add(new)
+            n += 1
+            log(f"US: 원문으로 다시 읽음 {ev['id']}")
+    return n
+
+
 def prune_debug(data, keep=30):
     for pattern in ("kr_*.xml", "us_*.txt"):
         for old in sorted(glob.glob(os.path.join(data, "debug", pattern)))[:-keep]:
@@ -169,6 +193,8 @@ def main():
         s = sec.Sec(ua)
         resample_us(DATA, os.path.join(os.path.dirname(__file__), "resample.txt"),
                     lambda cik, acc: s.get(f"{sec.BASE}/Archives/edgar/data/{cik}/{acc}.txt"), log)
+    if reread_us(DATA, us, log):
+        us.flush()
     prune_debug(DATA)
     prune_seen(us_state, KEEP_DAYS["us"])
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS["us"])).isoformat()

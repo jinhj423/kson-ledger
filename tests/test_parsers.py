@@ -93,6 +93,70 @@ def test_form4():
     assert other["trade"] is False and other["co"] == "Halden Robotics Inc"
 
 
+# debug/us_0001193125-26-392060.txt (ZDGE, 2026-09-15): price cell is only <footnoteId id="F1"/>, F1 gives the price
+ZDGE_F1 = ("The shares of Class B common stock and the warrants to purchase Class B common stock were purchased under "
+           "the same agreement in a private offering (&quot;Private Placement&quot;) at a price of $2.93 per share of "
+           "Class B common stock and the purchaser received warrants to purchase 90% of the shares of Class B common "
+           "stock purchased. Each warrant has an exercise price of $3.22 per share, and will become exercisable")
+
+
+def _form4_fn(price_cell, note):
+    return (FORM4.replace("<transactionPricePerShare><value>24.5</value></transactionPricePerShare>",
+                          f"<transactionPricePerShare>{price_cell}</transactionPricePerShare>", 1)
+            .replace("</ownershipDocument>", f'<footnotes><footnote id="F1">{note}</footnote></footnotes></ownershipDocument>'))
+
+
+def test_form4_price_from_footnote():
+    ev = parse_form4(_form4_fn('<footnoteId id="F1"/>', ZDGE_F1))
+    assert ev["px"] == [["2026-11-12", "b", 10000.0, 2.93]] and abs(ev["buyAmt"] - 29300) < 1e-6, ev
+    # only a range (debug/us_0002039852-26-000130.txt TBBK), or 0 + weighted-average range (us_0001225208-26-008537.txt LMT)
+    tbbk = parse_form4(_form4_fn('<footnoteId id="F1"/>', "Shares were purchased at prices ranging from $46.61 to $46.85."))
+    lmt = parse_form4(_form4_fn('<value>0</value><footnoteId id="F1"/>',
+                                "The price reported in Column 4 is a weighted average price. These shares were sold in "
+                                "multiple transactions at prices ranging from $601.14 to $602.04, inclusive."))
+    for ev in (tbbk, lmt):
+        assert ev["buyQ"] == 10000 and ev["buyAmt"] == 0 and ev["px"] == [], ev
+    # a price in the cell wins over the note
+    assert parse_form4(_form4_fn('<value>24.5</value><footnoteId id="F1"/>', ZDGE_F1))["px"][0][3] == 24.5
+
+
+def test_reread_us_from_debug():
+    # stored 2026-09-15 with buyAmt 0; its original was saved to debug/us_<acc>.txt by resample_us
+    import json
+    import tempfile
+    import run
+    d = tempfile.mkdtemp()
+    acc = "0001193125-26-392060"
+    old = {"id": acc, "mk": "us", "t": "trade", "date": "2026-09-15", "url": "u", "tk": "HLDN", "co": "Halden Robotics Inc",
+           "cik": "1234567", "who": "Doe Jane", "role": "Chief Executive Officer", "buyQ": 10000.0, "buyAmt": 0.0,
+           "sellQ": 0.0, "sellAmt": 0.0, "tdate": "2026-11-12", "px": []}
+    same = dict(old, id="0002039852-26-000130")
+    os.makedirs(os.path.join(d, "events", "us"))
+    os.makedirs(os.path.join(d, "debug"))
+    with open(os.path.join(d, "events", "us", "2026-09-15.json"), "w") as f:
+        json.dump([old, same], f)
+    for a, note in ((acc, ZDGE_F1), (same["id"], "Shares were purchased at prices ranging from $46.61 to $46.85."),
+                    ("0001225208-26-008537", ZDGE_F1)):  # last one has no stored event
+        with open(os.path.join(d, "debug", f"us_{a}.txt"), "w") as f:
+            f.write(_form4_fn('<footnoteId id="F1"/>', note))
+    with open(os.path.join(d, "debug", "us_0000000000-26-000001.txt"), "w") as f:
+        f.write("<XML><broken")
+    old_data, run.DATA = run.DATA, d
+    try:
+        store, logs = run.Store("us"), []
+        assert run.reread_us(d, store, logs.append) == 1
+        store.flush()
+    finally:
+        run.DATA = old_data
+    with open(os.path.join(d, "events", "us", "2026-09-15.json")) as f:
+        evs = {e["id"]: e for e in json.load(f)}
+    new = evs[acc]
+    assert abs(new.pop("buyAmt") - 29300) < 1e-6 and new.pop("px") == [["2026-11-12", "b", 10000.0, 2.93]], new
+    assert new == {k: v for k, v in old.items() if k not in ("buyAmt", "px")}  # id, date, url, who ... kept
+    assert evs[same["id"]] == same and len(evs) == 2
+    assert logs == [f"US: 원문으로 다시 읽음 {acc}"], logs
+
+
 def test_format():
     assert to_num("(1,234)") == -1234 and to_num("-") == 0 and to_num("39,000원") == 39000
     assert iga("박O준") == "이" and iga("정O우") == "가" and iga("(주)누리온홀딩스") == "가"
@@ -270,7 +334,13 @@ def test_audit_data():
         us("a1", "ACME", 10), us("a2", "ACME", 11), us("a3", "ACME", 120),  # a3 flagged (10x off median)
         us("b1", "BETA", 5), us("b2", "BETA", 80),  # only one other report: not flagged, still odd
         us("c1", "CORE", 5, q=200, px=[["2026-11-20", "b", 100, 5], ["2026-11-20", "b", 100, 90]]),
-        us("z1", "ZERO", 0, px=[])])
+        us("z1", "ZERO", 0, px=[]), us("z2", "ZERO", 0, px=[]), us("z3", "ZERO", 0, px=[])])
+    # originals saved by resample: price cell empty in the filing itself (debug/kr_20261019000202.xml `(   )`,
+    # us_0002039852-26-000130.txt TBBK) vs. one the parser now reads (ZDGE note) vs. ⑥ value as filed (NZF $1,093)
+    put("debug/kr_k2.xml", DART_CODED.replace(">12,500<", ">(   )<"))
+    put("debug/us_z1.txt", _form4_fn('<footnoteId id="F1"/>', "Shares were purchased at prices ranging from $46.61 to $46.85."))
+    put("debug/us_z2.txt", _form4_fn('<footnoteId id="F1"/>', ZDGE_F1))
+    put("debug/us_b1.txt", FORM4.replace("2026-11-12", "2026-11-20").replace(">10000<", ">100<").replace(">24.5<", ">5<"))
     put("debug/kr_20261120000001.xml", DART_CODED)
     put("debug/kr_20261120000002.xml", "<TABLE><TR><TD>무엇</TD></TR></TABLE>")
     put("runs.log", "\n".join([
@@ -282,13 +352,13 @@ def test_audit_data():
     a = audit(d)
     assert a["kr_trades"] == 4
     assert a["parsed"] == (1, ["k1"])
-    assert a["zero_kr"] == (1, ["k2"]) and a["old_kr"][0] == 1
-    assert a["zero_us"] == (1, ["z1"])
+    assert a["zero_kr"] == (0, []) and a["raw_nopx_kr"] == (1, ["k2"]) and a["old_kr"][0] == 1
+    assert a["zero_us"] == (2, ["z2", "z3"]) and a["raw_nopx_us"] == (1, ["z1"])
     assert a["flag_us"] == (1, ["a3"]) and a["flag_kr"][0] == 0
     assert a["debug"] == (1, ["20261120000002"])
     assert a["runs"] == (3 + 1 + 7 + 5, ["20261120000009"]) and a["runs_detail"] == {
         "fail": 4, "403": 2, "wait_kr": 7, "wait_us": 5}
-    assert a["us_odd"] == (3, ["b1", "b2", "c1"]), a["us_odd"]
+    assert a["us_odd"] == (2, ["b2", "c1"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
 
 
 def _run_dart(state, docs, store, calls):
