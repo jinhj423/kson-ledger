@@ -94,6 +94,16 @@ def _f(x):
         return 0.0
 
 
+# "at a price of $2.93 per share" (debug/us_0001193125-26-392060.txt ZDGE); ranges and exercise prices do not match
+FN_PX = re.compile(r"\b(?:at an? (?:weighted[- ]average |average )?|purchase )price of \$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|,\d|\.\d| to \$)", re.I)
+
+
+def _note_price(cell, notes):
+    """Price cell left empty or 0 with a footnote: use the one price the note states, else 0."""
+    found = {_f(m.replace(",", "")) for fn in cell.findall("footnoteId") for m in FN_PX.findall(notes.get(fn.get("id"), ""))}
+    return found.pop() if len(found) == 1 else 0.0
+
+
 def _yes(x):
     return (x or "").strip().lower() in ("1", "true")
 
@@ -127,6 +137,7 @@ def parse_form4(txt):
     tdates = []
     pxs = []
     codes = set()
+    notes = {fn.get("id"): " ".join("".join(fn.itertext()).split()) for fn in root.findall("footnotes/footnote")}
     for t in root.findall("nonDerivativeTable/nonDerivativeTransaction") + root.findall("derivativeTable/derivativeTransaction"):
         code = (t.findtext("transactionCoding/transactionCode") or "").strip()
         codes.add(code)
@@ -134,6 +145,9 @@ def parse_form4(txt):
             continue
         sh = _f(t.findtext("transactionAmounts/transactionShares/value"))
         px = _f(t.findtext("transactionAmounts/transactionPricePerShare/value"))
+        cell = t.find("transactionAmounts/transactionPricePerShare")
+        if not px and cell is not None and code in ("P", "S"):
+            px = _note_price(cell, notes)
         if code == "P":
             buyQ += sh
             buyAmt += sh * px
