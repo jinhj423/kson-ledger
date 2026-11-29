@@ -95,7 +95,12 @@ def _f(x):
 
 
 # "at a price of $2.93 per share" (debug/us_0001193125-26-392060.txt ZDGE); ranges and exercise prices do not match
-FN_PX = re.compile(r"\b(?:at an? (?:weighted[- ]average |average )?|purchase )price of \$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|,\d|\.\d| to \$)", re.I)
+FN_PX = re.compile(r"(?:\b(?:at an? (?:weighted[- ]average |average )?|purchase )price of"
+                   # "combined public offering price for each share of common stock and accompanying ... Warrant is $2.90" (PYXS)
+                   r"|\boffering price for each share [^$.]{0,120}? is"
+                   # "aggregate cash consideration of $81,176, or $0.70 per share" (PARA)
+                   r"|\bconsideration of \$\s?\d[\d,]*(?:\.\d+)?,? or(?= \$[\d,.]+ per share))"
+                   r" \$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|,\d|\.\d| to \$)", re.I)
 
 
 def _note_price(cell, notes):
