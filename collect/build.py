@@ -127,7 +127,9 @@ def price_flag(evs):
     """Ids of trade reports whose unit price is implausible: 10x off the median of the same company's
     other reports (needs 2+ others), or (US) $1,000+/share on 100,000+ shares (e.g. a filing that typed
     the share count into the price box), or (US) $1,000+/share adding up to $1B+ in one report (e.g. a
-    total typed into the price box: SCHMID $1,731,429 x 60,000, SIMPPLE $162,219 x 62,894)."""
+    total typed into the price box: SCHMID $1,731,429 x 60,000, SIMPPLE $162,219 x 62,894).
+    The median rule spares a price that another person's report within 14 days backs (within 10x),
+    so a stock split (SanDisk 8-for-1, 2026-11-19) does not flag either side of it."""
     by_co = collections.defaultdict(list)
     bad = set()
     for e in evs:
@@ -140,14 +142,19 @@ def price_flag(evs):
             bad.add(e["id"])
         if e["mk"] == "us" and p >= 1000 and sum(q * px for _, _, q, px in pts) >= 1e9:
             bad.add(e["id"])
-        by_co[_key(e)].append((e["id"], p))
+        by_co[_key(e)].append((e["id"], p, dt.date.fromisoformat(e["date"][:10]), e.get("who", "")))
+
+    def off(a, b):
+        return a > 10 * b or a < b / 10
+
     for rows in by_co.values():
-        for i, (eid, p) in enumerate(rows):
-            others = sorted(x for j, (_, x) in enumerate(rows) if j != i)
+        for i, (eid, p, day, who) in enumerate(rows):
+            others = sorted(x for j, (_, x, _, _) in enumerate(rows) if j != i)
             if len(others) >= 2:
                 m = len(others) // 2
                 med = others[m] if len(others) % 2 else (others[m - 1] + others[m]) / 2
-                if p > 10 * med or p < med / 10:
+                if off(p, med) and not any(w != who and abs((d - day).days) <= 14 and not off(p, x)
+                                           for j, (_, x, d, w) in enumerate(rows) if j != i):
                     bad.add(eid)
     return bad
 

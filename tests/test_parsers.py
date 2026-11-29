@@ -118,6 +118,18 @@ def test_form4_price_from_footnote():
         assert ev["buyQ"] == 10000 and ev["buyAmt"] == 0 and ev["px"] == [], ev
     # a price in the cell wins over the note
     assert parse_form4(_form4_fn('<value>24.5</value><footnoteId id="F1"/>', ZDGE_F1))["px"][0][3] == 24.5
+    # two more wordings, original rows: debug/us_0000919574-26-006609.txt PYXS F2, us_0001493152-26-045031.txt PARA F1
+    pyxs = parse_form4(_form4_fn('<footnoteId id="F1"/>', "The combined public offering price for each share of common "
+                                 "stock and accompanying Common Stock Purchase Warrant is $2.90."))
+    para = parse_form4(_form4_fn('<footnoteId id="F1"/>', "On September 28, 2026, the Reporting Person purchased 115,965 "
+                                 "shares of the Issuer's Class B common stock directly from the Issuer for aggregate cash "
+                                 "consideration of $81,176, or $0.70 per share, pursuant to a subscription agreement."))
+    assert pyxs["px"] == [["2026-11-12", "b", 10000.0, 2.9]] and abs(pyxs["buyAmt"] - 29000) < 1e-6, pyxs
+    assert para["px"] == [["2026-11-12", "b", 10000.0, 0.7]] and abs(para["buyAmt"] - 7000) < 1e-6, para
+    # an exercise price or a total alone is not a share price
+    for note in ("Exercise price of $3.5, subject to adjustments as set forth in the Common Stock Purchase Warrant.",
+                 "The shares were sold for aggregate cash consideration of $81,176."):
+        assert parse_form4(_form4_fn('<footnoteId id="F1"/>', note))["buyAmt"] == 0, note
 
 
 def test_reread_us_from_debug():
@@ -237,6 +249,21 @@ def test_price_flag_and_filtered_rank():
     late = ev(13, "LATE", "Late Filer Inc", "이사", 100, 20, day="2026-11-25")
     late["px"][0][0] = "2023-04-03"  # filed years late but the price is fine: kept
     assert price_flag(shmd + [sppl, nvr, late]) == {"u10", "u11"}
+    # SanDisk 8-for-1 split (2026-11-19): two officers sold at $98.01 / $90.9904 on 11-23
+    # (0001242648-26-000055, -000059) against $1,158~$1,735 before; each is backed by another
+    # person's report within 14 days, so neither side of the split is flagged
+    sndk = [ev(20 + i, "SNDK", "Sandisk Corp", "이사", q, p, day=d) for i, (q, p, d) in enumerate(
+        ((14364, 1522.5874, "2026-09-16"), (1000, 1568.83, "2026-09-16"), (9604, 1568.9988, "2026-09-21"),
+         (600, 1734.94, "2026-10-02"), (600, 1158.26, "2026-11-03"), (1968, 98.01, "2026-11-24"),
+         (26016, 90.9904, "2026-11-24")))]
+    assert price_flag(sndk) == set()
+    # still flagged: a lone outlier (GPUS 0001214659-26-011803 $18 vs ~$0.18), or one backed only by the
+    # same person's own report, or by another person's report more than 14 days away
+    gpus = [ev(30 + i, "GPUS", "Hyperscale Data", "이사", 1000, p, day=d) for i, (p, d) in enumerate(
+        ((0.1826, "2026-09-15"), (0.1859, "2026-09-17"), (0.177, "2026-09-21"), (18.0, "2026-09-18"),
+         (17.5, "2026-09-18"), (18.2, "2026-10-20")))]
+    gpus[4]["who"] = gpus[3]["who"]
+    assert price_flag(gpus) == {"u33", "u34", "u35"}
 
     out = tempfile.mkdtemp()
     site = build_market("us", evs, out, "2026-11-13T18:00")
