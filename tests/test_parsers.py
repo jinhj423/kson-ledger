@@ -126,9 +126,31 @@ def test_form4_price_from_footnote():
                                  "consideration of $81,176, or $0.70 per share, pursuant to a subscription agreement."))
     assert pyxs["px"] == [["2026-11-12", "b", 10000.0, 2.9]] and abs(pyxs["buyAmt"] - 29000) < 1e-6, pyxs
     assert para["px"] == [["2026-11-12", "b", 10000.0, 0.7]] and abs(para["buyAmt"] - 7000) < 1e-6, para
-    # an exercise price or a total alone is not a share price
+    # three more wordings, original rows: debug/us_0001471294-26-000001.txt ADIG F1, us_0001213900-26-115071.txt BHAI F1
+    # (unit = 1 share + a right to 1/4 share), us_0001472375-26-000222.txt AASP F4 (unit = 1 share + 1 warrant)
+    for note, px in (("The weighted average purchase price is $9.43 per share. Shares were purchased at multiple prices "
+                      "ranging from $9.38 to $9.48 per share.", 9.43),
+                     ("Reflects the 225,000 Class A ordinary shares of the registrant that are included in the 225,000 "
+                      "private placement units of the registrant purchased by BHAV Partners II LLC (the \"Sponsor\"). Each "
+                      "private placement unit was purchased for $10.00 per unit and consists of one Class A ordinary share "
+                      "and one right to receive one-fourth (1/4) of one Class A ordinary share upon consummation of the "
+                      "registrant's initial business combination.", 10.0),
+                     ("The 300,000 shares of common stock and warrants to purchase 300,000 shares of common stock of the "
+                      "Issuer were sold as part of 300,000 units (each consisting of one share of common stock and one "
+                      "warrant to purchase one share of common stock) for a unit price of $5.00.", 5.0)):
+        ev = parse_form4(_form4_fn('<footnoteId id="F1"/>', note))
+        assert ev["px"] == [["2026-11-12", "b", 10000.0, px]], (note, ev)
+    # lots at several prices that add up to the row's shares (us_0001437749-26-030422.txt FDBC F1): weighted average
+    lots = "Purchased 98 shares at $55.6681 per share, 55 shares at $55.7542 per share and 97 shares at $55.5750 per share."
+    fdbc = parse_form4(_form4_fn('<footnoteId id="F1"/>', lots).replace("<value>10000</value>", "<value>250</value>", 1))
+    assert abs(fdbc["buyAmt"] - (98 * 55.6681 + 55 * 55.7542 + 97 * 55.5750)) < 1e-6 and fdbc["px"][0][2] == 250, fdbc
+    # an exercise price, a total alone, a note exchange, or lots that do not add up to the row are not a share price
     for note in ("Exercise price of $3.5, subject to adjustments as set forth in the Common Stock Purchase Warrant.",
-                 "The shares were sold for aggregate cash consideration of $81,176."):
+                 "The shares were sold for aggregate cash consideration of $81,176.",
+                 "Pursuant to the amendment, the entire outstanding principal balance of $1,000,000 was immediately "
+                 "exchanged for 200,000 shares of Common Stock and warrants to purchase 200,000 shares of Common Stock, "
+                 "based on the price and warrant coverage applicable to the offering discussed in footnote 4.",  # AASP F1
+                 lots):
         assert parse_form4(_form4_fn('<footnoteId id="F1"/>', note))["buyAmt"] == 0, note
 
 
@@ -318,17 +340,24 @@ def test_resample_saves_raw_once():
     assert calls == ["20261124000331"], calls
 
 
-def test_prune_debug_keeps_30():
+def test_prune_debug_keeps_100_and_listed():
     import tempfile
     import run
     d = tempfile.mkdtemp()
     os.makedirs(os.path.join(d, "debug"))
-    for i in range(32):
+    for i in range(102):
         open(os.path.join(d, "debug", f"kr_2026110100{i:04d}.xml"), "w").close()
-        open(os.path.join(d, "debug", f"us_0001-26-{i:06d}.txt"), "w").close()  # SEC originals keep their own 30
-    run.prune_debug(d)
+        open(os.path.join(d, "debug", f"us_0000000001-26-{i:06d}.txt"), "w").close()  # SEC originals keep their own 100
+    listing = os.path.join(d, "resample.txt")
+    with open(listing, "w", encoding="utf-8") as f:  # still in collect/resample.txt: never removed (else fetched again every run)
+        f.write("# 목록\n20261101000000 서울식품공업\n0000000001-26-000001 2011487 FBYD\n")
+    run.prune_debug(d, listing)
     left = sorted(os.listdir(os.path.join(d, "debug")))
-    assert len(left) == 60 and left[0] == "kr_20261101000002.xml" and left[30] == "us_0001-26-000002.txt", left
+    assert len(left) == 200 and left[:2] == ["kr_20261101000000.xml", "kr_20261101000003.xml"], left[:3]
+    assert left[100:102] == ["us_0000000001-26-000001.txt", "us_0000000001-26-000003.txt"], left[100:103]
+    run.prune_debug(d, os.path.join(d, "none.txt"), keep=99)  # no listing: keep the 99 newest names
+    left = sorted(os.listdir(os.path.join(d, "debug")))
+    assert len(left) == 198 and left[0] == "kr_20261101000003.xml" and left[99] == "us_0000000001-26-000003.txt", left[:2]
 
 
 def test_audit_data():

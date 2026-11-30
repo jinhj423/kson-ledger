@@ -141,9 +141,17 @@ def reread_us(data, store, log):
     return n
 
 
-def prune_debug(data, keep=30):
+def prune_debug(data, listing, keep=100):
+    """Keep the `keep` newest-named originals per market, never one still listed in `listing`
+    (collect/resample.txt), which would otherwise be fetched again on every run."""
+    listed = set()
+    if os.path.exists(listing):
+        with open(listing, encoding="utf-8") as f:
+            listed = set(re.findall(r"^[ \t]*(\d{14}|\d{10}-\d{2}-\d{6})\b", f.read(), re.M))
     for pattern in ("kr_*.xml", "us_*.txt"):
-        for old in sorted(glob.glob(os.path.join(data, "debug", pattern)))[:-keep]:
+        files = sorted(glob.glob(os.path.join(data, "debug", pattern)))
+        spare = [p for p in files if os.path.basename(p)[3:].rsplit(".", 1)[0] not in listed]
+        for old in spare[:max(0, len(files) - keep)]:
             os.remove(old)
 
 
@@ -195,7 +203,7 @@ def main():
                     lambda cik, acc: s.get(f"{sec.BASE}/Archives/edgar/data/{cik}/{acc}.txt"), log)
     if reread_us(DATA, us, log):
         us.flush()
-    prune_debug(DATA)
+    prune_debug(DATA, os.path.join(os.path.dirname(__file__), "resample.txt"))
     prune_seen(us_state, KEEP_DAYS["us"])
     cutoff = (dt.date.today() - dt.timedelta(days=KEEP_DAYS["us"])).isoformat()
     us_state["issuers"] = {k: v for k, v in us_state.get("issuers", {}).items() if v[1] >= cutoff}

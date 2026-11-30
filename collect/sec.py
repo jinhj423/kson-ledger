@@ -95,18 +95,31 @@ def _f(x):
 
 
 # "at a price of $2.93 per share" (debug/us_0001193125-26-392060.txt ZDGE); ranges and exercise prices do not match
-FN_PX = re.compile(r"(?:\b(?:at an? (?:weighted[- ]average |average )?|purchase )price of"
+FN_PX = re.compile(r"(?:\b(?:at an? (?:weighted[- ]average |average )?|purchase |for a unit )price of"
                    # "combined public offering price for each share of common stock and accompanying ... Warrant is $2.90" (PYXS)
                    r"|\boffering price for each share [^$.]{0,120}? is"
                    # "aggregate cash consideration of $81,176, or $0.70 per share" (PARA)
-                   r"|\bconsideration of \$\s?\d[\d,]*(?:\.\d+)?,? or(?= \$[\d,.]+ per share))"
+                   r"|\bconsideration of \$\s?\d[\d,]*(?:\.\d+)?,? or(?= \$[\d,.]+ per share)"
+                   # "The weighted average purchase price is $9.43 per share." (ADIG)
+                   r"|\b(?:weighted[- ]average|average) (?:purchase |sale )?price (?:per share )?is"
+                   # "Each private placement unit was purchased for $10.00 per unit" (BHAI)
+                   r"|\b(?:unit|share) was purchased for(?= \$[\d,.]+ per (?:unit|share)))"
                    r" \$\s?(\d[\d,]*(?:\.\d+)?)(?!\d|,\d|\.\d| to \$)", re.I)
+# "Purchased 98 shares at $55.6681 per share, 55 shares at $55.7542 per share and 97 shares at ..." (FDBC)
+FN_LOT = re.compile(r"\b(\d[\d,]*) shares at \$\s?(\d[\d,]*(?:\.\d+)?) per share", re.I)
 
 
-def _note_price(cell, notes):
-    """Price cell left empty or 0 with a footnote: use the one price the note states, else 0."""
-    found = {_f(m.replace(",", "")) for fn in cell.findall("footnoteId") for m in FN_PX.findall(notes.get(fn.get("id"), ""))}
-    return found.pop() if len(found) == 1 else 0.0
+def _note_price(cell, notes, shares):
+    """Price cell left empty or 0 with a footnote: use the one price the note states, or the weighted
+    average of lots ('N shares at $X per share') that add up to the row's shares, else 0."""
+    texts = [notes.get(fn.get("id"), "") for fn in cell.findall("footnoteId")]
+    found = {_f(m.replace(",", "")) for t in texts for m in FN_PX.findall(t)}
+    if len(found) == 1:
+        return found.pop()
+    lots = [(_f(q.replace(",", "")), _f(p.replace(",", ""))) for t in texts for q, p in FN_LOT.findall(t)]
+    if not found and shares and abs(sum(q for q, _ in lots) - shares) < 0.5:
+        return sum(q * p for q, p in lots) / shares
+    return 0.0
 
 
 def _yes(x):
@@ -152,7 +165,7 @@ def parse_form4(txt):
         px = _f(t.findtext("transactionAmounts/transactionPricePerShare/value"))
         cell = t.find("transactionAmounts/transactionPricePerShare")
         if not px and cell is not None and code in ("P", "S"):
-            px = _note_price(cell, notes)
+            px = _note_price(cell, notes, sh)
         if code == "P":
             buyQ += sh
             buyAmt += sh * px
