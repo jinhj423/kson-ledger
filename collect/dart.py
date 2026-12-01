@@ -109,6 +109,7 @@ CELL = re.compile(r"<(TE|TD|TU|TH)\b([^>]*)>(.*?)</\1>", re.S | re.I)
 SIGNED = re.compile(r"\((\+|-|－|＋)\)")
 CODE = re.compile(r'\b(?:AUNIT|ACODE)="([A-Z0-9_]+)"')
 AVAL = re.compile(r'\bAUNITVALUE="([^"]*)"')
+DOT_THOUSANDS = re.compile(r"^\d{1,3}\.\d{3}$")
 
 
 def _clean(s):
@@ -137,7 +138,7 @@ def parse_trade_rows(text):
     MDF_STK_CNT 증감, ACI_AMT2 단가). Older layouts without codes fall back to column order:
     보고사유 | 변동일 | 종류 | 변동 전 | 증감 | 변동 후 | 단가 | 비고
     """
-    out = []
+    out, dotted = [], []
     for row in ROW.findall(text):
         raw = CELL.findall(row)
         if len(raw) < 7:
@@ -179,6 +180,12 @@ def parse_trade_rows(text):
             "price": price,
             "cat": cat,
         })
+        dotted.append(bool(DOT_THOUSANDS.match(price_s.strip())))
+    # '1.442' with no comma is 1,442원 typed with a period (20261111000333), when another row backs it (within 10x)
+    for r, d in zip(out, dotted):
+        k = float(round(r["price"] * 1000))
+        if d and any(not dd and o["price"] and k / 10 <= o["price"] <= k * 10 for o, dd in zip(out, dotted)):
+            r["price"] = k
     return out
 
 
@@ -216,6 +223,15 @@ def build_trade(d, item, seen_at, debug):
     rows = parse_trade_rows(unzip_text(raw)) if raw else []
     if raw and not rows and len(debug) < 3:
         debug.append((item["rcept_no"], unzip_text(raw)[:60000]))
+    ev.update(trade_fields(rows, ev["date"]))
+    if raw is None:  # not published yet (DART 014) right after filing: collect() reads it again later
+        ev["_noraw"] = True
+    return ev
+
+
+def trade_fields(rows, report_date):
+    """Amounts of a trade event from its '세부변동내역' rows (build_trade, and run.reread_kr from debug/)."""
+    ev = {}
     b = [r for r in rows if r["cat"] == "buy" and r["stock"]]
     s = [r for r in rows if r["cat"] == "sell" and r["stock"]]
     ev["buyQ"] = sum(r["qty"] for r in b)
@@ -223,12 +239,10 @@ def build_trade(d, item, seen_at, debug):
     ev["sellQ"] = sum(r["qty"] for r in s)
     ev["sellAmt"] = sum(r["qty"] * r["price"] for r in s)
     # per-row trade date and unit price, for the company price chart
-    ev["px"] = [[r["date"] if len(r["date"]) == 8 else ev["date"], r["cat"][0], r["qty"], r["price"]]
+    ev["px"] = [[r["date"] if len(r["date"]) == 8 else report_date, r["cat"][0], r["qty"], r["price"]]
                 for r in b + s if r["qty"] and r["price"]]
     ev["other"] = sorted({r["reason"] for r in rows if r["cat"] == "other"})
     ev["parsed"] = bool(rows)
-    if raw is None:  # not published yet (DART 014) right after filing: collect() reads it again later
-        ev["_noraw"] = True
     return ev
 
 

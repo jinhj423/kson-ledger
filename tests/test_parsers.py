@@ -81,6 +81,85 @@ def test_dart_coded():
     assert rows[1]["cat"] == "buy" and rows[1]["qty"] == 3000 and rows[1]["price"] == 12500 and rows[1]["date"] == "20261112"
 
 
+# debug/kr_20261111000333.xml (서울식품공업, 2026-11-11): second row's price typed with a period as the
+# thousands separator ("1.442" for 1,442원; first row 1,360원)
+SEOUL_ROWS = """<TBODY>
+<TR ACOPY="Y" ADELETE="N" HEIGHT="30">
+<TU ALIGN="CENTER" AUNIT="RPT_RSN" AUNITVALUE="01" ENG="Acquisition in exchange(+)">장내매수(+)</TU>
+<TU ALIGN="CENTER" AUNIT="MDF_DM" AUNITVALUE="20261109">2026년 11월 09일</TU>
+<TU ALIGN="CENTER" AUNIT="STR_KND" AUNITVALUE="1" ENG="Common stock">보통주</TU>
+<TE ALIGN="RIGHT" ACODE="BFR_STK_CNT">1,262,878</TE>
+<TE ALIGN="RIGHT" ACODE="MDF_STK_CNT">2,484</TE>
+<TE ALIGN="RIGHT" ACODE="AFR_STK_CNT">1,265,362</TE>
+<TE ALIGN="RIGHT" ACODE="ACI_AMT2">1,360</TE>
+<TE ALIGN="CENTER" ACODE="RMK">-</TE>
+<TU ALIGN="CENTER" AUNIT="TRD_PLN_RD" AUNITVALUE="-">-</TU>
+</TR>
+<TR ACOPY="Y" ADELETE="Y" HEIGHT="30">
+<TU ALIGN="CENTER" AUNIT="RPT_RSN" AUNITVALUE="01" ENG="Acquisition in exchange(+)">장내매수(+)</TU>
+<TU ALIGN="CENTER" AUNIT="MDF_DM" AUNITVALUE="20261111">2026년 11월 11일</TU>
+<TU ALIGN="CENTER" AUNIT="STR_KND" AUNITVALUE="1" ENG="Common stock">보통주</TU>
+<TE ALIGN="RIGHT" ACODE="BFR_STK_CNT">1,265,362</TE>
+<TE ALIGN="RIGHT" ACODE="MDF_STK_CNT">38,252</TE>
+<TE ALIGN="RIGHT" ACODE="AFR_STK_CNT">1,303,614</TE>
+<TE ALIGN="RIGHT" ACODE="ACI_AMT2">1.442</TE>
+<TE ALIGN="CENTER" ACODE="RMK">-</TE>
+<TU ALIGN="CENTER" AUNIT="TRD_PLN_RD" AUNITVALUE="-">-</TU>
+</TR>
+</TBODY>"""
+
+
+def test_dart_period_as_thousands():
+    rows = parse_trade_rows(SEOUL_ROWS)
+    assert [(r["qty"], r["price"]) for r in rows] == [(2484, 1360), (38252, 1442)], rows
+    # only when another row of the same report backs the thousands reading (within 10x)
+    one = SEOUL_ROWS.split("</TR>", 1)[1]
+    assert [r["price"] for r in parse_trade_rows(one)] == [1.442]
+    far = SEOUL_ROWS.replace(">1,360<", ">136,000<")
+    assert [r["price"] for r in parse_trade_rows(far)] == [136000, 1.442]
+    # a real decimal (weighted average) or a comma-grouped price is read as written
+    for cell, want in (("1,442.5", 1442.5), ("1.44", 1.44), ("1.4425", 1.4425)):
+        assert parse_trade_rows(SEOUL_ROWS.replace(">1.442<", f">{cell}<"))[1]["price"] == want, cell
+
+
+def test_reread_kr_from_debug():
+    # stored 2026-11-11 (before 'px' existed) with the 1.442 price; its original is debug/kr_<no>.xml
+    import json
+    import tempfile
+    import run
+    d = tempfile.mkdtemp()
+    no = "20261111000333"
+    old = {"id": no, "mk": "kr", "t": "trade", "date": "2026-11-11", "seen": "2026-11-15T18:06", "code": "004410",
+           "co": "서울식품공업", "corp": "00130879", "cls": "코스피", "who": "서인호", "role": "대표이사", "rate": 3.29,
+           "rateChg": 0.11, "buyQ": 40736.0, "buyAmt": 3433399.384, "sellQ": 0, "sellAmt": 0, "other": [], "parsed": True}
+    blank = dict(old, id="20261110000379", buyQ=0, buyAmt=0, px=[])
+    broken = dict(blank, id="20261112000595")
+    os.makedirs(os.path.join(d, "events", "kr"))
+    os.makedirs(os.path.join(d, "debug"))
+    with open(os.path.join(d, "events", "kr", "2026-11-11.json"), "w") as f:
+        json.dump([old, blank, broken], f)
+    with open(os.path.join(d, "debug", f"kr_{broken['id']}.xml"), "wb") as f:
+        f.write(b"<TR>\xff\xfe cut short")  # not UTF-8: skipped, the run goes on
+    for n, text in ((no, SEOUL_ROWS), (blank["id"], "<P>no table</P>"), ("20261019000202", SEOUL_ROWS)):
+        with open(os.path.join(d, "debug", f"kr_{n}.xml"), "w", encoding="utf-8") as f:
+            f.write(text)  # last one has no stored event
+    old_data, run.DATA = run.DATA, d
+    try:
+        store, logs = run.Store("kr"), []
+        assert run.reread_kr(d, store, logs.append) == 1
+        store.flush()
+    finally:
+        run.DATA = old_data
+    with open(os.path.join(d, "events", "kr", "2026-11-11.json"), encoding="utf-8") as f:
+        evs = {e["id"]: e for e in json.load(f)}
+    new = evs[no]
+    assert new.pop("buyAmt") == 2484 * 1360 + 38252 * 1442
+    assert new.pop("px") == [["20261109", "b", 2484.0, 1360.0], ["20261111", "b", 38252.0, 1442.0]], new
+    assert new == {k: v for k, v in old.items() if k != "buyAmt"}  # who, role, rate, seen ... kept
+    assert evs[blank["id"]] == blank and evs[broken["id"]] == broken and len(evs) == 3
+    assert logs == [f"KR: 원문으로 다시 읽음 {no}"], logs
+
+
 def test_form4():
     ev = parse_form4(FORM4)
     assert ev["tk"] == "HLDN" and ev["cik"] == "1234567"

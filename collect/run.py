@@ -141,6 +141,29 @@ def reread_us(data, store, log):
     return n
 
 
+def reread_kr(data, store, log):
+    """KR side of reread_us(): stored trades whose original is in debug/kr_<no>.xml get their amounts from
+    the current '세부변동내역' parser (who, role, rate ... kept). Originals with no rows are left alone."""
+    raws = {os.path.basename(p)[3:-4]: p for p in glob.glob(os.path.join(data, "debug", "kr_*.xml"))}
+    n = 0
+    for ev in store.prune_and_load() if raws else []:
+        if ev.get("t") != "trade" or ev["id"] not in raws:
+            continue
+        try:
+            with open(raws[ev["id"]], encoding="utf-8") as f:
+                rows = dart.parse_trade_rows(f.read())
+        except Exception:  # unreadable sample: leave the stored event as it is
+            continue
+        if not rows:
+            continue
+        new = dict(ev, **dart.trade_fields(rows, ev["date"]))
+        if new != ev:
+            store.add(new)
+            n += 1
+            log(f"KR: 원문으로 다시 읽음 {ev['id']}")
+    return n
+
+
 def prune_debug(data, listing, keep=100):
     """Keep the `keep` newest-named originals per market, never one still listed in `listing`
     (collect/resample.txt), which would otherwise be fetched again on every run."""
@@ -188,6 +211,8 @@ def main():
         resample(DATA, os.path.join(os.path.dirname(__file__), "resample.txt"),
                  lambda no: get(dart.API + "document.xml?" + urllib.parse.urlencode(
                      {"crtfc_key": key, "rcept_no": no}), timeout=30, tries=1), log)
+    if reread_kr(DATA, kr, log):
+        kr.flush()
 
     us_state = load_json(os.path.join(DATA, "state", "us.json"), {})
     us = Store("us")
