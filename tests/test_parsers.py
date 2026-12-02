@@ -350,6 +350,11 @@ def test_price_flag_and_filtered_rank():
     late = ev(13, "LATE", "Late Filer Inc", "이사", 100, 20, day="2026-11-25")
     late["px"][0][0] = "2023-04-03"  # filed years late but the price is fine: kept
     assert price_flag(shmd + [sppl, nvr, late]) == {"u10", "u11"}
+    # a report already flagged above is no yardstick for the others: with SHMD's third report (director buy
+    # 63,689 @ $1.81, 0001881975-26-000005) the median of "others" averaged in $1,731,429 and flagged
+    # both the $1.81 buy and the $4.51 sale (0002125667-26-000004, the price the original states)
+    shmd.append(ev(14, "SHMD", "SCHMID Group N.V.", "이사", 63689, 1.81, day="2026-11-30"))
+    assert price_flag(shmd) == {"u10"}
     # SanDisk 8-for-1 split (2026-11-19): two officers sold at $98.01 / $90.9904 on 11-23
     # (0001242648-26-000055, -000059) against $1,158~$1,735 before; each is backed by another
     # person's report within 14 days, so neither side of the split is flagged
@@ -365,6 +370,24 @@ def test_price_flag_and_filtered_rank():
          (17.5, "2026-09-18"), (18.2, "2026-10-20")))]
     gpus[4]["who"] = gpus[3]["who"]
     assert price_flag(gpus) == {"u33", "u34", "u35"}
+    # rows of one report on the same side, within 14 days, 10x apart: flagged even when the company has no
+    # other report to compare with. LOOP 0001733547-26-000004 bought 15,893,835 @ $203 and 596,165 @ $0.203
+    # on 2026-11-25 ($3.2B); 바이오인프라 20261012000115 10,000 @ 6,723,919원 (10-08) and 500 @ 321,838원 (10-12)
+    loop = ev(40, "LOOP", "Loop Industries, Inc.", "이사", 16490000, 0)
+    loop["px"] = [["2026-11-25", "b", 15893835.0, 203.0], ["2026-11-25", "b", 596165.0, 0.203]]
+    bio = {"id": "k1", "mk": "kr", "t": "trade", "date": "2026-10-12", "code": "199730", "co": "바이오인프라",
+           "who": "전희철", "buyQ": 10500, "buyAmt": 67400109000, "sellQ": 0, "sellAmt": 0,
+           "px": [["20261008", "b", 10000.0, 6723919.0], ["20261012", "b", 500.0, 321838.0]]}
+    # kept: a late report whose price fell 50x over months but never 10x within 14 days (VISM
+    # 0001654954-26-009239, 2022-11 $0.4505 -> 2023-06 $0.0087), and 보통주/우선주 rows in one report
+    # under 10x apart (아모레퍼시픽 20261006000216: 146,700원 and 46,593원 on 09-17)
+    vism = ev(41, "VISM", "VISIUM TECHNOLOGIES", "CFO", 1, 1)
+    vism["px"] = [["2022-11-18", "b", 1000.0, 0.4505], ["2022-12-06", "b", 1100.0, 0.205],
+                  ["2023-04-14", "b", 200.0, 0.1379], ["2023-06-21", "b", 25000.0, 0.013], ["2023-06-29", "b", 7500.0, 0.0087]]
+    amore = dict(bio, id="k2", code="090430", co="아모레퍼시픽",
+                 px=[["20260917", "b", 41923.0, 146700.0], ["20260917", "b", 1664.0, 46593.0], ["20260922", "s", 2835.0, 142790.0]])
+    assert price_flag([loop, vism]) == {"u40"}
+    assert price_flag([bio, amore]) == {"k1"}
 
     out = tempfile.mkdtemp()
     site = build_market("us", evs, out, "2026-11-13T18:00")
@@ -468,7 +491,8 @@ def test_audit_data():
     put("events/us/2026-11-20.json", [
         us("a1", "ACME", 10), us("a2", "ACME", 11), us("a3", "ACME", 120),  # a3 flagged (10x off median)
         us("b1", "BETA", 5), us("b2", "BETA", 80),  # only one other report: not flagged, still odd
-        us("c1", "CORE", 5, q=200, px=[["2026-11-20", "b", 100, 5], ["2026-11-20", "b", 100, 90]]),
+        us("c1", "CORE", 5, q=200, px=[["2026-11-20", "b", 100, 5], ["2026-11-20", "b", 100, 90]]),  # flagged (rows 10x)
+        us("d1", "DELT", 5), us("d2", "DELT", 0, q=200, px=[["2026-11-20", "b", 100, 200], ["2026-11-20", "b", 100, 0.2]]),
         us("z1", "ZERO", 0, px=[]), us("z2", "ZERO", 0, px=[]), us("z3", "ZERO", 0, px=[])])
     # originals saved by resample: price cell empty in the filing itself (debug/kr_20261019000202.xml `(   )`,
     # us_0002039852-26-000130.txt TBBK) vs. one the parser now reads (ZDGE note) vs. ⑥ value as filed (NZF $1,093)
@@ -476,6 +500,8 @@ def test_audit_data():
     put("debug/us_z1.txt", _form4_fn('<footnoteId id="F1"/>', "Shares were purchased at prices ranging from $46.61 to $46.85."))
     put("debug/us_z2.txt", _form4_fn('<footnoteId id="F1"/>', ZDGE_F1))
     put("debug/us_b1.txt", FORM4.replace("2026-11-12", "2026-11-20").replace(">10000<", ">100<").replace(">24.5<", ">5<"))
+    # ③ flagged and the original says the same price (filer typed it: SPPL 0001493152-26-050230 $270,711.87)
+    put("debug/us_a3.txt", FORM4.replace("2026-11-12", "2026-11-20").replace(">10000<", ">100<").replace(">24.5<", ">120<"))
     put("debug/kr_20261120000001.xml", DART_CODED)
     put("debug/kr_20261120000002.xml", "<TABLE><TR><TD>무엇</TD></TR></TABLE>")
     put("runs.log", "\n".join([
@@ -489,11 +515,13 @@ def test_audit_data():
     assert a["parsed"] == (1, ["k1"])
     assert a["zero_kr"] == (0, []) and a["raw_nopx_kr"] == (1, ["k2"]) and a["old_kr"][0] == 1
     assert a["zero_us"] == (2, ["z2", "z3"]) and a["raw_nopx_us"] == (1, ["z1"])
-    assert a["flag_us"] == (1, ["a3"]) and a["flag_kr"][0] == 0
+    assert a["flag_us"] == (2, ["c1", "d2"]) and a["flag_raw_us"] == (1, ["a3"]), (a["flag_us"], a.get("flag_raw_us"))
+    assert a["flag_kr"][0] == 0 and a["flag_raw_kr"][0] == 0
     assert a["debug"] == (1, ["20261120000002"])
     assert a["runs"] == (3 + 1 + 7 + 5, ["20261120000009"]) and a["runs_detail"] == {
         "fail": 4, "403": 2, "wait_kr": 7, "wait_us": 5}
-    assert a["us_odd"] == (2, ["b2", "c1"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
+    # d1 is not odd: its only sibling d2 is flagged, so it is no yardstick
+    assert a["us_odd"] == (1, ["b2"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
 
 
 def _run_dart(state, docs, store, calls):
