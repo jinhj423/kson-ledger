@@ -1,0 +1,214 @@
+<SEC-DOCUMENT>0001213900-26-106950.txt : 20261005
+<SEC-HEADER>0001213900-26-106950.hdr.sgml : 20261005
+<ACCEPTANCE-DATETIME>20261005211228
+ACCESSION NUMBER:		0001213900-26-106950
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20260915
+FILED AS OF DATE:		20261005
+DATE AS OF CHANGE:		20261005
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			AZURE ENERGY, LLC
+		CENTRAL INDEX KEY:			0002158212
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-41405
+		FILM NUMBER:		261442152
+
+	BUSINESS ADDRESS:	
+		STREET 1:		2459 WILKINSON BOULEVARD
+		STREET 2:		SUITE 120-C
+		CITY:			CHARLOTTE
+		STATE:			NC
+		ZIP:			28208
+		BUSINESS PHONE:		704 610 6736
+
+	MAIL ADDRESS:	
+		STREET 1:		2459 WILKINSON BOULEVARD
+		STREET 2:		SUITE 120-C
+		CITY:			CHARLOTTE
+		STATE:			NC
+		ZIP:			28208
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Algorhythm Holdings, Inc.
+		CENTRAL INDEX KEY:			0000923601
+		STANDARD INDUSTRIAL CLASSIFICATION:	SERVICES-COMPUTER INTEGRATED SYSTEMS DESIGN [7373]
+		ORGANIZATION NAME:           	06 Technology
+		EIN:				953795478
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		6301 NW 5TH WAY, STE 2900
+		CITY:			FORT LAUDERDALE
+		STATE:			FL
+		ZIP:			33309
+		BUSINESS PHONE:		(954) 596-1000
+
+	MAIL ADDRESS:	
+		STREET 1:		6301 NW 5TH WAY, STE 2900
+		CITY:			FORT LAUDERDALE
+		STATE:			FL
+		ZIP:			33309
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	SINGING MACHINE CO INC
+		DATE OF NAME CHANGE:	19940523
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>marketforms-74104.xml
+<DESCRIPTION>PRIMARY DOCUMENT
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-09-15</periodOfReport>
+
+    <issuer>
+        <issuerCik>0000923601</issuerCik>
+        <issuerName>Algorhythm Holdings, Inc.</issuerName>
+        <issuerTradingSymbol>RIME</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002158212</rptOwnerCik>
+            <rptOwnerName>AZURE ENERGY, LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>2459 WILKINSON BOULEVARD</rptOwnerStreet1>
+            <rptOwnerStreet2>SUITE 120-C</rptOwnerStreet2>
+            <rptOwnerCity>CHARLOTTE</rptOwnerCity>
+            <rptOwnerState>NC</rptOwnerState>
+            <rptOwnerZipCode>28208</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+            <officerTitle></officerTitle>
+            <otherText></otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-09-15</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+                <footnoteId id="F1"/>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>4076312</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F2"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>4076312</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Series B Preferred Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-09-15</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+                <footnoteId id="F1"/>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>22038</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F2"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>22036</value>
+                    <footnoteId id="F3"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable></derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">On September 15, 2026, Issuer, through its wholly owned subsidiary Azure Holdings, LLC, an NV limited liability company (&quot;Buyer&quot;), entered into an Asset Purchase Agreement (the &quot;APA&quot;) with Azure Energy, LLC, a DE LLC (&quot;Seller&quot;), pursuant to which Buyer acquired from Seller substantially all of the assets (the &quot;Purchased Assets&quot;) of Seller. The aggregate purchase price for the Purchased Assets consisted entirely of securities of Issuer equal in value to $23,000,000, comprised of: (a) 4,076,312 shares of common stock of Issuer, and (b) 22,038 shares of Series B Preferred Stock of Issuer.</footnote>
+        <footnote id="F2">Not applicable. See footnote 1.</footnote>
+        <footnote id="F3">The Series B preferred stock is convertible into shares of Issuer's common stock upon stockholder approval.</footnote>
+    </footnotes>
+
+    <remarks></remarks>
+
+    <ownerSignature>
+        <signatureName>/s/ Andrew L. Thompson, Managing Member</signatureName>
+        <signatureDate>2026-10-05</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>
