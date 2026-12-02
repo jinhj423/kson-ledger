@@ -123,11 +123,29 @@ def _avg_px(ev):
     return (sum(x[2] * x[3] for x in pts) / q, pts) if q else (0, pts)
 
 
+def _day(d):
+    """Trade date of a px row ('20261008' or '2026-10-08'), None if unreadable."""
+    d = f"{d[:4]}-{d[4:6]}-{d[6:8]}" if len(d) == 8 and "-" not in d else d[:10]
+    try:
+        return dt.date.fromisoformat(d)
+    except ValueError:
+        return None
+
+
+def _rows_apart(pts):
+    """Two rows of one report on the same side, traded within 14 days, 10x apart in price
+    (LOOP $203 next to $0.203 on the same day). A slide over months (late reports) is not caught."""
+    rows = [(k, _day(d), p) for d, k, _, p in pts]
+    return any(k1 == k2 and d1 and d2 and abs((d2 - d1).days) <= 14 and (p1 > 10 * p2 or p2 > 10 * p1)
+               for i, (k1, d1, p1) in enumerate(rows) for k2, d2, p2 in rows[i + 1:])
+
+
 def price_flag(evs):
-    """Ids of trade reports whose unit price is implausible: 10x off the median of the same company's
-    other reports (needs 2+ others), or (US) $1,000+/share on 100,000+ shares (e.g. a filing that typed
-    the share count into the price box), or (US) $1,000+/share adding up to $1B+ in one report (e.g. a
-    total typed into the price box: SCHMID $1,731,429 x 60,000, SIMPPLE $162,219 x 62,894).
+    """Ids of trade reports whose unit price is implausible: two rows of the report 10x apart within
+    14 days (same side), or (US) $1,000+/share on 100,000+ shares (e.g. a filing that typed the share
+    count into the price box), or (US) $1,000+/share adding up to $1B+ in one report (e.g. a total typed
+    into the price box: SCHMID $1,731,429 x 60,000, SIMPPLE $162,219 x 62,894), or 10x off the median
+    of the same company's other reports not flagged by those rules (needs 2+ others).
     The median rule spares a price that another person's report within 14 days backs (within 10x),
     so a stock split (SanDisk 8-for-1, 2026-11-19) does not flag either side of it."""
     by_co = collections.defaultdict(list)
@@ -142,12 +160,16 @@ def price_flag(evs):
             bad.add(e["id"])
         if e["mk"] == "us" and p >= 1000 and sum(q * px for _, _, q, px in pts) >= 1e9:
             bad.add(e["id"])
+        if _rows_apart(pts):
+            bad.add(e["id"])
         by_co[_key(e)].append((e["id"], p, dt.date.fromisoformat(e["date"][:10]), e.get("who", "")))
 
     def off(a, b):
         return a > 10 * b or a < b / 10
 
+    own = set(bad)  # flagged on its own: no yardstick for the company's other reports
     for rows in by_co.values():
+        rows = [r for r in rows if r[0] not in own]
         for i, (eid, p, day, who) in enumerate(rows):
             others = sorted(x for j, (_, x, _, _) in enumerate(rows) if j != i)
             if len(others) >= 2:
