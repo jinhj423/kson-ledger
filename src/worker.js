@@ -1,5 +1,4 @@
 import EVENTS from './events.json';
-import { check, wake } from './cron.js';
 import { company, feed, home, notFound, pop, rank, search, textPage } from './pages.js';
 
 const HTML = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' };
@@ -31,9 +30,6 @@ export default {
     const p = url.pathname;
     const e = { ...env, ORIGIN: url.origin };
 
-    if (p === '/api/cron-check') {
-      return new Response(JSON.stringify(await check(env)), { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
-    }
     if (p.length > 1 && !p.endsWith('/') && !p.includes('.')) {
       return Response.redirect(`${url.origin}${p}/${url.search}`, 301);
     }
@@ -71,9 +67,5 @@ export default {
       return new Response(`User-agent: *\nAllow: /\nDisallow: /x/\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { 'content-type': 'text/plain' } });
     }
     return page(notFound(e), 404);
-  },
-
-  async scheduled(controller, env, ctx) {
-    ctx.waitUntil(wake(env, controller.scheduledTime).then((r) => console.log(JSON.stringify(r))));
   },
 };
