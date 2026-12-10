@@ -225,6 +225,11 @@ def test_form4_price_from_footnote():
                                 "ASP Investco, ASP SOLV Aggregator and New ASP, respectively, at a sale price of $26.30 per "
                                 "share of Class A common stock.").replace(">P<", ">S<"))
     assert mwh["px"] == [["2026-11-12", "s", 10000.0, 26.3]] and abs(mwh["sellAmt"] - 263000) < 1e-6, mwh
+    # two more sale wordings, original rows: debug/us_0001193125-26-485389.txt MWH F4, us_0001493152-26-055943.txt CANG F1
+    for note, px in (("Represents the sale price of $26.30 per share of Class A common stock.", 26.3),
+                     ("The price was $1.118068.", 1.118068)):
+        ev = parse_form4(_form4_fn('<footnoteId id="F1"/>', note).replace(">P<", ">S<"))
+        assert ev["px"] == [["2026-11-12", "s", 10000.0, px]], (note, ev)
     # lots at several prices that add up to the row's shares (us_0001437749-26-030422.txt FDBC F1): weighted average
     lots = "Purchased 98 shares at $55.6681 per share, 55 shares at $55.7542 per share and 97 shares at $55.5750 per share."
     fdbc = parse_form4(_form4_fn('<footnoteId id="F1"/>', lots).replace("<value>10000</value>", "<value>250</value>", 1))
