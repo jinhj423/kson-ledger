@@ -230,6 +230,15 @@ def test_form4_price_from_footnote():
                      ("The price was $1.118068.", 1.118068)):
         ev = parse_form4(_form4_fn('<footnoteId id="F1"/>', note).replace(">P<", ">S<"))
         assert ev["px"] == [["2026-11-12", "s", 10000.0, px]], (note, ev)
+    # SPAC private placement units, price cell F1+F2 (debug/us_0001104659-26-135962.txt FBLL): $10.00 per unit, not the total
+    fbll_f2 = ("The private placement units were purchased pursuant to a Private Placement Units Purchase Agreement, dated "
+               "December 3, 2026, by and between the Sponsor and the Issuer, at $10.00 per unit for an aggregate purchase "
+               "price of $1,212,440.")
+    fbll = parse_form4(_form4_fn('<footnoteId id="F1"/><footnoteId id="F2"/>', "Represents private placement units, with "
+                                 "each unit consisting of one Class A ordinary share and one warrant, with each warrant "
+                                 "entitling the holder thereof to purchase one Class A ordinary share for $11.50 per share, "
+                                 "subject to adjustment.").replace("</footnotes>", f'<footnote id="F2">{fbll_f2}</footnote></footnotes>'))
+    assert fbll["px"] == [["2026-11-12", "b", 10000.0, 10.0]] and abs(fbll["buyAmt"] - 100000) < 1e-6, fbll
     # lots at several prices that add up to the row's shares (us_0001437749-26-030422.txt FDBC F1): weighted average
     lots = "Purchased 98 shares at $55.6681 per share, 55 shares at $55.7542 per share and 97 shares at $55.5750 per share."
     fdbc = parse_form4(_form4_fn('<footnoteId id="F1"/>', lots).replace("<value>10000</value>", "<value>250</value>", 1))
@@ -237,6 +246,8 @@ def test_form4_price_from_footnote():
     # an exercise price, a total alone, a note exchange, or lots that do not add up to the row are not a share price
     for note in ("Exercise price of $3.5, subject to adjustments as set forth in the Common Stock Purchase Warrant.",
                  "The shares were sold for aggregate cash consideration of $81,176.",
+                 "The units were purchased for an aggregate purchase price of $1,212,440.",  # FBLL F2 total alone
+                 "600 MN8 Common Units (valued at $0.913060 per unit)",  # us_0001753926-26-002327.txt: a valuation
                  "Pursuant to the amendment, the entire outstanding principal balance of $1,000,000 was immediately "
                  "exchanged for 200,000 shares of Common Stock and warrants to purchase 200,000 shares of Common Stock, "
                  "based on the price and warrant coverage applicable to the offering discussed in footnote 4.",  # AASP F1
