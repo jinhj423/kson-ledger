@@ -97,7 +97,10 @@ def _f(x):
 # "at a price of $2.93 per share" (debug/us_0001193125-26-392060.txt ZDGE); ranges and exercise prices do not match
 # "at a sale price of $26.30 per share of Class A common stock" (MWH)
 # "Represents the sale price of $26.30 per share" (MWH), "The price was $1.118068." (CANG)
-FN_PX = re.compile(r"(?:\b(?:(?:at an?|represents the) (?:weighted[- ]average |average )?(?:sale )?|purchase |for a unit )price of"
+# "aggregate purchase price of $1,212,440" is a total; "at $10.00 per unit for an aggregate ..." is the price (FBLL)
+FN_PX = re.compile(r"(?:\b(?:(?:at an?|represents the) (?:weighted[- ]average |average )?(?:sale )?"
+                   r"|(?<!aggregate )(?<!total )purchase |for a unit )price of"
+                   r"|(?<!valued )\bat(?= \$[\d,.]+ per unit\b)"
                    r"|\bthe price was"
                    # "combined public offering price for each share of common stock and accompanying ... Warrant is $2.90" (PYXS)
                    r"|\boffering price for each share [^$.]{0,120}? is"
