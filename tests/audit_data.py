@@ -1,7 +1,7 @@
 """Score the collected data for parsing problems. Run: python tests/audit_data.py <data dir>
 
   ① 한국 trade parsed=false        ② 수량은 있는데 단가 0 (px 없는 옛 기록, 원문도 단가가 빈 것은 따로 셈)
-  ③ '단가 확인 필요' 플래그 (원문도 그 값인 것은 따로 셈)   ④ debug/ 견본 중 지금 파서로도 못 읽는 것
+  ③ '단가 확인 필요' 플래그 (원문 단가 칸도 그 값인 것은 따로 셈, 각주에서 읽은 단가는 원문 확인 아님)   ④ debug/ 견본 중 지금 파서로도 못 읽는 것
   ⑤ runs.log 최근 24시간 실패·남은 대기   ⑥ 미국 단가 이상치인데 플래그 없는 것 (원문 값 그대로인 것은 따로 셈)
 """
 import datetime as dt
@@ -49,7 +49,10 @@ def _raw(data, mk, eid):
         text = f.read()
     try:
         if mk == "us":
-            return parse_form4(text)
+            r = parse_form4(text)
+            if r:  # price read from a footnote (cell empty/0) is our reading, not the filer's number (FBLL, PR #11)
+                r["note"] = r["px"] != parse_form4(re.sub(r"<footnotes>.*</footnotes>", "", text, flags=re.S))["px"]
+            return r
         rows = [r for r in parse_trade_rows(text) if r["cat"] in ("buy", "sell") and r["stock"]]
     except Exception:
         return None
@@ -142,10 +145,10 @@ def audit(data):
     zk, rk = _split_raw(data, "kr", [e["id"] for e in kt if "px" in e and _no_price(e)], lambda i, r: _no_price(r))
     zu, ru = _split_raw(data, "us", [e["id"] for e in ut if "px" in e and _no_price(e)], lambda i, r: _no_price(r))
     pxs = {e["id"]: e.get("px") for e in kt + ut}
-    ou, ro = _split_raw(data, "us", _us_odd(ut, flag_us), lambda i, r: r["px"] == pxs[i])
+    ou, ro = _split_raw(data, "us", _us_odd(ut, flag_us), lambda i, r: r["px"] == pxs[i] and not r["note"])
     # ③ whose original says the same price: the filer typed it, the flag is right (not a misread)
     fk, fkr = _split_raw(data, "kr", price_flag(kr), lambda i, r: r["px"] == pxs.get(i))
-    fu, fur = _split_raw(data, "us", flag_us, lambda i, r: r["px"] == pxs.get(i))
+    fu, fur = _split_raw(data, "us", flag_us, lambda i, r: r["px"] == pxs.get(i) and not r["note"])
     return {
         "kr_trades": len(kt), "us_trades": len(ut),
         "parsed": _res(e["id"] for e in kt if not e.get("parsed")),
