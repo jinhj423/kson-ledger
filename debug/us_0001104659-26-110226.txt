@@ -1,0 +1,207 @@
+<SEC-DOCUMENT>0001104659-26-110226.txt : 20260924
+<SEC-HEADER>0001104659-26-110226.hdr.sgml : 20260924
+<ACCEPTANCE-DATETIME>20260924082907
+ACCESSION NUMBER:		0001104659-26-110226
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20260923
+FILED AS OF DATE:		20260924
+DATE AS OF CHANGE:		20260924
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Li Bin (William)
+		CENTRAL INDEX KEY:			0002115037
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-38527
+		FILM NUMBER:		261402217
+
+	MAIL ADDRESS:	
+		ADDRESS IS A NON US LOCATION: 	YES
+		STREET 1:		BUILDING 19, NO. 1355 CAOBAO ROAD
+		STREET 2:		MINHANG DISTRICT
+		CITY:			SHANGHAI
+		PROVINCE COUNTRY:   	F4
+		ZIP:			00000
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Uxin Ltd
+		CENTRAL INDEX KEY:			0001729173
+		STANDARD INDUSTRIAL CLASSIFICATION:	SERVICES-BUSINESS SERVICES, NEC [7389]
+		ORGANIZATION NAME:           	07 Trade & Services
+		EIN:				000000000
+		STATE OF INCORPORATION:			E9
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		ADDRESS IS A NON US LOCATION: 	YES
+		STREET 1:		2-5/F, TOWER E, LSHM CENTER
+		STREET 2:		NO.8 GUANGSHUN S AVENUE, CHAOYANG DISTRI
+		CITY:			BEIJING
+		PROVINCE COUNTRY:   	F4
+		ZIP:			100102
+		BUSINESS PHONE:		861056312700
+
+	MAIL ADDRESS:	
+		ADDRESS IS A NON US LOCATION: 	YES
+		STREET 1:		2-5/F, TOWER E, LSHM CENTER
+		STREET 2:		NO.8 GUANGSHUN S AVENUE, CHAOYANG DISTRI
+		CITY:			BEIJING
+		PROVINCE COUNTRY:   	F4
+		ZIP:			100102
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>tm2626079-1_4seq1.xml
+<DESCRIPTION>OWNERSHIP DOCUMENT
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-09-23</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001729173</issuerCik>
+        <issuerName>Uxin Ltd</issuerName>
+        <issuerTradingSymbol>UXIN</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002115037</rptOwnerCik>
+            <rptOwnerName>Li Bin (William)</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>true</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>BUILDING 19,</rptOwnerStreet1>
+            <rptOwnerStreet2>NO. 1355, CAOBAO ROAD, MINHANG DISTRICT</rptOwnerStreet2>
+            <rptOwnerCity>SHANGHAI</rptOwnerCity>
+            <rptOwnerNonUSStateTerritory></rptOwnerNonUSStateTerritory>
+            <rptOwnerCountry>F4</rptOwnerCountry>
+            <rptOwnerZipCode>200233</rptOwnerZipCode>
+            <rptOwnerStateDescription>CHINA</rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>1</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle></officerTitle>
+            <otherText></otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Class A ordinary shares</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-09-23</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>104931794</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0.0095</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>13115578738</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>By Abundant Grace Investment Limited</value>
+                    <footnoteId id="F1"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+        <nonDerivativeHolding>
+            <securityTitle>
+                <value>Class A ordinary shares</value>
+            </securityTitle>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>17030073</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>By FAME DRAGON GLOBAL LIMITED</value>
+                    <footnoteId id="F2"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeHolding>
+        <nonDerivativeHolding>
+            <securityTitle>
+                <value>Class A ordinary shares</value>
+            </securityTitle>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>216138329</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>By Abundant Glory Investment L.P.</value>
+                    <footnoteId id="F3"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeHolding>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Abundant Grace Investment Limited (&quot;Grace&quot;) holds a total of 18,317,745,804 Class A ordinary shares of the issuer. Grace is 71.5% held by NBNW Investment Limited (&quot;NBNW&quot;), and 28.2% held collectively by Eve One Fund II L.P. and EVE ONE FUND II (PARALLEL) L.P. (together, the &quot;Funds&quot;). Nio Capital II LLC (&quot;Nio Capital II&quot;) holds 1% partnership interest in each of the Funds. As the general partner of the Funds, Nio Capital II may be deemed a beneficial owner of the issuer's securities beneficially owned by the Funds. Nio Capital II hereby disclaims beneficial ownership of any such securities for purposes of Section 16 of the '34 Act or otherwise, except to the extent of its pecuniary interest. The reporting person indirectly controls NBNW, and holds 35% equity interest in Nio Capital II.</footnote>
+        <footnote id="F2">FAME DRAGON GLOBAL LIMITED (&quot;Fame&quot;) is 99% owned by the Funds collectively. Nio Capital II holds 1% partnership interest in each of the Funds. As the general partner of the Funds, Nio Capital II may be deemed a beneficial owner of the issuer's securities beneficially owned by the Funds. Nio Capital II hereby disclaims beneficial ownership of any such securities for purposes of Section 16 of the '34 Act or otherwise, except to the extent of its pecuniary interest The reporting person holds 35% equity interest in Nio Capital II.</footnote>
+        <footnote id="F3">Nio Capital II is the general partner of Abundant Glory Investment L.P. (&quot;Glory&quot;). The reporting person holds 35% equity interest in Nio Capital II.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/ Bin Li</signatureName>
+        <signatureDate>2026-09-24</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>
