@@ -515,7 +515,14 @@ def test_audit_data():
         us("b1", "BETA", 5), us("b2", "BETA", 80),  # only one other report: not flagged, still odd
         us("c1", "CORE", 5, q=200, px=[["2026-11-20", "b", 100, 5], ["2026-11-20", "b", 100, 90]]),  # flagged (rows 10x)
         us("d1", "DELT", 5), us("d2", "DELT", 0, q=200, px=[["2026-11-20", "b", 100, 200], ["2026-11-20", "b", 100, 0.2]]),
-        us("z1", "ZERO", 0, px=[]), us("z2", "ZERO", 0, px=[]), us("z3", "ZERO", 0, px=[])])
+        us("z1", "ZERO", 0, px=[]), us("z2", "ZERO", 0, px=[]), us("z3", "ZERO", 0, px=[]),
+        us("e1", "EPSI", 10), us("e2", "EPSI", 11), us("e3", "EPSI", 120),  # e3 flagged, like a3
+        us("g1", "GAMA", 5), us("g2", "GAMA", 80)])  # odd, like b1/b2
+    # e3, g1: the price is our reading of a footnote (cell empty), not the filer's number -> not confirmed (FBLL 135962 was
+    # counted "원문 값 그대로" at 1,212,440 until the note was read right, PR #11)
+    for i, p in (("e3", "120.00"), ("g1", "5.00")):
+        put(f"debug/us_{i}.txt", _form4_fn('<footnoteId id="F1"/>', f"The shares were purchased at a price of ${p} per share.")
+            .replace("2026-11-12", "2026-11-20").replace(">10000<", ">100<"))
     # originals saved by resample: price cell empty in the filing itself (debug/kr_20261019000202.xml `(   )`,
     # us_0002039852-26-000130.txt TBBK) vs. one the parser now reads (ZDGE note) vs. ⑥ value as filed (NZF $1,093)
     put("debug/kr_k2.xml", DART_CODED.replace(">12,500<", ">(   )<"))
@@ -537,13 +544,13 @@ def test_audit_data():
     assert a["parsed"] == (1, ["k1"])
     assert a["zero_kr"] == (0, []) and a["raw_nopx_kr"] == (1, ["k2"]) and a["old_kr"][0] == 1
     assert a["zero_us"] == (2, ["z2", "z3"]) and a["raw_nopx_us"] == (1, ["z1"])
-    assert a["flag_us"] == (2, ["c1", "d2"]) and a["flag_raw_us"] == (1, ["a3"]), (a["flag_us"], a.get("flag_raw_us"))
+    assert a["flag_us"] == (3, ["c1", "d2", "e3"]) and a["flag_raw_us"] == (1, ["a3"]), (a["flag_us"], a.get("flag_raw_us"))
     assert a["flag_kr"][0] == 0 and a["flag_raw_kr"][0] == 0
     assert a["debug"] == (1, ["20261120000002"])
     assert a["runs"] == (3 + 1 + 7 + 5, ["20261120000009"]) and a["runs_detail"] == {
         "fail": 4, "403": 2, "wait_kr": 7, "wait_us": 5}
     # d1 is not odd: its only sibling d2 is flagged, so it is no yardstick
-    assert a["us_odd"] == (1, ["b2"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
+    assert a["us_odd"] == (3, ["b2", "g1", "g2"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
 
 
 def _run_dart(state, docs, store, calls):
