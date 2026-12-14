@@ -194,6 +194,26 @@ def _clean_role(s):
     return "" if s in ("-", "") else s
 
 
+HOLDER = re.compile(r'<T[EU]\b[^>]*\b(?:ACODE|AUNIT)="(STF_PSM|MAIN_SH|AFR_UN_RT|MDF_UN_RT)"[^>]*>(.*?)</T[EU]>', re.S)
+
+
+def parse_holder(text):
+    """Role and holding (%) from the report's own cells (직위명 STF_PSM, 주요주주 MAIN_SH, 보고 후 비율 AFR_UN_RT,
+    증감 MDF_UN_RT): the values elestock gives, for reports elestock does not list yet (20261110000379)."""
+    by = {}
+    for code, body in HOLDER.findall(text or ""):
+        by.setdefault(code, _clean(body))
+    if "AFR_UN_RT" not in by:
+        return {}
+    role = _clean_role(by.get("STF_PSM")) or ("주요주주" if _clean_role(by.get("MAIN_SH")) else "")
+    return {"role": role, "rate": to_num(by["AFR_UN_RT"]), "rateChg": to_num(by.get("MDF_UN_RT"))}
+
+
+def no_holder(e):
+    """Stored with no role and no holding: elestock did not list the report when it was read."""
+    return not e.get("role") and not e.get("rate") and not e.get("rateChg")
+
+
 def _date(rcept_dt):
     return f"{rcept_dt[:4]}-{rcept_dt[4:6]}-{rcept_dt[6:8]}"
 
@@ -220,9 +240,12 @@ def build_trade(d, item, seen_at, debug):
     ev["rate"] = to_num(e.get("sp_stock_lmp_rate"))
     ev["rateChg"] = to_num(e.get("sp_stock_lmp_irds_rate"))
     raw = d.call("document.xml", rcept_no=item["rcept_no"])
-    rows = parse_trade_rows(unzip_text(raw)) if raw else []
+    text = unzip_text(raw) if raw else ""
+    rows = parse_trade_rows(text) if raw else []
     if raw and not rows and len(debug) < 3:
-        debug.append((item["rcept_no"], unzip_text(raw)[:60000]))
+        debug.append((item["rcept_no"], text[:60000]))
+    if not e:  # not in elestock yet: the same values from the report itself
+        ev.update(parse_holder(text))
     ev.update(trade_fields(rows, ev["date"]))
     if raw is None:  # not published yet (DART 014) right after filing: collect() reads it again later
         ev["_noraw"] = True
@@ -246,17 +269,18 @@ def trade_fields(rows, report_date):
     return ev
 
 
-def requeue_unparsed(state, events):
-    """Once: stored trade reports that were never read (document not ready, or an older parser) -> retry list."""
-    if state.get("requeued"):
+def requeue_unparsed(state, events, flag="requeued", want=lambda e: e.get("parsed") is False):
+    """Once per `flag`: stored trade reports that were never read (document not ready, or an older parser;
+    with no_holder: elestock did not list them yet) -> retry list."""
+    if state.get(flag):
         return 0
-    state["requeued"] = 1
+    state[flag] = 1
     cls = {v: k for k, v in LISTED.items()}
     retry = state.setdefault("retry", [])
     have = {r["rcept_no"] for r in retry}
     n = 0
     for e in events:
-        if e.get("t") == "trade" and e.get("parsed") is False and e["id"] not in have:
+        if e.get("t") == "trade" and want(e) and e["id"] not in have:
             retry.append({"rcept_no": e["id"], "rcept_dt": e["date"].replace("-", ""), "corp_code": e.get("corp", ""),
                           "corp_name": e.get("co", ""), "stock_code": e.get("code", ""),
                           "corp_cls": cls.get(e.get("cls"), ""), "flr_nm": e.get("who", ""),
