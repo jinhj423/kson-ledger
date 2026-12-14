@@ -1,6 +1,6 @@
 {
   "note": "홈 순매수 차트 아래 이벤트 점. kr·us는 그 시장 차트에 찍을 날짜(한국은 KST, 미국은 현지 날짜). 숫자는 공개 출처 두 곳으로 확인한 것만. 문장은 새로 쓰고 기사 문장을 옮기지 않는다. cat: 금리·지표·시장. imp: 3 큰 점, 2 작은 점.",
-  "updated": "2026-11-27",
+  "updated": "2026-12-15",
   "items": [
     {
       "kr": "2026-10-29",
@@ -68,6 +68,18 @@
       "src": [
         { "t": "뉴스1", "u": "https://www.news1.kr/economy/trend/6366779" },
         { "t": "한국금융신문", "u": "https://www.fntimes.com/html/view.php?ud=202611261110132637179ad43907_18" }
+      ]
+    },
+    {
+      "kr": "2026-12-10",
+      "us": "2026-12-09",
+      "cat": "금리",
+      "imp": 3,
+      "t": "FOMC 0.25%p 인상",
+      "x": "연준이 기준금리 목표 범위를 0.25%p 올려 4.00~4.25%로 정했어요.",
+      "src": [
+        { "t": "미국 연준 FOMC 성명", "u": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" },
+        { "t": "BIS 정책금리", "u": "https://data.bis.org/topics/CBPOL" }
       ]
     }
   ]
