@@ -632,6 +632,75 @@ def test_requeue_stored_unparsed_once():
     assert [r["rcept_no"] for r in state["retry"]] == ["20261110000270"]
 
 
+# debug/kr_20261110000379.xml (인지디스플레 · 유텍솔루션): elestock did not list it, stored role '' / rate 0 on 11-15.
+# '보고자에 관한 사항' and holding cells, attributes trimmed. Same cells as elestock in the other 21 debug/kr_ samples.
+HOLDER_10PCT = """<TU AUNIT="STF_RYN" AUNITVALUE="98">-</TU><TD>직위명</TD><TE ACODE="STF_PSM">-</TE>
+<TD>주요주주</TD><TU AUNIT="MAIN_SH" AUNITVALUE="1">10%이상주주</TU>
+<TE ACODE="AFR_UN_CNT"> 1,149,845</TE><TE ACODE="AFR_UN_RT">13.1</TE>
+<TE ACODE="MDF_UN_CNT">-4,599,384</TE><TE ACODE="MDF_UN_RT">0.00</TE>"""
+# debug/kr_20261118000322.xml (elestock: 전 무, 0.03, -0.01)
+HOLDER_OFFICER = """<TE ACODE="STF_PSM">전 무</TE><TU AUNIT="MAIN_SH" AUNITVALUE="4">-</TU>
+<TE ACODE="AFR_UN_RT">0.03</TE><TE ACODE="MDF_UN_RT">-0.01</TE>"""
+
+
+def test_trade_holder_from_document_when_elestock_lacks_it():
+    import dart
+    assert dart.parse_holder(HOLDER_10PCT) == {"role": "주요주주", "rate": 13.1, "rateChg": 0.0}
+    assert dart.parse_holder(HOLDER_OFFICER) == {"role": "전 무", "rate": 0.03, "rateChg": -0.01}
+    assert dart.parse_holder(DART_CODED) == {}  # no holder cells: elestock's values stay
+    item = {"rcept_no": "20261110000379", "rcept_dt": "20261110", "corp_code": "01234567", "corp_name": "인지디스플레",
+            "stock_code": "037330", "corp_cls": "K", "flr_nm": "유텍솔루션", "_k": "trade"}
+    state = {"backfilled": True, "deep": dart.DEPTH, "seen": {}, "pending": [item]}
+    store = {}
+    _run_dart(state, {"20261110000379": _zip(HOLDER_10PCT + DART_CODED)}, store, [])  # stand-in elestock: no rows
+    ev = store["20261110000379"]
+    assert (ev["role"], ev["rate"], ev["rateChg"]) == ("주요주주", 13.1, 0.0) and ev["parsed"], ev
+
+
+def test_requeue_stored_without_holder_once():
+    # stored with no role and no holding (elestock did not list them yet): read once more; 상무 0.00% is real, kept
+    import dart
+    evs = [{"id": "20261110000379", "t": "trade", "date": "2026-11-10", "seen": "2026-11-15T18:06", "code": "037330",
+            "co": "인지디스플레", "corp": "01234567", "cls": "코스닥", "who": "유텍솔루션", "role": "", "rate": 0.0,
+            "rateChg": 0.0, "parsed": True},
+           {"id": "20261116000767", "t": "trade", "date": "2026-11-16", "role": "상무", "rate": 0.0, "rateChg": 0.0},
+           {"id": "20261116000741", "t": "major", "date": "2026-11-16", "rate": 0.0}]
+    state = {"backfilled": True, "deep": dart.DEPTH, "seen": {}, "pending": [], "requeued": 1}
+    assert dart.requeue_unparsed(state, evs, "requeued_holder", dart.no_holder) == 1
+    assert dart.requeue_unparsed(state, evs, "requeued_holder", dart.no_holder) == 0  # once only
+    store = {}
+    _run_dart(state, {"20261110000379": _zip(HOLDER_10PCT + DART_CODED)}, store, [])
+    ev = store["20261110000379"]
+    assert (ev["role"], ev["rate"], ev["who"], ev["seen"]) == ("주요주주", 13.1, "유텍솔루션", "2026-11-15T18:06"), ev
+    assert state["retry"] == []
+
+
+def test_run_requeues_stored_kr_once_each():
+    # run.main (DART key runs): data branch state already has 'requeued' (11-17), so only the no-holder pass runs now
+    import json
+    import tempfile
+    import run
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "events", "kr"))
+    evs = [{"id": "20261110000379", "t": "trade", "date": "2026-11-10", "role": "", "rate": 0.0, "rateChg": 0.0,
+            "parsed": True}, {"id": "20261110000380", "t": "trade", "date": "2026-11-10", "role": "대표이사", "rate": 3.29,
+                              "parsed": False}]
+    with open(os.path.join(d, "events", "kr", "2026-11-10.json"), "w") as f:
+        json.dump(evs, f)
+    old_data, run.DATA = run.DATA, d
+    try:
+        state, logs = {"requeued": 1}, []
+        run.requeue_kr(state, run.Store("kr"), logs.append)
+        assert [r["rcept_no"] for r in state["retry"]] == ["20261110000379"] and state["requeued_holder"] == 1
+        run.requeue_kr(state, run.Store("kr"), logs.append)  # once only
+        assert len(state["retry"]) == 1 and len(logs) == 1 and "1건" in logs[0], logs
+        fresh = {}
+        run.requeue_kr(fresh, run.Store("kr"), logs.append)
+        assert sorted(r["rcept_no"] for r in fresh["retry"]) == ["20261110000379", "20261110000380"]
+    finally:
+        run.DATA = old_data
+
+
 def test_resample_us_saves_form4_once():
     # SEC originals for 단가 0 / 이상치 reports, e.g. 0001225208-26-008537 LMT (filer CIK 936468)
     import tempfile

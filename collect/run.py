@@ -184,6 +184,16 @@ def prune_seen(state, keep_days):
     state["seen"] = {k: v for k, v in seen.items() if (v or "").replace("-", "") >= cutoff}
 
 
+def requeue_kr(state, store, log):
+    """Once each: stored KR trades never read, and those stored with no role/holding -> dart's retry list."""
+    if not state.get("requeued"):
+        n = dart.requeue_unparsed(state, store.prune_and_load())
+        log(f"KR: 저장된 못 읽은 보고 {n}건을 원문 다시 읽기 목록에 넣음")
+    if not state.get("requeued_holder"):
+        n = dart.requeue_unparsed(state, store.prune_and_load(), "requeued_holder", dart.no_holder)
+        log(f"KR: 직위·지분율 없이 저장된 보고 {n}건을 다시 읽기 목록에 넣음")
+
+
 def main():
     budget = float(os.environ.get("MAX_SECONDS", "780"))
     t0 = time.time()
@@ -191,9 +201,8 @@ def main():
 
     kr_state = load_json(os.path.join(DATA, "state", "kr.json"), {})
     kr = Store("kr")
-    if os.environ.get("DART_API_KEY") and not kr_state.get("requeued"):
-        n = dart.requeue_unparsed(kr_state, kr.prune_and_load())
-        log(f"KR: 저장된 못 읽은 보고 {n}건을 원문 다시 읽기 목록에 넣음")
+    if os.environ.get("DART_API_KEY"):
+        requeue_kr(kr_state, kr, log)
     try:
         debug = dart.collect(kr_state, kr.add, budget * 0.5, log)
     except Exception as e:  # keep what we have and still publish
