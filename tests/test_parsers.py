@@ -600,10 +600,52 @@ def test_trade_retried_when_document_not_ready():
     assert ev["parsed"] is True and ev["buyQ"] == 3000 and ev["buyAmt"] == 3000 * 12500, ev
     assert ev["seen"] == first["seen"] and ev["date"] == "2026-11-27"
     assert [r["rcept_no"] for r in state["retry"]] == ["20261127000411"]
-    for _ in range(dart.RETRY + 3):  # never published: dropped after RETRY more reads
+    for _ in range(dart.RETRY + 3):  # still not out after RETRY more reads: waits an hour (all runs here are seconds apart)
         _run_dart(state, docs, store, calls)
-    assert state["retry"] == [] and calls.count("document.xml") == 2 + 1 + dart.RETRY
+    assert [r["rcept_no"] for r in state["retry"]] == ["20261127000411"] and calls.count("document.xml") == 2 + 1 + dart.RETRY
     assert store["20261127000411"] is kept  # still no document: the stored event is left as it was
+
+
+def test_trade_retried_hourly_after_quick_reads():
+    # 20261215000418 바이오스마트 (seen 12-15 17:10) and 3 more: DART published no document.xml 18:01-19:32 that evening,
+    # so after RETRY reads 10 minutes apart they left the retry list and stayed parsed=false. Now: once an hour, 3 days.
+    import datetime as dt
+    import dart
+    from common import KST
+    clock = [dt.datetime(2026, 12, 15, 17, 10, tzinfo=KST)]
+    old_now, dart.now_kst = dart.now_kst, lambda: clock[0]
+    try:
+        item = {"rcept_no": "20261215000418", "rcept_dt": "20261215", "corp_code": "00240857", "corp_name": "바이오스마트",
+                "stock_code": "038460", "corp_cls": "K", "flr_nm": "박혜린", "_k": "trade"}
+        never = dict(item, rcept_no="20261215000447", corp_code="00155531", corp_name="풍산홀딩스", flr_nm="박우동")
+        state = {"backfilled": True, "deep": dart.DEPTH, "seen": {}, "pending": [item, never]}
+        docs, store, calls = {}, {}, []
+
+        def tick(minutes=10):
+            clock[0] += dt.timedelta(minutes=minutes)
+            _run_dart(state, docs, store, calls)
+        _run_dart(state, docs, store, calls)
+        for _ in range(dart.RETRY):
+            tick()
+        n = calls.count("document.xml")
+        assert n == 2 + 2 * dart.RETRY
+        assert sorted(r["rcept_no"] for r in state["retry"]) == ["20261215000418", "20261215000447"]  # kept
+        for _ in range(5):
+            tick()
+        assert calls.count("document.xml") == n  # within the hour after the last read: not read
+        tick()
+        assert calls.count("document.xml") == n + 2
+        docs["20261215000418"] = _zip(DART_CODED)
+        for _ in range(6):
+            tick()
+        ev = store["20261215000418"]
+        assert ev["parsed"] and ev["buyQ"] == 3000 and ev["seen"] == "2026-12-15T17:10", ev
+        assert [r["rcept_no"] for r in state["retry"]] == ["20261215000447"]
+        clock[0] = dt.datetime(2026, 12, 18, 17, 20, tzinfo=KST)  # 3 days after it was first seen: last read
+        _run_dart(state, docs, store, calls)
+        assert state["retry"] == [] and store["20261215000447"]["parsed"] is False
+    finally:
+        dart.now_kst = old_now
 
 
 # debug/kr_20261116000739.xml (NH투자증권, stored parsed=false on 11-16): first 세부변동내역 row, attributes trimmed
@@ -689,7 +731,7 @@ def test_run_requeues_stored_kr_once_each():
         json.dump(evs, f)
     old_data, run.DATA = run.DATA, d
     try:
-        state, logs = {"requeued": 1}, []
+        state, logs = {"requeued": 1, "requeued_late": 1}, []
         run.requeue_kr(state, run.Store("kr"), logs.append)
         assert [r["rcept_no"] for r in state["retry"]] == ["20261110000379"] and state["requeued_holder"] == 1
         run.requeue_kr(state, run.Store("kr"), logs.append)  # once only
@@ -697,6 +739,30 @@ def test_run_requeues_stored_kr_once_each():
         fresh = {}
         run.requeue_kr(fresh, run.Store("kr"), logs.append)
         assert sorted(r["rcept_no"] for r in fresh["retry"]) == ["20261110000379", "20261110000380"]
+    finally:
+        run.DATA = old_data
+
+
+def test_run_requeues_stored_unparsed_again_once():
+    # 20261215000418 etc. left the retry list before hourly reads existed ('requeued' was used on 11-17): read again once
+    import json
+    import tempfile
+    import run
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "events", "kr"))
+    evs = [{"id": "20261215000418", "t": "trade", "date": "2026-12-15", "seen": "2026-12-15T17:10", "corp": "00240857",
+            "role": "", "rate": 0.0, "rateChg": 0.0, "parsed": False},
+           {"id": "20261215000419", "t": "trade", "date": "2026-12-15", "role": "이사", "rate": 1.2, "parsed": True}]
+    with open(os.path.join(d, "events", "kr", "2026-12-15.json"), "w") as f:
+        json.dump(evs, f)
+    old_data, run.DATA = run.DATA, d
+    try:
+        state, logs = {"requeued": 1, "requeued_holder": 1}, []
+        run.requeue_kr(state, run.Store("kr"), logs.append)
+        assert [(r["rcept_no"], r["_seen"]) for r in state["retry"]] == [("20261215000418", "2026-12-15T17:10")]
+        assert state["requeued_late"] == 1 and len(logs) == 1 and "1건" in logs[0], logs
+        run.requeue_kr(state, run.Store("kr"), logs.append)  # once only
+        assert len(state["retry"]) == 1 and len(logs) == 1
     finally:
         run.DATA = old_data
 

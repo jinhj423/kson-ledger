@@ -192,6 +192,9 @@ def requeue_kr(state, store, log):
     if not state.get("requeued_holder"):
         n = dart.requeue_unparsed(state, store.prune_and_load(), "requeued_holder", dart.no_holder)
         log(f"KR: 직위·지분율 없이 저장된 보고 {n}건을 다시 읽기 목록에 넣음")
+    if not state.get("requeued_late"):  # left the list after RETRY reads, before hourly reads (12-15 evening)
+        n = dart.requeue_unparsed(state, store.prune_and_load(), "requeued_late")
+        log(f"KR: 원문이 늦어 못 읽은 보고 {n}건을 다시 읽기 목록에 넣음")
 
 
 def main():

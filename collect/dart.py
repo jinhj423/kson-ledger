@@ -22,6 +22,7 @@ API = "https://opendart.fss.or.kr/api/"
 LISTED = {"Y": "코스피", "K": "코스닥"}
 DEPTH = 62  # days of history to hold (two '1달' windows of 20 trading days)
 RETRY = 10  # later runs that read a trade report again when its document.xml was not ready yet
+LATE_H = 72  # after those, once an hour until this many hours after it was first seen (12-15 evening: none for 90 min)
 
 
 class RateLimited(Exception):
@@ -218,6 +219,15 @@ def _date(rcept_dt):
     return f"{rcept_dt[:4]}-{rcept_dt[4:6]}-{rcept_dt[6:8]}"
 
 
+def _hours(since, now):
+    """Hours from a 'YYYY-MM-DDTHH:MM' (KST) stamp to `now`; no stamp counts as long ago."""
+    try:
+        t = dt.datetime.strptime(since, "%Y-%m-%dT%H:%M").replace(tzinfo=now.tzinfo)
+    except (TypeError, ValueError):
+        return float("inf")
+    return (now - t).total_seconds() / 3600
+
+
 def base_event(item, t, seen_at):
     return {
         "id": item["rcept_no"], "mk": "kr", "t": t,
@@ -328,7 +338,8 @@ def collect(state, store_event, budget_s, log):
     todo = state.get("retry", [])  # from earlier runs; read once more each run
     retry = state["retry"] = []  # added this run
     debug = []
-    seen_at = now_kst().strftime("%Y-%m-%dT%H:%M")
+    now = now_kst()
+    seen_at = now.strftime("%Y-%m-%dT%H:%M")
 
     def ymd(x):
         return x.strftime("%Y%m%d")
@@ -399,6 +410,9 @@ def collect(state, store_event, budget_s, log):
         tried = fixed = 0
         while todo and time.time() - t0 < budget_s:
             item = todo.pop(0)
+            if item.get("_rt", 0) >= RETRY and _hours(item.get("_at"), now) < 1:  # slow reads: once an hour
+                retry.append(item)
+                continue
             try:
                 ev = build_trade(d, item, item.get("_seen") or seen_at, debug)
             except RateLimited:
@@ -409,11 +423,12 @@ def collect(state, store_event, budget_s, log):
                 log(f"KR: {item['rcept_no']} 실패 (다시 읽기): {e}")
             tried += 1
             item["_rt"] = item.get("_rt", 0) + 1
+            item["_at"] = seen_at
             if ev is not None and not ev.pop("_noraw", False):  # still no document: keep the stored event
                 store_event(ev)
                 fixed += 1
                 continue
-            if item["_rt"] < RETRY:
+            if item["_rt"] < RETRY or _hours(item.get("_seen"), now) < LATE_H:
                 retry.append(item)
         if tried:
             log(f"KR: 원문 다시 읽기 {tried}건 중 {fixed}건 읽음, 다음 실행에 {len(todo) + len(retry)}건")
