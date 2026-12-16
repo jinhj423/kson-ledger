@@ -1,5 +1,6 @@
 """Run: python tests/test_parsers.py"""
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "collect"))
@@ -498,15 +499,16 @@ def test_audit_data():
             f.write(obj if isinstance(obj, str) else json.dumps(obj))
 
     def kr(i, **kw):
-        return dict({"id": i, "mk": "kr", "t": "trade", "date": "2026-11-20", "code": "000001", "co": "가람",
+        return dict({"id": i, "mk": "kr", "t": "trade", "date": "2026-11-20", "code": "000001", "co": "가람", "role": "대표이사",
                      "buyQ": 0, "buyAmt": 0, "sellQ": 0, "sellAmt": 0, "parsed": True, "px": []}, **kw)
 
-    def us(i, tk, p, q=100, px=None):
-        return {"id": i, "mk": "us", "t": "trade", "date": "2026-11-20", "tk": tk, "co": tk, "cik": "1",
-                "buyQ": q, "buyAmt": q * p, "sellQ": 0, "sellAmt": 0, "px": [["2026-11-20", "b", q, p]] if px is None else px}
+    def us(i, tk, p, q=100, px=None, **kw):
+        return dict({"id": i, "mk": "us", "t": "trade", "date": "2026-11-20", "tk": tk, "co": tk, "cik": "1", "role": "이사",
+                     "who": "Doe Jane", "buyQ": q, "buyAmt": q * p, "sellQ": 0, "sellAmt": 0,
+                     "px": [["2026-11-20", "b", q, p]] if px is None else px}, **kw)
 
     put("events/kr/2026-11-20.json", [
-        kr("k1", parsed=False), kr("k2", buyQ=100, px=[]),
+        kr("k1", parsed=False, role=""), kr("k2", buyQ=100, px=[]),  # k1: no role, no holding (⑦)
         kr("k3", sellQ=10, sellAmt=10, px=[["20261120", "s", 10, 1]]),
         {k: v for k, v in kr("k4", buyQ=5, buyAmt=0).items() if k != "px"},  # old record: no px field
         {"id": "m1", "mk": "kr", "t": "major", "date": "2026-11-20"}])
@@ -517,7 +519,16 @@ def test_audit_data():
         us("d1", "DELT", 5), us("d2", "DELT", 0, q=200, px=[["2026-11-20", "b", 100, 200], ["2026-11-20", "b", 100, 0.2]]),
         us("z1", "ZERO", 0, px=[]), us("z2", "ZERO", 0, px=[]), us("z3", "ZERO", 0, px=[]),
         us("e1", "EPSI", 10), us("e2", "EPSI", 11), us("e3", "EPSI", 120),  # e3 flagged, like a3
-        us("g1", "GAMA", 5), us("g2", "GAMA", 80)])  # odd, like b1/b2
+        us("g1", "GAMA", 5), us("g2", "GAMA", 80),  # odd, like b1/b2
+        # ⑦ no role: only the first of several reporting owners is read (n1 original: 2nd owner is a director),
+        # n2 original: no owner marked director/officer/10% (Trustee, isOther), n3 one owner (reference only)
+        us("n1", "NONE", 7, role="", who="Fund LP 외 1명"), us("n2", "NTWO", 7, role="", who="Trust A 외 1명"),
+        us("n3", "NTRE", 7, role="")])
+    other = "<reportingOwnerRelationship><isOther>1</isOther><otherText>Trustee</otherText></reportingOwnerRelationship>"
+    owner = re.search(r"<reportingOwner>.*?</reportingOwner>", FORM4, re.S).group(0)
+    two = re.sub(r"<reportingOwnerRelationship>.*?</reportingOwnerRelationship>", other, owner, flags=re.S)
+    put("debug/us_n1.txt", FORM4.replace(owner, two + owner.replace("<isDirector>0<", "<isDirector>1<")))
+    put("debug/us_n2.txt", FORM4.replace(owner, two + two))
     # e3, g1: the price is our reading of a footnote (cell empty), not the filer's number -> not confirmed (FBLL 135962 was
     # counted "원문 값 그대로" at 1,212,440 until the note was read right, PR #11)
     for i, p in (("e3", "120.00"), ("g1", "5.00")):
@@ -551,6 +562,9 @@ def test_audit_data():
         "fail": 4, "403": 2, "wait_kr": 7, "wait_us": 5}
     # d1 is not odd: its only sibling d2 is flagged, so it is no yardstick
     assert a["us_odd"] == (3, ["b2", "g1", "g2"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
+    assert a["nohold_kr"] == (1, ["k1"])
+    assert a["norole_us"] == (1, ["n1"]) and a["norole_raw_us"] == (1, ["n2"]) and a["norole1_us"] == (1, ["n3"]), (
+        a.get("norole_us"), a.get("norole_raw_us"), a.get("norole1_us"))
 
 
 def _run_dart(state, docs, store, calls):

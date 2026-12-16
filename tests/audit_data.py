@@ -3,6 +3,8 @@
   ① 한국 trade parsed=false        ② 수량은 있는데 단가 0 (px 없는 옛 기록, 원문도 단가가 빈 것은 따로 셈)
   ③ '단가 확인 필요' 플래그 (원문 단가 칸도 그 값인 것은 따로 셈, 각주에서 읽은 단가는 원문 확인 아님)   ④ debug/ 견본 중 지금 파서로도 못 읽는 것
   ⑤ runs.log 최근 24시간 실패·남은 대기   ⑥ 미국 단가 이상치인데 플래그 없는 것 (원문 값 그대로인 것은 따로 셈)
+  ⑦ 직위 없음: 한국은 직위·지분율 모두 없음, 미국은 보고자가 여럿인데 직위 없음 (첫 보고자만 읽음, 원문에 아무도 직위 표시가
+    없는 것은 따로 셈) · 보고자 1명은 참고
 """
 import datetime as dt
 import glob
@@ -13,7 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "collect"))
 from build import _key, price_flag  # noqa: E402
-from dart import parse_trade_rows  # noqa: E402
+from dart import no_holder, parse_trade_rows  # noqa: E402
 from sec import parse_form4  # noqa: E402
 
 MAX_IDS = 20
@@ -67,6 +69,16 @@ def _split_raw(data, mk, ids, same):
         r = _raw(data, mk, eid)
         (done if r is not None and same(eid, r) else open_).append(eid)
     return open_, done
+
+
+REL = re.compile(r"<reportingOwnerRelationship>(.*?)</reportingOwnerRelationship>", re.S)
+MARK = re.compile(r"<(isDirector|isOfficer|isTenPercentOwner)>\s*(1|true)\s*<", re.I)
+
+
+def _any_role(path):
+    """Whether any reporting owner in the saved Form 4 is marked director, officer or 10% owner."""
+    with open(path, encoding="utf-8") as f:
+        return any(MARK.search(r) for r in REL.findall(f.read()))
 
 
 def _us_odd(trades, flagged):
@@ -149,6 +161,10 @@ def audit(data):
     # ③ whose original says the same price: the filer typed it, the flag is right (not a misread)
     fk, fkr = _split_raw(data, "kr", price_flag(kr), lambda i, r: r["px"] == pxs.get(i))
     fu, fur = _split_raw(data, "us", flag_us, lambda i, r: r["px"] == pxs.get(i) and not r["note"])
+    # ⑦ several reporting owners, role from the first only: confirmed when the original marks no owner at all
+    nr = [e["id"] for e in ut if not (e.get("role") or "").strip() and " 외 " in e.get("who", "")]
+    raw_us = lambda i: os.path.join(data, "debug", f"us_{i}.txt")  # noqa: E731
+    nro = [i for i in nr if not os.path.exists(raw_us(i)) or _any_role(raw_us(i))]
     return {
         "kr_trades": len(kt), "us_trades": len(ut),
         "parsed": _res(e["id"] for e in kt if not e.get("parsed")),
@@ -158,6 +174,9 @@ def audit(data):
         "flag_kr": _res(fk), "flag_raw_kr": _res(fkr), "flag_us": _res(fu), "flag_raw_us": _res(fur),
         "debug": _res(debug), "runs": runs, "runs_detail": det,
         "us_odd": _res(ou), "odd_raw": _res(ro),
+        "nohold_kr": _res(e["id"] for e in kt if no_holder(e)),
+        "norole_us": _res(nro), "norole_raw_us": _res(i for i in nr if i not in nro),
+        "norole1_us": _res(e["id"] for e in ut if not (e.get("role") or "").strip() and " 외 " not in e.get("who", "")),
     }
 
 
@@ -166,7 +185,9 @@ ROWS = (("parsed", "① 한국 trade parsed=false"), ("zero_kr", "② 단가 0 (
         ("old_kr", "   옛 기록(px 없음, 한국)"), ("flag_kr", "③ 단가 확인 필요 (한국)"), ("flag_us", "③ 단가 확인 필요 (미국)"),
         ("flag_raw_kr", "   원문 값 그대로 (원문 확인, 한국)"), ("flag_raw_us", "   원문 값 그대로 (원문 확인, 미국)"),
         ("debug", "④ debug 견본 못 읽음"), ("runs", "⑤ 최근 24시간 실패+남은 대기"), ("us_odd", "⑥ 미국 이상치(플래그 없음)"),
-        ("odd_raw", "   원문 값 그대로 (원문 확인, 미국)"))
+        ("odd_raw", "   원문 값 그대로 (원문 확인, 미국)"), ("nohold_kr", "⑦ 직위·지분율 없음 (한국)"),
+        ("norole_us", "⑦ 직위 없음, 보고자 여럿 (미국)"), ("norole_raw_us", "   원문도 모든 보고자 직위 표시 없음 (원문 확인, 미국)"),
+        ("norole1_us", "   직위 없음, 보고자 1명 (미국, 참고)"))
 
 
 def main():
@@ -176,7 +197,7 @@ def main():
     for k, label in ROWS:
         n, ids = a[k]
         print(f"{label}: {n:,}")
-        if ids and k != "old_kr":
+        if ids and k not in ("old_kr", "norole1_us"):
             print("    " + " ".join(ids))
     print("   ⑤ 내역:", json.dumps(a["runs_detail"], ensure_ascii=False))
     if "--json" in sys.argv:
