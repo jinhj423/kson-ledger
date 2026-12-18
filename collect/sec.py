@@ -143,17 +143,19 @@ def parse_form4(txt):
     owners = root.findall("reportingOwner")
     if iss is None or not owners:
         return None
-    o = owners[0]
-    rel = o.find("reportingOwnerRelationship")
-    title = (rel.findtext("officerTitle") or "").strip() if rel is not None else ""
-    if rel is not None and _yes(rel.findtext("isOfficer")) and title:
-        role = title
-    elif rel is not None and _yes(rel.findtext("isDirector")):
-        role = "이사"
-    elif rel is not None and _yes(rel.findtext("isTenPercentOwner")):
-        role = "10% 주주"
-    else:
-        role = title
+    def _role(o):
+        rel = o.find("reportingOwnerRelationship")
+        title = (rel.findtext("officerTitle") or "").strip() if rel is not None else ""
+        if rel is not None and _yes(rel.findtext("isOfficer")) and title:
+            return title
+        if rel is not None and _yes(rel.findtext("isDirector")):
+            return "이사"
+        if rel is not None and _yes(rel.findtext("isTenPercentOwner")):
+            return "10% 주주"
+        return title
+    # joint filing: the first owner with a role (officer/director/10%) stands for the report, else the first owner
+    o = next((x for x in owners if _role(x)), owners[0])
+    role = _role(o)
     who = (o.findtext("reportingOwnerId/rptOwnerName") or "").strip()
     if len(owners) > 1:
         who += f" 외 {len(owners) - 1}명"

@@ -2,19 +2,21 @@
 #   11번째부터는 받지 않고 정리에서 지우지 않게만 남김 -> 새로 받을 번호는 위쪽에 둠
 #   한국: DART 접수번호 14자리 -> debug/kr_<번호>.xml
 #   미국: SEC 접수번호 + 제출자 CIK -> debug/us_<번호>.txt
-# 목록에 있는 번호의 원문은 debug/ 정리(종류별 100개)에서 지우지 않음
-# 2026-12-18: ⑦ 보고자 여럿인데 직위 없음 7건(서로 다른 제출 묶음 1건씩, VTOL은 같은 묶음 6건 대표)
-#   + 보고자 1명 직위 없음 중 개인 3건(isOfficer인데 직함 빈 경우가 있는지) -> 원문 받기
-0000902664-26-004808 1525221 VTOL Solus Alternative Asset Management LP 외 2명 매도 7,734주 직위 없음 (⑦, 같은 묶음 6건)
-0001104659-26-122284 1525559 Ares Private Markets Fund ARES CAPITAL MANAGEMENT II LLC 외 7명 매도 484,652주 직위 없음 (⑦)
-0001999371-26-027056 1099776 LFST TPG GP A, LLC 외 2명 매도 42,458,592주 직위 없음 (⑦)
-0001193125-26-490041 2087149 PTRN KL Pattern Holdings LP 외 3명 매도 5,000,000주 직위 없음 (⑦)
-0001193125-26-418127 1074034 CBL CANYON CAPITAL ADVISORS LLC 외 2명 매도 1,307,500주 직위 없음 (⑦)
-0001193125-26-401380 1145986 ASPN Wood River Capital, LLC 외 1명 매도 12,280,426주 직위 없음 (⑦)
-0001792549-26-000041 1792549 SIF Topline Capital Management, LLC 외 1명 매수 114,362주 직위 없음 (⑦)
-0001683168-26-009608 2044249 CSAI Bentley Sheldon Richard 매도 1,500주 직위 없음 (보고자 1명, 같은 사람 10건)
-0002006959-26-000003 2006959 TROW Husain Arif 매도 4,695주 직위 없음 (보고자 1명)
-0000909832-26-000193 2076006 COST Barbre Tiffany Marie 매도 1,202주 직위 없음 (보고자 1명)
+# 목록에 있는 번호의 원문은 debug/ 정리(종류별 200개, 2026-12-19에 100에서 올림)에서 지우지 않음
+# 2026-12-19: ⑦ 보고자 여럿·직위 없음 중 원문 없는 9건 -> 원문 받기
+#   VTOL 5건: 같은 묶음 004808 원문은 3번째 보고자 Pucillo Christopher가 이사 -> 받으면 새 parse_form4로 다시 읽힘
+#   STZ 3건(467394와 같은 묶음, 모두 isOther인지)·MNOV 1건 -> 원문 확인
+0000902664-26-003824 1525221 VTOL Solus Alternative Asset Management LP 외 2명 매도 8,000주 직위 없음 (⑦)
+0000902664-26-003928 1525221 VTOL Solus Alternative Asset Management LP 외 2명 매도 1,274주 직위 없음 (⑦)
+0000902664-26-004539 1525221 VTOL Solus Alternative Asset Management LP 외 2명 매도 73,600주 직위 없음 (⑦)
+0000902664-26-004617 1525221 VTOL Solus Alternative Asset Management LP 외 2명 매도 2,400주 직위 없음 (⑦)
+0000902664-26-004735 1525221 VTOL Solus Alternative Asset Management LP 외 2명 매도 139,503주 직위 없음 (⑦)
+0001193125-26-467413 1955386 STZ AJB Business Holdings LP 외 1명 매도 75,000주 직위 없음 (⑦)
+0001193125-26-467425 1937271 STZ SSR Business Holdings LP 외 1명 매도 150,000주 직위 없음 (⑦)
+0001193125-26-467428 1955380 STZ ZMSS Business Holdings LP 외 1명 매도 75,000주 직위 없음 (⑦)
+0001213900-26-104739 1841538 MNOV 3D Investment Partners Pte. Ltd. 외 1명 매도 640,000주 직위 없음 (⑦)
+# 2026-12-18에 받은 미국 10건(VTOL 004808·Ares·LFST·PTRN·CBL·ASPN·SIF·CSAI·TROW·COST)은 debug/에 저장됨 -> 목록에서 뺌
+#   (정리 기준을 200개로 올려 목록에 없어도 지워지지 않음; VTOL·PTRN·ASPN 원문 보고자 행은 tests/에 넣음)
 # 2026-12-17에 받은 6건은 debug/에 저장됨 -> ③·②·⑦ "원문 확인"과 사용자 결정 1·3 근거라 정리에서 지우지 않게 남김
 20261216000262 인카금융서비스 최동락 매도 1,796주 단가 18,858,000원 (③, 원문 단가 칸에 금액, 받음)
 0001104659-26-137336 1574085 BHR 이사 매수 50,000주 $1.72 + 1,000주 $17.68 (③, 우선주 섞임 결정 3, 받음)
