@@ -173,6 +173,39 @@ def test_form4():
     assert other["trade"] is False and other["co"] == "Halden Robotics Inc"
 
 
+def _owner(name, rel):
+    return (f"<reportingOwner><reportingOwnerId><rptOwnerCik>1</rptOwnerCik><rptOwnerName>{name}</rptOwnerName>"
+            f"</reportingOwnerId><reportingOwnerRelationship>{rel}</reportingOwnerRelationship></reportingOwner>")
+
+
+def _form4_owners(*owners):
+    return re.sub(r"<reportingOwner>.*?</reportingOwner>", lambda _: "".join(owners), FORM4, count=1, flags=re.S)
+
+
+# Joint filings: the first owner is only isOther, a later one is director / 10% owner (relationship rows as in the original)
+SOLUS = ("<isDirector>0</isDirector><isOfficer>0</isOfficer><isTenPercentOwner>0</isTenPercentOwner><isOther>1</isOther>"
+         "<officerTitle></officerTitle><otherText>See below</otherText>")
+FORMER10 = ("<isDirector>false</isDirector><isOfficer>false</isOfficer><isTenPercentOwner>false</isTenPercentOwner>"
+            "<isOther>true</isOther><otherText>Former 10% Owner</otherText>")
+
+
+def test_form4_role_from_later_owner():
+    # debug/us_0000902664-26-004808.txt (VTOL): Solus LP, Solus GP LLC (isOther), Pucillo Christopher (isDirector=1)
+    ev = parse_form4(_form4_owners(_owner("Solus Alternative Asset Management LP", SOLUS), _owner("Solus GP LLC", SOLUS),
+                                   _owner("Pucillo Christopher", "<isDirector>1</isDirector><isOfficer>0</isOfficer>"
+                                          "<isTenPercentOwner>0</isTenPercentOwner><isOther>0</isOther>"
+                                          "<officerTitle></officerTitle><otherText></otherText>")))
+    assert (ev["who"], ev["role"]) == ("Pucillo Christopher 외 2명", "이사"), ev
+    # debug/us_0001193125-26-401380.txt (ASPN): Wood River Capital (Former 10% Owner), Koch, Inc. (isTenPercentOwner)
+    ev = parse_form4(_form4_owners(_owner("Wood River Capital, LLC", FORMER10), _owner(
+        "Koch, Inc.", "<isDirector>false</isDirector><isOfficer>false</isOfficer>"
+        "<isTenPercentOwner>true</isTenPercentOwner><isOther>false</isOther>")))
+    assert (ev["who"], ev["role"]) == ("Koch, Inc. 외 1명", "10% 주주"), ev
+    # no owner marked director/officer/10%: first owner stays, role empty (debug/us_0001999371-26-027056.txt, LFST)
+    ev = parse_form4(_form4_owners(_owner("TPG GP A, LLC", FORMER10), _owner("David Bonderman", FORMER10)))
+    assert (ev["who"], ev["role"]) == ("TPG GP A, LLC 외 1명", ""), ev
+
+
 # debug/us_0001193125-26-392060.txt (ZDGE, 2026-09-15): price cell is only <footnoteId id="F1"/>, F1 gives the price
 ZDGE_F1 = ("The shares of Class B common stock and the warrants to purchase Class B common stock were purchased under "
            "the same agreement in a private offering (&quot;Private Placement&quot;) at a price of $2.93 per share of "
@@ -465,24 +498,26 @@ def test_resample_saves_raw_once():
     assert calls == ["20261124000331"], calls
 
 
-def test_prune_debug_keeps_100_and_listed():
+def test_prune_debug_keeps_200_and_listed():
+    # 200 per market: "원문 확인" samples (②·③·⑥·⑦ checked against the original) are mostly not listed,
+    # and pruning by name would drop them first once more originals are fetched (US had 97/100 on 2026-12-19)
     import tempfile
     import run
     d = tempfile.mkdtemp()
     os.makedirs(os.path.join(d, "debug"))
-    for i in range(102):
+    for i in range(202):
         open(os.path.join(d, "debug", f"kr_2026110100{i:04d}.xml"), "w").close()
-        open(os.path.join(d, "debug", f"us_0000000001-26-{i:06d}.txt"), "w").close()  # SEC originals keep their own 100
+        open(os.path.join(d, "debug", f"us_0000000001-26-{i:06d}.txt"), "w").close()  # SEC originals keep their own 200
     listing = os.path.join(d, "resample.txt")
     with open(listing, "w", encoding="utf-8") as f:  # still in collect/resample.txt: never removed (else fetched again every run)
         f.write("# 목록\n20261101000000 서울식품공업\n0000000001-26-000001 2011487 FBYD\n")
     run.prune_debug(d, listing)
     left = sorted(os.listdir(os.path.join(d, "debug")))
-    assert len(left) == 200 and left[:2] == ["kr_20261101000000.xml", "kr_20261101000003.xml"], left[:3]
-    assert left[100:102] == ["us_0000000001-26-000001.txt", "us_0000000001-26-000003.txt"], left[100:103]
-    run.prune_debug(d, os.path.join(d, "none.txt"), keep=99)  # no listing: keep the 99 newest names
+    assert len(left) == 400 and left[:2] == ["kr_20261101000000.xml", "kr_20261101000003.xml"], left[:3]
+    assert left[200:202] == ["us_0000000001-26-000001.txt", "us_0000000001-26-000003.txt"], left[200:203]
+    run.prune_debug(d, os.path.join(d, "none.txt"), keep=199)  # no listing: keep the 199 newest names
     left = sorted(os.listdir(os.path.join(d, "debug")))
-    assert len(left) == 198 and left[0] == "kr_20261101000003.xml" and left[99] == "us_0000000001-26-000003.txt", left[:2]
+    assert len(left) == 398 and left[0] == "kr_20261101000003.xml" and left[199] == "us_0000000001-26-000003.txt", left[:2]
 
 
 def test_audit_data():

@@ -164,7 +164,7 @@ def reread_kr(data, store, log):
     return n
 
 
-def prune_debug(data, listing, keep=100):
+def prune_debug(data, listing, keep=200):
     """Keep the `keep` newest-named originals per market, never one still listed in `listing`
     (collect/resample.txt), which would otherwise be fetched again on every run."""
     listed = set()
