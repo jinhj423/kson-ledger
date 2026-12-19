@@ -1,0 +1,266 @@
+<SEC-DOCUMENT>0001792549-26-000041.txt : 20261216
+<SEC-HEADER>0001792549-26-000041.hdr.sgml : 20261216
+<ACCEPTANCE-DATETIME>20261216170732
+ACCESSION NUMBER:		0001792549-26-000041
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20261215
+FILED AS OF DATE:		20261216
+DATE AS OF CHANGE:		20261216
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			McBirney Collin
+		CENTRAL INDEX KEY:			0001792547
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-05978
+		FILM NUMBER:		261652908
+
+	MAIL ADDRESS:	
+		STREET 1:		544 EUCLID STREET
+		CITY:			SANTA MONICA
+		STATE:			CA
+		ZIP:			90402
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Topline Capital Management, LLC
+		CENTRAL INDEX KEY:			0001792549
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			CA
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-05978
+		FILM NUMBER:		261652909
+
+	BUSINESS ADDRESS:	
+		STREET 1:		544 EUCLID STREET
+		CITY:			SANTA MONICA
+		STATE:			CA
+		ZIP:			90402
+		BUSINESS PHONE:		310.804.0737
+
+	MAIL ADDRESS:	
+		STREET 1:		544 EUCLID STREET
+		CITY:			SANTA MONICA
+		STATE:			CA
+		ZIP:			90402
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			SIFCO INDUSTRIES INC
+		CENTRAL INDEX KEY:			0000090168
+		STANDARD INDUSTRIAL CLASSIFICATION:	AIRCRAFT ENGINES & ENGINE PARTS [3724]
+		ORGANIZATION NAME:           	04 Manufacturing
+		EIN:				340553950
+		STATE OF INCORPORATION:			OH
+		FISCAL YEAR END:			0930
+
+	BUSINESS ADDRESS:	
+		STREET 1:		970 E 64TH ST
+		CITY:			CLEVELAND
+		STATE:			OH
+		ZIP:			44103
+		BUSINESS PHONE:		2168818600
+
+	MAIL ADDRESS:	
+		STREET 1:		970 EAST 64TH STREET
+		CITY:			CLEVELAND
+		STATE:			OH
+		ZIP:			44103
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	STEEL IMPROVEMENT & FORGE CO
+		DATE OF NAME CHANGE:	19690520
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>primary_doc.xml
+<DESCRIPTION>PRIMARY DOCUMENT
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-15</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0000090168</issuerCik>
+        <issuerName>SIFCO INDUSTRIES INC</issuerName>
+        <issuerTradingSymbol>SIF</issuerTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001792549</rptOwnerCik>
+            <rptOwnerName>Topline Capital Management, LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>544 EUCLID STREET</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>SANTA MONICA</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>90402</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>1</isOther>
+            <otherText>See Explanation in Footnotes</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001792547</rptOwnerCik>
+            <rptOwnerName>McBirney Collin</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>544 EUCLID STREET</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>SANTA MONICA</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>90402</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>1</isOther>
+            <otherText>See Explanation in Footnotes</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-15</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness>
+                <value></value>
+            </transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>72915</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>18.77</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>777218</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>By: Topline Capital Partners, LP</value>
+                    <footnoteId id="F3"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-16</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness>
+                <value></value>
+            </transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>41447</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>17.8</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>818665</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>By: Topline Capital Partners, LP</value>
+                    <footnoteId id="F3"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">The reporting persons are (i) Topline Capital Management, LLC, an SEC registered adviser (&quot;TCM&quot;), and (ii) Collin McBirney, TCM's managing member.</footnote>
+        <footnote id="F2">Each reporting person may be deemed to beneficially own more than 10% of the issuer's outstanding shares of common stock. Each reporting person disclaims beneficial ownership of the shares of common stock reported herein except to the extent of its or his pecuniary interest therein, and this report shall not be deemed to be an admission that any reporting person is the beneficial owner of such shares for purposes of Section 16 or for any other purpose.</footnote>
+        <footnote id="F3">The shares of common stock reported in Table I on this Form 4 are beneficially owned by Topline Capital Partners, LP, a Delaware limited partnership (the &quot;Fund&quot;). As a greater than 10% beneficial owner, the Fund is separately reporting its holdings in the issuer's securities on a Form 4 filed concurrently herewith. Each of TCM, as the investment manager and general partner of the Fund, and Mr. McBirney, as managing member of TCM, may be deemed to be the beneficial owner of the shares of common stock beneficially owned by the Fund.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>Topline Capital Management, LLC, By: Collin McBirney, its Managing Member</signatureName>
+        <signatureDate>2026-12-16</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>Collin McBirney</signatureName>
+        <signatureDate>2026-12-16</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>
