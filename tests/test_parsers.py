@@ -10,6 +10,8 @@ from common import fmt_krw, fmt_usd, iga, to_num  # noqa: E402
 from dart import parse_trade_rows  # noqa: E402
 from sec import parse_form4  # noqa: E402
 
+# test events keep fixed dates that age past run.KEEP_DAYS (e.g. us 2026-09-15 was pruned on 12-20): no pruning in tests
+NO_PRUNE = {"kr": 36500, "us": 36500}
 DART_DOC = """
 <TABLE-GROUP><TITLE>세부변동내역</TITLE>
 <TABLE><THEAD>
@@ -144,13 +146,13 @@ def test_reread_kr_from_debug():
     for n, text in ((no, SEOUL_ROWS), (blank["id"], "<P>no table</P>"), ("20261019000202", SEOUL_ROWS)):
         with open(os.path.join(d, "debug", f"kr_{n}.xml"), "w", encoding="utf-8") as f:
             f.write(text)  # last one has no stored event
-    old_data, run.DATA = run.DATA, d
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
     try:
         store, logs = run.Store("kr"), []
         assert run.reread_kr(d, store, logs.append) == 1
         store.flush()
     finally:
-        run.DATA = old_data
+        run.DATA, run.KEEP_DAYS = old_data
     with open(os.path.join(d, "events", "kr", "2026-11-11.json"), encoding="utf-8") as f:
         evs = {e["id"]: e for e in json.load(f)}
     new = evs[no]
@@ -310,13 +312,13 @@ def test_reread_us_from_debug():
             f.write(_form4_fn('<footnoteId id="F1"/>', note))
     with open(os.path.join(d, "debug", "us_0000000000-26-000001.txt"), "w") as f:
         f.write("<XML><broken")
-    old_data, run.DATA = run.DATA, d
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
     try:
         store, logs = run.Store("us"), []
         assert run.reread_us(d, store, logs.append) == 1
         store.flush()
     finally:
-        run.DATA = old_data
+        run.DATA, run.KEEP_DAYS = old_data
     with open(os.path.join(d, "events", "us", "2026-09-15.json")) as f:
         evs = {e["id"]: e for e in json.load(f)}
     new = evs[acc]
@@ -778,7 +780,7 @@ def test_run_requeues_stored_kr_once_each():
                               "parsed": False}]
     with open(os.path.join(d, "events", "kr", "2026-11-10.json"), "w") as f:
         json.dump(evs, f)
-    old_data, run.DATA = run.DATA, d
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
     try:
         state, logs = {"requeued": 1, "requeued_late": 1}, []
         run.requeue_kr(state, run.Store("kr"), logs.append)
@@ -789,7 +791,7 @@ def test_run_requeues_stored_kr_once_each():
         run.requeue_kr(fresh, run.Store("kr"), logs.append)
         assert sorted(r["rcept_no"] for r in fresh["retry"]) == ["20261110000379", "20261110000380"]
     finally:
-        run.DATA = old_data
+        run.DATA, run.KEEP_DAYS = old_data
 
 
 def test_run_requeues_stored_unparsed_again_once():
@@ -804,7 +806,7 @@ def test_run_requeues_stored_unparsed_again_once():
            {"id": "20261215000419", "t": "trade", "date": "2026-12-15", "role": "이사", "rate": 1.2, "parsed": True}]
     with open(os.path.join(d, "events", "kr", "2026-12-15.json"), "w") as f:
         json.dump(evs, f)
-    old_data, run.DATA = run.DATA, d
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
     try:
         state, logs = {"requeued": 1, "requeued_holder": 1}, []
         run.requeue_kr(state, run.Store("kr"), logs.append)
@@ -813,7 +815,7 @@ def test_run_requeues_stored_unparsed_again_once():
         run.requeue_kr(state, run.Store("kr"), logs.append)  # once only
         assert len(state["retry"]) == 1 and len(logs) == 1
     finally:
-        run.DATA = old_data
+        run.DATA, run.KEEP_DAYS = old_data
 
 
 def test_resample_us_saves_form4_once():
