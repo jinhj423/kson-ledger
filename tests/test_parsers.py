@@ -262,8 +262,12 @@ def test_form4_price_from_footnote():
                                 "share of Class A common stock.").replace(">P<", ">S<"))
     assert mwh["px"] == [["2026-11-12", "s", 10000.0, 26.3]] and abs(mwh["sellAmt"] - 263000) < 1e-6, mwh
     # two more sale wordings, original rows: debug/us_0001193125-26-485389.txt MWH F4, us_0001493152-26-055943.txt CANG F1
+    # + debug/us_0001193125-26-506850.txt KPTIQ F1 (sale row's price cell is only the footnote; the range is not the price)
     for note, px in (("Represents the sale price of $26.30 per share of Class A common stock.", 26.3),
-                     ("The price was $1.118068.", 1.118068)):
+                     ("The price was $1.118068.", 1.118068),
+                     ("The actual price for this transaction was $0.001, which represents the weighted average sale "
+                      "price. These shares were sold in multiple transactions at prices ranging from $0.0008 to $0.00105, "
+                      "inclusive.", 0.001)):
         ev = parse_form4(_form4_fn('<footnoteId id="F1"/>', note).replace(">P<", ">S<"))
         assert ev["px"] == [["2026-11-12", "s", 10000.0, px]], (note, ev)
     # SPAC private placement units, price cell F1+F2 (debug/us_0001104659-26-135962.txt FBLL): $10.00 per unit, not the total

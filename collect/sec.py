@@ -102,6 +102,8 @@ FN_PX = re.compile(r"(?:\b(?:(?:at an?|represents the) (?:weighted[- ]average |a
                    r"|(?<!aggregate )(?<!total )purchase |for a unit )price of"
                    r"|(?<!valued )\bat(?= \$[\d,.]+ per unit\b)"
                    r"|\bthe price was"
+                   # "The actual price for this transaction was $0.001, which represents the weighted average sale price" (KPTIQ)
+                   r"|\bthe actual price for this transaction was"
                    # "combined public offering price for each share of common stock and accompanying ... Warrant is $2.90" (PYXS)
                    r"|\boffering price for each share [^$.]{0,120}? is"
                    # "aggregate cash consideration of $81,176, or $0.70 per share" (PARA)
