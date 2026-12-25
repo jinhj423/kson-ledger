@@ -931,6 +931,41 @@ def test_buyback_reports_are_read():
     assert store == {}
 
 
+def test_subsidiary_notices_are_not_the_holding_company_own():
+    # 2026-10-28 SK스퀘어 20261028800051 '자기주식취득결정' (exchange list, no tsstkAqDecsn record, amt 0) came the same
+    # day as SK하이닉스 20261028000014 주요사항보고서 (20조원); 현대지에프홀딩스 800324 = 현대그린푸드 000166 (11-03)
+    import dart
+    k = lambda nm: dart.kind_of({"report_nm": nm, "corp_cls": "Y"})
+    assert k("자기주식취득결정(자회사의 주요경영사항)") is None and k("자기주식취득결정") is None
+    assert k("최대주주변경(자회사의 주요경영사항)") is None
+    assert k("최대주주변경") == "control" and k("최대주주변경(최대주주 변경을 수반하는 주식담보제공계약 체결)") == "control"
+
+
+def test_stored_exchange_buybacks_are_dropped():
+    import json
+    import tempfile
+    import run
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "events", "kr"))
+    base = {"mk": "kr", "date": "2026-10-28", "seen": "2026-12-25T18:50", "cls": "코스피"}
+    sub = dict(base, id="20261028800051", t="buyback", co="SK스퀘어", who="SK스퀘어", amt=0.0, **{"from": "", "to": "", "how": ""})
+    own = dict(base, id="20261028000014", t="buyback", co="SK하이닉스", who="SK하이닉스", amt=20007720000000.0, how="장내매수")
+    ctl = dict(base, id="20261028800611", t="control", co="금호에이치티", who="금호에이치티")
+    with open(os.path.join(d, "events", "kr", "2026-10-28.json"), "w") as f:
+        json.dump([own, sub, ctl], f)
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
+    try:
+        store, logs = run.Store("kr"), []
+        assert run.drop_exchange_buybacks(store, logs.append) == 1
+        store.flush()
+        assert run.drop_exchange_buybacks(run.Store("kr"), logs.append) == 0
+    finally:
+        run.DATA, run.KEEP_DAYS = old_data
+    with open(os.path.join(d, "events", "kr", "2026-10-28.json"), encoding="utf-8") as f:
+        assert [e["id"] for e in json.load(f)] == [own["id"], ctl["id"]]
+    assert logs == ["KR: 거래소 목록의 자기주식취득결정(자회사 공시) 1건 뺌"], logs
+
+
 def test_blocked_edgar_reads_are_retried():
     import sec
     urls = []

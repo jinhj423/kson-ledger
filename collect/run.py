@@ -164,6 +164,19 @@ def reread_kr(data, store, log):
     return n
 
 
+def drop_exchange_buybacks(store, log):
+    """Stored buybacks from the exchange list (rcept_no ..80.., not a 주요사항보고서 ..00..): a holding company's notice of
+    a subsidiary's buyback, shown as its own with no amount (SK스퀘어 20261028800051); dart.kind_of no longer takes them."""
+    n = 0
+    for ev in store.prune_and_load():
+        if ev.get("t") == "buyback" and ev["id"][8:10] != "00":
+            store._day(ev["date"]).pop(ev["id"], None)
+            n += 1
+    if n:
+        log(f"KR: 거래소 목록의 자기주식취득결정(자회사 공시) {n}건 뺌")
+    return n
+
+
 def prune_debug(data, listing, keep=200):
     """Keep the `keep` newest-named originals per market, never one still listed in `listing`
     (collect/resample.txt), which would otherwise be fetched again on every run."""
@@ -223,7 +236,7 @@ def main():
         resample(DATA, os.path.join(os.path.dirname(__file__), "resample.txt"),
                  lambda no: get(dart.API + "document.xml?" + urllib.parse.urlencode(
                      {"crtfc_key": key, "rcept_no": no}), timeout=30, tries=1), log)
-    if reread_kr(DATA, kr, log):
+    if reread_kr(DATA, kr, log) + drop_exchange_buybacks(kr, log):
         kr.flush()
 
     us_state = load_json(os.path.join(DATA, "state", "us.json"), {})

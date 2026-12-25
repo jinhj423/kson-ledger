@@ -77,12 +77,16 @@ def kind_of(item):
     nm = item.get("report_nm", "")
     if "정정" in nm or item.get("corp_cls") not in LISTED:
         return None
+    if "자회사의주요경영사항" in re.sub(r"\s", "", nm):  # a holding company passing on a subsidiary's decision
+        return None
     n = re.sub(r"\s|\[.*?\]", "", nm)
     if "소유상황보고서" in n and "임원" in n:
         return "trade"
     if "대량보유상황보고서" in n:
         return "major"
-    if n.startswith(("주요사항보고서(자기주식취득결정", "자기주식취득결정")):
+    # the company's own decision is a 주요사항보고서; a bare '자기주식취득결정' on the exchange list (rcept_no ..80..) is a
+    # holding company's notice of a subsidiary's (SK스퀘어 20261028800051 = SK하이닉스 20261028000014)
+    if n.startswith("주요사항보고서(자기주식취득결정"):
         return "buyback"
     if n == "최대주주변경" or n.startswith("최대주주변경("):
         return "control"
