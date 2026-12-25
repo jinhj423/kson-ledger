@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { kindLabel, magnitude, prevNetText } from '../src/ui.js';
+import { feed } from '../src/pages.js';
 
 test('magnitude reads Korean and US amount strings', () => {
   assert.equal(magnitude('+353억'), 353);
@@ -17,6 +18,20 @@ test('prevNetText recovers the earlier period total', () => {
   assert.equal(prevNetText('kr', { net: -260.8, diffTxt: '285억', diffUp: true }), '−546억');
   assert.equal(prevNetText('kr', { net: 120, diffTxt: '30억', diffUp: false }), '+150억');
   assert.equal(prevNetText('us', { net: 12.5, diffTxt: '$2.5M', diffUp: true }), '+$10.0M');
+});
+
+test('prevNetText uses the stored total when the data has it', () => {
+  // rebuilt from the rounded '1.1조' this read −1.2조
+  assert.equal(prevNetText('kr', { net: -1234.4, diffTxt: '1.1조', diffUp: true, prevNetAmt: -1252000000000 }), '−1.3조');
+});
+
+test('feed tab lists its own kind even when the newest rows hold none', () => {
+  const r = (kind, co) => ({ kind, dk: kind, co, link: '/c/1/', d: '12.08' });
+  const s = { mk: 'kr', updated: '', feed: [r('buy', '새거래')], feedBy: { buyback: [r('buyback', '옛자사주')] } };
+  const html = feed({}, 'kr', s, 'buyback');
+  assert.match(html, /옛자사주/);
+  assert.doesNotMatch(html, /새거래/);
+  assert.match(feed({}, 'kr', { ...s, feedBy: undefined }, ''), /새거래/);
 });
 
 test('kindLabel names the report type and its colour', () => {

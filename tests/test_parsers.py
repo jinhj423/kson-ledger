@@ -851,6 +851,126 @@ def test_resample_us_saves_form4_once():
     assert sum("실패" in x for x in logs) == 1 and "0001749723-26-000141" in logs[-1], logs  # stops at the first error
 
 
+def _list_dart(rows_by_type, calls):
+    """OpenDART list.json stand-in: newest-first pages of 100 from rows_by_type, bounded by bgn_de."""
+    import json
+    import urllib.parse as up
+
+    def get(url, headers=None, timeout=40, tries=3):
+        name, q = url.split("/api/")[1].split("?")
+        q = {k: v[0] for k, v in up.parse_qs(q).items()}
+        calls.append((name, q))
+        if name != "list.json":
+            return json.dumps({"status": "013"}).encode()
+        rows = [r for r in rows_by_type.get(q["pblntf_ty"], []) if q["bgn_de"] <= r["rcept_dt"] <= q["end_de"]]
+        rows.sort(key=lambda r: r["rcept_no"], reverse=True)
+        n = int(q["page_no"])
+        return json.dumps({"status": "000", "total_page": -(-len(rows) // 100) or 1, "list": rows[(n - 1) * 100:n * 100]}).encode()
+    return get
+
+
+def _collect_listing(state, rows_by_type, day):
+    import datetime as dt
+    import dart
+    from common import KST
+    calls, store = [], {}
+    old = dart.get, dart.now_kst, os.environ.get("DART_API_KEY"), dart.time.sleep
+    dart.get, dart.now_kst = _list_dart(rows_by_type, calls), lambda: dt.datetime(*day, 12, 0, tzinfo=KST)
+    dart.time.sleep = lambda s: None
+    os.environ["DART_API_KEY"] = "test"
+    try:
+        dart.collect(state, lambda ev: store.__setitem__(ev["id"], ev), 100, lambda m: None)
+    finally:
+        dart.get, dart.now_kst, _, dart.time.sleep = old
+        os.environ.pop("DART_API_KEY") if old[2] is None else os.environ.__setitem__("DART_API_KEY", old[2])
+    return store, calls
+
+
+def _filing(no, name, ty="Y"):
+    return {"rcept_no": no, "rcept_dt": no[:8], "corp_code": "00126380", "corp_name": "가나다", "stock_code": "005930",
+            "corp_cls": ty, "flr_nm": "가나다", "report_nm": name}
+
+
+def test_gap_longer_than_two_days_is_caught_up():
+    # 2026-12-03 and 12-04 had no KR filing at all: runs had stopped, and later runs only listed the last 2 days
+    import dart
+    gone = _filing("20261203000100", "주식등의대량보유상황보고서(일반)")
+    today = _filing("20261208000100", "주식등의대량보유상황보고서(일반)")
+    state = {"backfilled": True, "deep": dart.DEPTH, "scanned": "2026-12-02", "requeued_buyback": 1,
+             "seen": {today["rcept_no"]: "20261208"}, "pending": []}
+    store, _ = _collect_listing(state, {"D": [gone, today]}, (2026, 12, 8))
+    assert list(store) == [gone["rcept_no"]] and state["scanned"] == "2026-12-08", (store, state)
+    _, calls = _collect_listing(state, {"D": [gone, today]}, (2026, 12, 8))
+    assert {q["bgn_de"] for n, q in calls if n == "list.json"} == {"20261206"}  # caught up: back to 2 days
+
+
+def test_scanned_not_moved_when_listing_fails():
+    import dart
+    state = {"backfilled": True, "deep": dart.DEPTH, "scanned": "2026-12-02", "requeued_buyback": 1, "seen": {}, "pending": []}
+    real = dart.scan
+    dart.scan = lambda *a, **k: (_ for _ in ()).throw(dart.RateLimited())
+    try:
+        _collect_listing(state, {}, (2026, 12, 8))
+    finally:
+        dart.scan = real
+    assert state["scanned"] == "2026-12-02"
+
+
+def test_buyback_reports_are_read():
+    import dart
+    k = lambda nm: dart.kind_of({"report_nm": nm, "corp_cls": "Y"})
+    assert k("주요사항보고서(자기주식취득결정)") == "buyback"
+    assert k("주요사항보고서(자기주식처분결정)") is None and k("주요사항보고서(자기주식취득신탁계약체결결정)") is None
+    assert k("[기재정정]주요사항보고서(자기주식취득결정)") is None
+    # listed before the fix and marked seen without being stored: read once more
+    old = _filing("20261120000500", "주요사항보고서(자기주식취득결정)")
+    state = {"backfilled": True, "deep": dart.DEPTH, "seen": {old["rcept_no"]: "20261120"}, "pending": []}
+    store, _ = _collect_listing(state, {"B": [old]}, (2026, 12, 8))
+    assert store[old["rcept_no"]]["t"] == "buyback" and state["requeued_buyback"] == 1
+    store, _ = _collect_listing(state, {"B": [old]}, (2026, 12, 8))
+    assert store == {}
+
+
+def test_blocked_edgar_reads_are_retried():
+    import sec
+    urls = []
+
+    class Blocked(sec.Sec):
+        up = False
+
+        def get(self, url):
+            urls.append(url)
+            return FORM4.encode() if self.up and url.endswith(".txt") else None  # 403 -> None
+    item = {"acc": "0001225208-26-008537", "cik": "936468", "date": "2026-12-08"}
+    state, store = {"pending": [dict(item)]}, {}
+    old = sec.Sec, os.environ.get("SEC_USER_AGENT"), sec.time.sleep
+    sec.Sec, sec.time.sleep = Blocked, lambda s: None
+    os.environ["SEC_USER_AGENT"] = "test"
+    try:
+        sec.collect(state, lambda ev: store.__setitem__(ev["id"], ev), 5, lambda m: None)
+        assert item["acc"] not in state["seen"] and [p["acc"] for p in state["pending"]] == [item["acc"]], state
+        assert sum(u.endswith(".txt") for u in urls) == 1  # once per run, not four times in a row
+        Blocked.up = True
+        sec.collect(state, lambda ev: store.__setitem__(ev["id"], ev), 5, lambda m: None)
+    finally:
+        sec.Sec, _, sec.time.sleep = old
+        os.environ.pop("SEC_USER_AGENT") if old[1] is None else os.environ.__setitem__("SEC_USER_AGENT", old[1])
+    assert item["acc"] in store and state["pending"] == []
+
+
+def test_feed_keeps_rare_kinds():
+    # /feed/?t=buyback picked from the 150 newest rows, so a busy day of 소유보고 pushed every 자사주 row out
+    import tempfile
+    import build
+    ev = lambda i, t: {"id": f"202612080{i:05d}", "mk": "kr", "t": t, "date": "2026-12-08", "seen": "", "code": "005930",
+                       "co": "가나다", "corp": "1", "cls": "코스피", "who": "김", "buyQ": 1, "buyAmt": 1e8, "sellQ": 0, "sellAmt": 0,
+                       "role": "", "rate": 0, "rateChg": 0, "px": [], "other": [], "parsed": True, "amt": 1e9}
+    evs = [ev(1, "buyback"), ev(2, "control")] + [ev(i, "trade") for i in range(10, 400)]
+    s = build.build_market("kr", evs, tempfile.mkdtemp())
+    assert len(s["feed"]) == 150 and all(r["kind"] == "buy" for r in s["feed"])
+    assert [r["kind"] for r in s["feedBy"]["buyback"]] == ["buyback"] and len(s["feedBy"]["control"]) == 1
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

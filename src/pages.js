@@ -95,10 +95,11 @@ export function feed(env, mk, s, t) {
   const keys = mk === 'kr' ? ['buy', 'sell', 'major', 'buyback', 'control'] : ['buy', 'sell'];
   const pick = keys.includes(t) ? t : '';
   const match = (r) => !pick || r.kind === pick || (pick === 'buy' && r.kind === 'mixed' && r.dk === 'buy') || (pick === 'sell' && r.kind === 'mixed' && r.dk === 'sell');
-  const rows = s.feed.filter(match);
+  const all = (pick && s.feedBy && s.feedBy[pick]) || s.feed; // 종류별 최근 목록(없으면 전체 최근 목록에서 고름)
+  const rows = all.filter(match);
   const body = `<section class="page">
 <h1>${MKNAME[mk]} 실시간 공시</h1>
-<p class="lede">최근 공시 ${s.feed.length}건 중 ${rows.length}건이에요. 회사 이름을 누르면 그 회사의 기록을 모아 볼 수 있어요.</p>
+<p class="lede">${all === s.feed ? `최근 공시 ${all.length}건 중 ${rows.length}건` : `최근 순으로 ${rows.length}건`}이에요. 회사 이름을 누르면 그 회사의 기록을 모아 볼 수 있어요.</p>
 ${sh('', filterTabs(mk, path, pick))}
 ${feedTable(rows)}
 </section>`;

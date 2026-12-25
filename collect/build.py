@@ -253,8 +253,13 @@ def build_market(mk, events, out, updated="", issuers=None, complete_after=""):
 
     recent = sorted(events, key=lambda e: (e["date"], e.get("seen", ""), e["id"]), reverse=True)
     feed = [display(e) for e in recent[:150]]
+    # newest rows per tab: the last 150 filings can hold no 자사주 or 최대주주 row at all
+    kinds = {"buy": lambda e: e["t"] == "trade" and e.get("buyQ"), "sell": lambda e: e["t"] == "trade" and e.get("sellQ")}
+    if kr:
+        kinds.update({k: (lambda e, k=k: e["t"] == k) for k in ("major", "buyback", "control")})
+    feed_by = {k: [display(e) for e in [e for e in recent if want(e)][:100]] for k, want in kinds.items()}
     site = {"mk": mk, "updated": updated or max((e.get("seen") or e["date"] for e in events), default=""),
-            "feed": feed, "p": periods, **periods[PERIODS[0][0]]}
+            "feed": feed, "feedBy": feed_by, "p": periods, **periods[PERIODS[0][0]]}
     save_json(os.path.join(out, f"{mk}.json"), site)
     write_companies(mk, recent, dates, out, issuers, kr, money, unit, updated)
     return site

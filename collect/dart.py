@@ -82,7 +82,7 @@ def kind_of(item):
         return "trade"
     if "대량보유상황보고서" in n:
         return "major"
-    if n.startswith("자기주식취득결정"):
+    if n.startswith(("주요사항보고서(자기주식취득결정", "자기주식취득결정")):
         return "buyback"
     if n == "최대주주변경" or n.startswith("최대주주변경("):
         return "control"
@@ -346,9 +346,18 @@ def collect(state, store_event, budget_s, log):
 
     try:
         backfill = not state.get("backfilled")
-        for ty, days, pages in (("D", 30, 120), ("B", 30, 40), ("I", 3, 60)):
-            bgn = today - dt.timedelta(days=days if backfill else 2)
-            rows = scan(d, ty, ymd(bgn), ymd(today), set(seen) | in_pending, pages if backfill else 8)
+        # days since the last complete listing: after a stop longer than the usual 2-day look-back, list the whole gap
+        try:
+            gap = (today - dt.date.fromisoformat(state["scanned"])).days
+        except (KeyError, ValueError):
+            gap = DEPTH
+        behind = not backfill and gap > 1
+        reread_b = not state.get("requeued_buyback")  # until 12-25 자기주식취득결정 was marked seen without being stored
+        for ty, days, pages, deep in (("D", 30, 120, 200), ("B", 30, 40, 60), ("I", 3, 60, 300)):
+            bgn = today - dt.timedelta(days=days if backfill else min(gap + 1, DEPTH) if behind else 2)
+            skip = in_pending if ty == "B" and reread_b else set(seen) | in_pending
+            rows = scan(d, ty, ymd(bgn), ymd(today), skip, pages if backfill else deep if behind else 8,
+                        stop_on_seen=not behind)
             for r in rows:
                 k = kind_of(r)
                 if k and r["rcept_no"] not in in_pending:
@@ -358,6 +367,10 @@ def collect(state, store_event, budget_s, log):
                 elif not k:
                     seen[r["rcept_no"]] = r.get("rcept_dt", "")
         state["backfilled"] = True
+        state["requeued_buyback"] = 1
+        state["scanned"] = today.isoformat()
+        if behind:
+            log(f"KR: 마지막 훑기 뒤 {gap}일치 목록을 다시 받음, 대기 {len(pending)}건")
 
         # reach further back once (older segment only), so '1달' can be compared with the month before
         if state.get("deep", 0) < DEPTH:
