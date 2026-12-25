@@ -19,6 +19,7 @@ from common import get
 BASE = "https://www.sec.gov"
 ACC = re.compile(r"(\d{10}-\d{2}-\d{6})")
 ATOM = {"a": "http://www.w3.org/2005/Atom"}
+TRIES = 12  # runs that try one filing before giving it up
 ET_TZ = dt.timezone(dt.timedelta(hours=-5))
 
 
@@ -247,12 +248,15 @@ def collect(state, store_event, budget_s, log):
     def fetch(it):
         try:
             raw = sec.get(f"{BASE}/Archives/edgar/data/{it['cik']}/{it['acc']}.txt")
-            return it, (parse_form4(raw.decode("utf-8", "replace")) if raw else None), None
+            if raw is None:  # 403: EDGAR may be blocking us, not only missing the file
+                raise PermissionError(it["acc"])
+            return it, parse_form4(raw.decode("utf-8", "replace")), None
         except Exception as e:
             return it, None, e
 
     n = kept = failed = 0
     bad_batches = 0
+    later = []  # failed in this run
     with ThreadPoolExecutor(4) as pool:
         while pending and time.time() - t0 < budget_s and bad_batches < 3:
             batch = [pending.pop(0) for _ in range(min(40, len(pending)))]
@@ -261,8 +265,8 @@ def collect(state, store_event, budget_s, log):
                 if err is not None:  # timeout / 503: try again in a later run
                     errs += 1
                     it["_tries"] = it.get("_tries", 0) + 1
-                    if it["_tries"] < 4:
-                        pending.append(it)
+                    if it["_tries"] < TRIES:
+                        later.append(it)
                     else:
                         seen[it["acc"]] = it["date"]
                     continue
@@ -291,6 +295,7 @@ def collect(state, store_event, budget_s, log):
                 time.sleep(10)
             else:
                 bad_batches = 0
+    pending += later
     pending.sort(key=lambda p: (p["date"], p["acc"]), reverse=True)
     log(f"US: 읽음 {n}건, 장내거래 {kept}건, 실패 {failed}건(다음에 다시), 남은 대기 {len(pending)}건, "
         f"요청 {sec.calls}회, 403 {sec.forbidden}회{', EDGAR 응답 지연으로 일찍 멈춤' if bad_batches >= 3 else ''}")

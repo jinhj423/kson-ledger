@@ -31,8 +31,9 @@ export function netText(mk, v) {
   return `${sign}${a >= 100 ? Math.round(a).toLocaleString('ko-KR') : a.toFixed(1)}억`;
 }
 
-// The earlier period's total, rebuilt from this period's total and the change.
+// The earlier period's total: the stored one, else rebuilt from this period's total and the change.
 export function prevNetText(mk, w) {
+  if (Number.isFinite(w.prevNetAmt)) return netText(mk, w.prevNetAmt / (mk === 'us' ? 1e6 : 1e8));
   const diff = magnitude(w.diffTxt);
   return netText(mk, w.diffUp ? w.net - diff : w.net + diff);
 }

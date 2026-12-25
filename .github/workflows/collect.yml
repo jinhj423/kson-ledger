@@ -28,14 +28,26 @@ jobs:
 
       - name: Get previous data
         run: |
-          git clone --quiet --depth 1 --branch data "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data || mkdir -p data
-          rm -rf data/.git
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          # data 브랜치가 정말 없을 때만 빈 폴더로 시작한다. 잠깐 못 받은 것이면 실패로 끝낸다
+          # (빈 폴더로 이어 가면 아래 강제 푸시가 쌓인 자료를 지운다).
+          for i in 1 2 3 4 5; do
+            rc=0
+            git ls-remote --exit-code "$url" refs/heads/data > /dev/null || rc=$?
+            if [ "$rc" = 2 ]; then mkdir -p data; exit 0; fi
+            rm -rf data
+            if [ "$rc" = 0 ] && git clone --quiet --depth 1 --branch data "$url" data; then rm -rf data/.git; exit 0; fi
+            sleep $((i * 10))
+          done
+          echo "::error::data 브랜치를 받지 못함"
+          exit 1
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Collect
+        timeout-minutes: 17 # 작업 전체(20분)가 취소되면 다음 실행을 못 부른다
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
