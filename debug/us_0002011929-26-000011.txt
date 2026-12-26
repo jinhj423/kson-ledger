@@ -1,0 +1,164 @@
+<SEC-DOCUMENT>0002011929-26-000011.txt : 20261222
+<SEC-HEADER>0002011929-26-000011.hdr.sgml : 20261222
+<ACCEPTANCE-DATETIME>20261222071537
+ACCESSION NUMBER:		0002011929-26-000011
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20261221
+FILED AS OF DATE:		20261222
+DATE AS OF CHANGE:		20261222
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Karellis Nikolaos
+		CENTRAL INDEX KEY:			0002011929
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-33869
+		FILM NUMBER:		261666589
+
+	MAIL ADDRESS:	
+		STREET 1:		C/O STAR BULK MANAGEMENT INC
+		STREET 2:		40 AG KONSTANTINOU MAROUSI
+		CITY:			ATHENS
+		STATE:			J3
+		ZIP:			15124
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Star Bulk Carriers Corp.
+		CENTRAL INDEX KEY:			0001386716
+		STANDARD INDUSTRIAL CLASSIFICATION:	DEEP SEA FOREIGN TRANSPORTATION OF FREIGHT [4412]
+		ORGANIZATION NAME:           	01 Energy & Transportation
+		EIN:				000000000
+		STATE OF INCORPORATION:			1T
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		ADDRESS IS A NON US LOCATION: 	YES
+		STREET 1:		C/O STAR BULK MANAGEMENT INC.
+		STREET 2:		40 AGIOU KONSTANTINOU STR, MAROUSSI
+		CITY:			ATHENS
+		PROVINCE COUNTRY:   	J3
+		ZIP:			14124
+		BUSINESS PHONE:		011-30-210-617-8400
+
+	MAIL ADDRESS:	
+		ADDRESS IS A NON US LOCATION: 	YES
+		STREET 1:		C/O STAR BULK MANAGEMENT INC.
+		STREET 2:		40 AGIOU KONSTANTINOU STR, MAROUSSI
+		CITY:			ATHENS
+		PROVINCE COUNTRY:   	J3
+		ZIP:			14124
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>primary_doc.xml
+<DESCRIPTION>PRIMARY DOCUMENT
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-21</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001386716</issuerCik>
+        <issuerName>Star Bulk Carriers Corp.</issuerName>
+        <issuerTradingSymbol>SBLK</issuerTradingSymbol>
+        <issuerForeignTradingSymbol>SBLK</issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002011929</rptOwnerCik>
+            <rptOwnerName>Karellis Nikolaos</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>true</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>C/O STAR BULK MANAGEMENT INC</rptOwnerStreet1>
+            <rptOwnerStreet2>40 AG KONSTANTINOU MAROUSI</rptOwnerStreet2>
+            <rptOwnerCity>ATHENS</rptOwnerCity>
+            <rptOwnerNonUSStateTerritory></rptOwnerNonUSStateTerritory>
+            <rptOwnerCountry>J3</rptOwnerCountry>
+            <rptOwnerZipCode>15124</rptOwnerZipCode>
+            <rptOwnerStateDescription>GREECE</rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>1</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>0</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common shares, par value $0.01 per share</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-21</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>S</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness>
+                <value></value>
+            </transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>2000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>56340</value>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>7580</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Sold shares were listed on EURONEXT ATHENS, and sold at EUR 26.31 per share.
+Sale proceeds denominated in USD for filing purposes (pursuant to conversion rate
+1 EUR=$1.0707 as of date of sale)</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>Nikolaos Karellis</signatureName>
+        <signatureDate>2026-12-22</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

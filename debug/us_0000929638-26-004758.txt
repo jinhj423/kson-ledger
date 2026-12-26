@@ -1,0 +1,258 @@
+<SEC-DOCUMENT>0000929638-26-004758.txt : 20261218
+<SEC-HEADER>0000929638-26-004758.hdr.sgml : 20261218
+<ACCEPTANCE-DATETIME>20261218162116
+ACCESSION NUMBER:		0000929638-26-004758
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20261216
+FILED AS OF DATE:		20261218
+DATE AS OF CHANGE:		20261218
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Connolly Brian D
+		CENTRAL INDEX KEY:			0001539642
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	333-254800
+		FILM NUMBER:		261660520
+
+	MAIL ADDRESS:	
+		STREET 1:		545 BOYLSTON STREET, 8TH FLOOR
+		CITY:			BOSTON
+		STATE:			MA
+		ZIP:			02116
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Kelleher Craig
+		CENTRAL INDEX KEY:			0001876454
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	333-254800
+		FILM NUMBER:		261660519
+
+	MAIL ADDRESS:	
+		STREET 1:		545 BOYLSTON STREET 8TH FLOOR
+		CITY:			BOSTON
+		STATE:			MA
+		ZIP:			02116
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Millstreet Capital Management LLC
+		CENTRAL INDEX KEY:			0001590729
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	333-254800
+		FILM NUMBER:		261660521
+
+	BUSINESS ADDRESS:	
+		STREET 1:		545 BOYLSTON STREET, 8TH FLOOR
+		CITY:			BOSTON
+		STATE:			MA
+		ZIP:			02116
+		BUSINESS PHONE:		617-939-0033
+
+	MAIL ADDRESS:	
+		STREET 1:		545 BOYLSTON STREET, 8TH FLOOR
+		CITY:			BOSTON
+		STATE:			MA
+		ZIP:			02116
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Ascend Wellness Holdings, Inc.
+		CENTRAL INDEX KEY:			0001756390
+		STANDARD INDUSTRIAL CLASSIFICATION:	MEDICINAL CHEMICALS & BOTANICAL PRODUCTS [2833]
+		ORGANIZATION NAME:           	03 Life Sciences
+		EIN:				830602006
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		174 NJ-17
+		CITY:			ROCHELLE PARK
+		STATE:			NJ
+		ZIP:			07662
+		BUSINESS PHONE:		(646) 661-7600
+
+	MAIL ADDRESS:	
+		STREET 1:		174 NJ-17
+		CITY:			ROCHELLE PARK
+		STATE:			NJ
+		ZIP:			07662
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	Ascend Wellness Holdings, Inc
+		DATE OF NAME CHANGE:	20210420
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	Ascend Wellness Holdings, LLC
+		DATE OF NAME CHANGE:	20181018
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>form4.xml
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-16</periodOfReport>
+
+    <notSubjectToSection16>true</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001756390</issuerCik>
+        <issuerName>Ascend Wellness Holdings, Inc.</issuerName>
+        <issuerTradingSymbol>AAWH</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001590729</rptOwnerCik>
+            <rptOwnerName>Millstreet Capital Management LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>545 BOYLSTON STREET, 8TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>BOSTON</rptOwnerCity>
+            <rptOwnerState>MA</rptOwnerState>
+            <rptOwnerZipCode>02116</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isOther>true</isOther>
+            <otherText>Former 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001539642</rptOwnerCik>
+            <rptOwnerName>Connolly Brian D</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>545 BOYLSTON STREET, 8TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>BOSTON</rptOwnerCity>
+            <rptOwnerState>MA</rptOwnerState>
+            <rptOwnerZipCode>02116</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isOther>true</isOther>
+            <otherText>Former 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001876454</rptOwnerCik>
+            <rptOwnerName>Kelleher Craig</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>545 BOYLSTON STREET 8TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>BOSTON</rptOwnerCity>
+            <rptOwnerState>MA</rptOwnerState>
+            <rptOwnerZipCode>02116</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isOther>true</isOther>
+            <otherText>Former 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>false</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Class A Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-16</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>S</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>22363044</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>0.2</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>0</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>See Footnote</value>
+                    <footnoteId id="F1"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Millstreet Capital Management LLC (&quot;Millstreet&quot;) provides investment advisory services to private investment funds and accounts (&quot;Accounts&quot;) and, in such capacity, may be deemed to beneficially own securities held for the accounts of such Accounts. Mr. Connolly and Mr. Kelleher are Managing Members of Millstreet. Each of the Reporting Persons disclaims beneficial ownership of the securities of the Issuer previously reported as beneficially owned by the Reporting Persons, except to the extent of its or his pecuniary interest therein, and the filing of this Form 4 shall not be construed as an admission that any of the Reporting Persons was the beneficial owner of any such shares for purposes of Section 16(a) of the Securities Exchange Act of 1934 or for any other purpose.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>MILLSTREET CAPITAL MANAGEMENT LLC By: /s/ Craig M. Kelleher, Managing Member</signatureName>
+        <signatureDate>2026-12-18</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>/s/ Brian D. Connolly, Individually</signatureName>
+        <signatureDate>2026-12-18</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>/s/ Craig M. Kelleher, Individually</signatureName>
+        <signatureDate>2026-12-18</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>
