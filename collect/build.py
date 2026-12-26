@@ -174,8 +174,9 @@ def price_flag(evs):
             others = sorted(x for j, (_, x, _, _) in enumerate(rows) if j != i)
             if len(others) >= 2:
                 m = len(others) // 2
-                med = others[m] if len(others) % 2 else (others[m - 1] + others[m]) / 2
-                if off(p, med) and not any(w != who and abs((d - day).days) <= 14 and not off(p, x)
+                # even count: both middle values, not their mean (UUU $5.01 vs [$5.09, $5,134] -> $2,569)
+                mids = others[m:m + 1] if len(others) % 2 else others[m - 1:m + 1]
+                if all(off(p, x) for x in mids) and not any(w != who and abs((d - day).days) <= 14 and not off(p, x)
                                            for j, (_, x, d, w) in enumerate(rows) if j != i):
                     bad.add(eid)
     return bad

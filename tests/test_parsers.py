@@ -432,6 +432,14 @@ def test_price_flag_and_filtered_rank():
          (17.5, "2026-09-18"), (18.2, "2026-10-20")))]
     gpus[4]["who"] = gpus[3]["who"]
     assert price_flag(gpus) == {"u33", "u34", "u35"}
+    # UUU 0001214659-26-011872 $5.01 / -011957 $5.0889 next to the same director's -012438 $5,134 (the price the
+    # original states): with two others the "median" was their mean ($2,569) and flagged both $5 buys once the
+    # older reports aged out (12-27). With an even count a price is off only when 10x from both middle values
+    uuu = [ev(50 + i, "UUU", "UNIVERSAL SAFETY PRODUCTS, INC.", "이사", q, p, day=d) for i, (q, p, d) in enumerate(
+        ((100, 5.01, "2026-09-22"), (15434, 5.0889, "2026-09-24"), (18000, 5134.0, "2026-10-01")))]
+    for e in uuu:
+        e["who"] = "AULT MILTON C III"
+    assert price_flag(uuu) == {"u52"}
     # rows of one report on the same side, within 14 days, 10x apart: flagged even when the company has no
     # other report to compare with. LOOP 0001733547-26-000004 bought 15,893,835 @ $203 and 596,165 @ $0.203
     # on 2026-11-25 ($3.2B); 바이오인프라 20261012000115 10,000 @ 6,723,919원 (10-08) and 500 @ 321,838원 (10-12)
@@ -502,6 +510,42 @@ def test_resample_saves_raw_once():
 
     run.resample(d, listing, down, logs.append)
     assert calls == ["20261124000331"], calls
+
+
+def test_resample_saves_buyback_apart():
+    # 자사주 결정 금액 0 (매커스 20261105000118 등 5건): tsstkAqDecsn had no row for the number. Its document goes to
+    # debug/kb_ (the trade parser cannot read it: kr_ would raise ④) with the API's answer for the company around it
+    import io
+    import tempfile
+    import zipfile
+    import run
+    d = tempfile.mkdtemp()
+    listing = os.path.join(d, "resample.txt")
+    with open(listing, "w", encoding="utf-8") as f:
+        f.write("20261105000118 매커스 자사주 금액 0\n20261126000250 삼성전자\n")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("doc.xml", "<DOCUMENT>자기주식 취득 결정</DOCUMENT>")
+    calls = []
+
+    def fetch(no):
+        calls.append(no)
+        return buf.getvalue()
+
+    def api(no, corp):
+        calls.append((no, corp))
+        return '{"status":"013","message":"조회된 데이타가 없습니다."}'.encode()
+
+    logs = []
+    run.resample(d, listing, fetch, logs.append, buyback={"20261105000118": "00596677"}, api=api)
+    assert calls == [("20261105000118", "00596677"), "20261105000118", "20261126000250"], calls
+    dbg = os.path.join(d, "debug")
+    assert sorted(os.listdir(dbg)) == ["kb_20261105000118.json", "kb_20261105000118.xml", "kr_20261126000250.xml"]
+    with open(os.path.join(dbg, "kb_20261105000118.json"), encoding="utf-8") as f:
+        assert '"013"' in f.read()
+    calls.clear()
+    run.resample(d, listing, fetch, logs.append, buyback={"20261105000118": "00596677"}, api=api)
+    assert calls == []
 
 
 def test_prune_debug_keeps_200_and_listed():
