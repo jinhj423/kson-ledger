@@ -975,6 +975,113 @@ def test_buyback_reports_are_read():
     assert store == {}
 
 
+# 자기주식 취득 결정 표, 원문 그대로 (debug/kb_, 12-27 받음; WIDTH·HEIGHT 속성만 뺌). tsstkAqDecsn에는 이 번호의 행이 없고
+# 같은 회사의 다른 번호(정정본으로 보임)만 있었음 -> 정정본 대신 그 보고서 원문의 양식 코드(ACODE·AUNIT)로 읽음
+ONTIDE_20261118000345 = """
+<TR ACOPY="N" ADELETE="N" HEIGHT="30">
+<TD ROWSPAN="2" COLSPAN="2" VALIGN="MIDDLE" AUPDATECONT="N" ENG="1. Number of shares to be acquired (shrs.)">1. 취득예정주식(주)</TD>
+<TD ALIGN="CENTER" AUPDATECONT="N" ENG="Common stock">보통주식</TD>
+<TE COLSPAN="3" ALIGN="RIGHT" ACODE="ACQ_OSTK">-</TE>
+</TR>
+<TR ACOPY="N" ADELETE="N" HEIGHT="30">
+<TD ALIGN="CENTER" AUPDATECONT="N" ENG="Different classes of stocks">기타주식</TD>
+<TE COLSPAN="3" ALIGN="RIGHT" ACODE="ACQ_ESTK">2,087,682</TE>
+</TR>
+<TR ACOPY="N" ADELETE="N" HEIGHT="30">
+<TD ROWSPAN="2" COLSPAN="2" VALIGN="MIDDLE" AUPDATECONT="N" ENG="2. Estimated acquisition amount (KRW)">2. 취득예정금액(원)</TD>
+<TD ALIGN="CENTER" AUPDATECONT="N" ENG="Common stock">보통주식</TD>
+<TE COLSPAN="3" ALIGN="RIGHT" ACODE="ACQ_OSTK_PRC">-</TE>
+</TR>
+<TR ACOPY="N" ADELETE="N" HEIGHT="30">
+<TD ALIGN="CENTER" AUPDATECONT="N" ENG="Different classes of stocks">기타주식</TD>
+<TE COLSPAN="3" ALIGN="RIGHT" ACODE="ACQ_ESTK_PRC">4,280,327,389</TE>
+</TR>
+<TR ACOPY="N" ADELETE="N" HEIGHT="30">
+<TD ROWSPAN="2" COLSPAN="2" VALIGN="MIDDLE" AUPDATECONT="N" ENG="3. Scheduled acquisition period">3. 취득예상기간</TD>
+<TD ALIGN="CENTER" AUPDATECONT="N" ENG="Start date">시작일</TD>
+<TU COLSPAN="3" ALIGN="CENTER" AUNIT="ACQ_BGN" AUNITVALUE="20261118">2026년 11월 18일</TU>
+</TR>
+<TR ACOPY="N" ADELETE="N" HEIGHT="30">
+<TD ALIGN="CENTER" AUPDATECONT="N" ENG="End date">종료일</TD>
+<TU COLSPAN="3" ALIGN="CENTER" AUNIT="ACQ_END" AUNITVALUE="20261118">2026년 11월 18일</TU>
+</TR>
+<TR ACOPY="N" ADELETE="N" HEIGHT="30">
+<TD COLSPAN="3" AUPDATECONT="N" ENG="6. Acquisition method">6. 취득방법</TD>
+<TE COLSPAN="3" ACODE="ACQ_MTH" VALIGN="MIDDLE">장외 직접 매수</TE>
+</TR>
+"""
+# 매커스 20261105000118 (API에는 20261105000183만): 보통주식 칸
+MAKUS_20261105000118 = ('<TE COLSPAN="3" ALIGN="RIGHT" ACODE="ACQ_OSTK_PRC">9,760,000,000</TE>'
+                        '<TE COLSPAN="3" ALIGN="RIGHT" ACODE="ACQ_ESTK_PRC">-</TE>'
+                        '<TU COLSPAN="3" ALIGN="CENTER" AUNIT="ACQ_BGN" AUNITVALUE="20261106">2026년 11월 06일</TU>'
+                        '<TU COLSPAN="3" ALIGN="CENTER" AUNIT="ACQ_END" AUNITVALUE="20270204">2027년 02월 04일</TU>'
+                        '<TE COLSPAN="3" ACODE="ACQ_MTH" VALIGN="MIDDLE">코스닥시장을 통한 장내 직접취득</TE>')
+
+
+def test_buyback_amount_from_its_own_document():
+    import dart
+    assert dart.parse_buyback(ONTIDE_20261118000345) == {
+        "amt": 4280327389.0, "from": "2026년 11월 18일", "to": "2026년 11월 18일", "how": "장외 직접 매수"}
+    assert dart.parse_buyback(MAKUS_20261105000118)["amt"] == 9760000000.0
+    assert dart.parse_buyback("<DOCUMENT>자기주식 취득 결정</DOCUMENT>") == {}
+
+
+def test_buyback_without_api_row_reads_the_document():
+    import io
+    import zipfile
+    import dart
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("doc.xml", MAKUS_20261105000118)
+
+    class D:
+        calls = []
+
+        def call(self, name, **p):
+            self.calls.append(name)
+            if name == "document.xml":
+                return buf.getvalue()
+            return {"list": [{"rcept_no": "20261105000183", "aqpln_prc_ostk": "9,760,000,000", "aq_mth": "다른 번호"}]}
+
+    item = {"rcept_no": "20261105000118", "rcept_dt": "20261105", "corp_code": "00596677", "corp_name": "매커스",
+            "stock_code": "093520", "corp_cls": "K", "flr_nm": "매커스"}
+    ev = dart.build_buyback(D(), item, "2026-12-28T04:40")
+    assert (ev["amt"], ev["from"], ev["to"], ev["how"]) == (
+        9760000000.0, "2026년 11월 06일", "2027년 02월 04일", "코스닥시장을 통한 장내 직접취득"), ev
+    assert D.calls == ["tsstkAqDecsn.json", "document.xml"]
+    D.calls.clear()  # the API has the row: no document read (케이옥션 무상수증 amt 0 stays 0)
+    item = dict(item, rcept_no="20261105000183")
+    assert dart.build_buyback(D(), item, "2026-12-28T04:40")["how"] == "다른 번호" and D.calls == ["tsstkAqDecsn.json"]
+
+
+def test_stored_zero_buybacks_reread_from_debug():
+    import json
+    import tempfile
+    import run
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "events", "kr"))
+    os.makedirs(os.path.join(d, "debug"))
+    base = {"mk": "kr", "t": "buyback", "date": "2026-11-18", "seen": "2026-12-25T18:50", "cls": "코스피", "amt": 0.0}
+    ont = dict(base, id="20261118000345", co="온타이드", who="온타이드", **{"from": "", "to": "", "how": ""})
+    gift = dict(base, id="20261118000999", co="케이옥션", who="케이옥션", how="무상수증", **{"from": "2027년 01월 04일", "to": ""})
+    with open(os.path.join(d, "events", "kr", "2026-11-18.json"), "w") as f:
+        json.dump([ont, gift], f)
+    with open(os.path.join(d, "debug", "kb_20261118000345.xml"), "w", encoding="utf-8") as f:
+        f.write(ONTIDE_20261118000345)
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
+    try:
+        store, logs = run.Store("kr"), []
+        assert run.reread_kb(d, store, logs.append) == 1
+        store.flush()
+        assert run.reread_kb(d, run.Store("kr"), logs.append) == 0
+    finally:
+        run.DATA, run.KEEP_DAYS = old_data
+    with open(os.path.join(d, "events", "kr", "2026-11-18.json"), encoding="utf-8") as f:
+        got = {e["id"]: e for e in json.load(f)}
+    assert got[ont["id"]] == dict(ont, amt=4280327389.0, how="장외 직접 매수", **{"from": "2026년 11월 18일", "to": "2026년 11월 18일"})
+    assert got[gift["id"]] == gift
+
+
 def test_subsidiary_notices_are_not_the_holding_company_own():
     # 2026-10-28 SK스퀘어 20261028800051 '자기주식취득결정' (exchange list, no tsstkAqDecsn record, amt 0) came the same
     # day as SK하이닉스 20261028000014 주요사항보고서 (20조원); 현대지에프홀딩스 800324 = 현대그린푸드 000166 (11-03)

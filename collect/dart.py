@@ -324,7 +324,22 @@ def build_buyback(d, item, seen_at):
     ev["from"] = r.get("aqexpd_bgd", "")
     ev["to"] = r.get("aqexpd_edd", "")
     ev["how"] = (r.get("aq_mth") or "").strip()[:40]
+    if not r:  # the API has no row for this number (매커스 20261105000118: only 20261105000183): read the report itself
+        raw = d.call("document.xml", rcept_no=item["rcept_no"])
+        ev.update(parse_buyback(unzip_text(raw)) if raw else {})
     return ev
+
+
+def parse_buyback(text):
+    """Amount, period and method of a 자기주식 취득 결정 from its own document, by the form's cell codes."""
+    def cell(code):
+        m = re.search(rf'<T[EU]\b[^>]*\b(?:ACODE|AUNIT)="{code}"[^>]*>(.*?)</T[EU]>', text, re.S)
+        return _clean(m.group(1)) if m else None
+    o, e = cell("ACQ_OSTK_PRC"), cell("ACQ_ESTK_PRC")
+    if o is None and e is None:
+        return {}
+    return {"amt": to_num(o) + to_num(e), "from": cell("ACQ_BGN") or "", "to": cell("ACQ_END") or "",
+            "how": (cell("ACQ_MTH") or "")[:40]}
 
 
 def collect(state, store_event, budget_s, log):

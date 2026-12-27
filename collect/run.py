@@ -179,6 +179,22 @@ def reread_kr(data, store, log):
     return n
 
 
+def reread_kb(data, store, log):
+    """Stored buybacks with amount 0 whose document is in debug/kb_<no>.xml: amount, period, method from it."""
+    raws = {os.path.basename(p)[3:-4]: p for p in glob.glob(os.path.join(data, "debug", "kb_*.xml"))}
+    n = 0
+    for ev in store.prune_and_load() if raws else []:
+        if ev.get("t") != "buyback" or ev.get("amt") or ev["id"] not in raws:
+            continue
+        with open(raws[ev["id"]], encoding="utf-8", errors="replace") as f:
+            got = dart.parse_buyback(f.read())
+        if got.get("amt"):
+            store.add(dict(ev, **got))
+            n += 1
+            log(f"KR: 자사주 결정 원문으로 다시 읽음 {ev['id']}")
+    return n
+
+
 def drop_exchange_buybacks(store, log):
     """Stored buybacks from the exchange list (rcept_no ..80.., not a 주요사항보고서 ..00..): a holding company's notice of
     a subsidiary's buyback, shown as its own with no amount (SK스퀘어 20261028800051); dart.kind_of no longer takes them."""
@@ -256,7 +272,7 @@ def main():
                  api=lambda no, corp: get(dart.API + "tsstkAqDecsn.json?" + urllib.parse.urlencode(
                      {"crtfc_key": key, "corp_code": corp, "bgn_de": since(no),
                       "end_de": now_kst().strftime("%Y%m%d")}), timeout=30, tries=1))
-    if reread_kr(DATA, kr, log) + drop_exchange_buybacks(kr, log):
+    if reread_kr(DATA, kr, log) + reread_kb(DATA, kr, log) + drop_exchange_buybacks(kr, log):
         kr.flush()
 
     us_state = load_json(os.path.join(DATA, "state", "us.json"), {})
