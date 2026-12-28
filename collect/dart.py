@@ -283,9 +283,14 @@ def trade_fields(rows, report_date):
     return ev
 
 
-def requeue_unparsed(state, events, flag="requeued", want=lambda e: e.get("parsed") is False):
+def no_rate(e):
+    """Major report stored with no holding, no change and no reason: majorstock did not list it when it was read."""
+    return not e.get("rate") and not e.get("rateChg") and not e.get("reason")
+
+
+def requeue_unparsed(state, events, flag="requeued", want=lambda e: e.get("parsed") is False, kind="trade"):
     """Once per `flag`: stored trade reports that were never read (document not ready, or an older parser;
-    with no_holder: elestock did not list them yet) -> retry list."""
+    with no_holder: elestock did not list them yet; kind 'major' with no_rate: majorstock did not) -> retry list."""
     if state.get(flag):
         return 0
     state[flag] = 1
@@ -294,11 +299,11 @@ def requeue_unparsed(state, events, flag="requeued", want=lambda e: e.get("parse
     have = {r["rcept_no"] for r in retry}
     n = 0
     for e in events:
-        if e.get("t") == "trade" and want(e) and e["id"] not in have:
+        if e.get("t") == kind and want(e) and e["id"] not in have:
             retry.append({"rcept_no": e["id"], "rcept_dt": e["date"].replace("-", ""), "corp_code": e.get("corp", ""),
                           "corp_name": e.get("co", ""), "stock_code": e.get("code", ""),
                           "corp_cls": cls.get(e.get("cls"), ""), "flr_nm": e.get("who", ""),
-                          "_k": "trade", "_seen": e.get("seen", "")})
+                          "_k": kind, "_seen": e.get("seen", "")})
             n += 1
     return n
 
@@ -312,6 +317,8 @@ def build_major(d, item, seen_at):
     ev["reason"] = (r.get("report_resn") or "").strip()[:80]
     ev["new"] = ev["rate"] >= 5 and ("신규" in (r.get("report_tp") or "") + ev["reason"]
                                      or abs(ev["rate"] - ev["rateChg"]) < 0.01)
+    if not r:  # read the day it was filed, majorstock lists it about a day later (12-09~): collect() reads it again
+        ev["_norow"] = True
     return ev
 
 
@@ -432,7 +439,7 @@ def collect(state, store_event, budget_s, log):
                 else:
                     seen[item["rcept_no"]] = item["rcept_dt"]
                 continue
-            if ev.pop("_noraw", False):
+            if ev.pop("_noraw", False) | ev.pop("_norow", False):
                 retry.append(dict(item, _seen=seen_at))
             store_event(ev)
             seen[item["rcept_no"]] = item["rcept_dt"]
@@ -446,7 +453,8 @@ def collect(state, store_event, budget_s, log):
                 retry.append(item)
                 continue
             try:
-                ev = build_trade(d, item, item.get("_seen") or seen_at, debug)
+                at = item.get("_seen") or seen_at
+                ev = build_major(d, item, at) if item.get("_k") == "major" else build_trade(d, item, at, debug)
             except RateLimited:
                 todo.insert(0, item)
                 raise
@@ -456,7 +464,7 @@ def collect(state, store_event, budget_s, log):
             tried += 1
             item["_rt"] = item.get("_rt", 0) + 1
             item["_at"] = seen_at
-            if ev is not None and not ev.pop("_noraw", False):  # still no document: keep the stored event
+            if ev is not None and not (ev.pop("_noraw", False) | ev.pop("_norow", False)):  # still none: keep the stored one
                 store_event(ev)
                 fixed += 1
                 continue

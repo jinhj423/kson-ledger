@@ -229,7 +229,8 @@ def prune_seen(state, keep_days):
 
 
 def requeue_kr(state, store, log):
-    """Once each: stored KR trades never read, and those stored with no role/holding -> dart's retry list."""
+    """Once each: stored KR trades never read, those stored with no role/holding, and majors with no rate -> dart's
+    retry list."""
     if not state.get("requeued"):
         n = dart.requeue_unparsed(state, store.prune_and_load())
         log(f"KR: 저장된 못 읽은 보고 {n}건을 원문 다시 읽기 목록에 넣음")
@@ -239,6 +240,10 @@ def requeue_kr(state, store, log):
     if not state.get("requeued_late"):  # left the list after RETRY reads, before hourly reads (12-15 evening)
         n = dart.requeue_unparsed(state, store.prune_and_load(), "requeued_late")
         log(f"KR: 원문이 늦어 못 읽은 보고 {n}건을 다시 읽기 목록에 넣음")
+    if not state.get("requeued_major"):  # read the day they were filed, before majorstock listed them (12-09~)
+        n = dart.requeue_unparsed(state, store.prune_and_load(), "requeued_major", dart.no_rate, "major")
+        if n:
+            log(f"KR: 보유비율 없이 저장된 대량보유 보고 {n}건을 다시 읽기 목록에 넣음")
 
 
 def main():
