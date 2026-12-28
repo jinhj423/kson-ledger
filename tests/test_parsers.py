@@ -652,8 +652,9 @@ def test_audit_data():
         a.get("norole_us"), a.get("norole_raw_us"), a.get("norole1_us"))
 
 
-def _run_dart(state, docs, store, calls):
-    """dart.collect against a stand-in OpenDART: no new listings, no elestock rows, document.xml from `docs`."""
+def _run_dart(state, docs, store, calls, major=None):
+    """dart.collect against a stand-in OpenDART: no new listings, no elestock rows, document.xml from `docs`,
+    majorstock rows from `major` (corp_code -> rows)."""
     import json
     import dart
 
@@ -662,6 +663,9 @@ def _run_dart(state, docs, store, calls):
         calls.append(name)
         if name == "document.xml":  # not in docs: DART 014 (file not published yet)
             return docs.get(url.split("rcept_no=")[1][:14]) or b"<result><status>014</status></result>"
+        if name == "majorstock.json":
+            rows = (major or {}).get(url.split("corp_code=")[1][:8])
+            return json.dumps({"status": "000", "list": rows} if rows else {"status": "013"}).encode()
         return json.dumps({"status": "013"} if name == "elestock.json" else {"status": "000", "list": []}).encode()
     old_get, old_key = dart.get, os.environ.get("DART_API_KEY")
     dart.get, os.environ["DART_API_KEY"] = get, "test"
@@ -860,6 +864,77 @@ def test_run_requeues_stored_unparsed_again_once():
         run.requeue_kr(state, run.Store("kr"), logs.append)
         assert [(r["rcept_no"], r["_seen"]) for r in state["retry"]] == [("20261215000418", "2026-12-15T17:10")]
         assert state["requeued_late"] == 1 and len(logs) == 1 and "1건" in logs[0], logs
+        run.requeue_kr(state, run.Store("kr"), logs.append)  # once only
+        assert len(state["retry"]) == 1 and len(logs) == 1
+    finally:
+        run.DATA, run.KEEP_DAYS = old_data
+
+
+# From 12-09 reports are read the day they are filed, and majorstock lists a 대량보유 report about a day later
+# (data branch 12-29: filed 12-01, read 12-02 -> 47 of 47 listed; filed 12-28, read 12-28 -> 35 of 41 not yet).
+# Unlisted ones were stored with rate 0 / change 0 / no reason and never read again (587, 505 of them since 12-09).
+# Stand-in majorstock row, same fields build_major reads (메가스터디's own trade report 20261228000166: 46.16%, +0.29).
+MAJOR_ROW = {"rcept_no": "20261228000172", "repror": "메가스터디", "stkrt": "46.16", "stkrt_irds": "0.29",
+             "report_tp": "일반", "report_resn": "장내매수"}
+
+
+def test_major_read_again_until_majorstock_lists_it():
+    import dart
+    item = {"rcept_no": "20261228000172", "rcept_dt": "20261228", "corp_code": "01234568", "corp_name": "메가엠디",
+            "stock_code": "133750", "corp_cls": "K", "flr_nm": "메가스터디", "_k": "major"}
+    state = {"backfilled": True, "deep": dart.DEPTH, "seen": {}, "pending": [item]}
+    store, major = {}, {}
+    _run_dart(state, {}, store, [], major)
+    ev = store["20261228000172"]  # shown right away, as before
+    assert (ev["rate"], ev["rateChg"], ev["reason"]) == (0.0, 0.0, "") and "_norow" not in ev, ev
+    assert [r["rcept_no"] for r in state["retry"]] == ["20261228000172"]
+    seen = ev["seen"]
+    _run_dart(state, {}, store, [], major)  # still not listed: kept as stored, read again later
+    assert store["20261228000172"]["rate"] == 0.0 and len(state["retry"]) == 1
+    major["01234568"] = [MAJOR_ROW]
+    _run_dart(state, {}, store, [], major)
+    ev = store["20261228000172"]
+    assert (ev["rate"], ev["rateChg"], ev["reason"], ev["seen"], ev["t"]) == (46.16, 0.29, "장내매수", seen, "major"), ev
+    assert state["retry"] == []
+
+
+def test_requeue_stored_majors_without_rate_once():
+    # rate 0 with a change (sold out) or with a reason is what majorstock said: kept
+    import dart
+    evs = [{"id": "20261228000172", "t": "major", "date": "2026-12-28", "seen": "2026-12-28T17:20", "code": "133750",
+            "co": "메가엠디", "corp": "01234568", "cls": "코스닥", "who": "메가스터디", "rate": 0.0, "rateChg": 0.0,
+            "reason": "", "new": False},
+           {"id": "20261228000173", "t": "major", "date": "2026-12-28", "rate": 0.0, "rateChg": -5.3, "reason": "장내매도"},
+           {"id": "20261228000174", "t": "major", "date": "2026-12-28", "rate": 0.0, "rateChg": 0.0, "reason": "보유 주식수 변동"},
+           {"id": "20261228000166", "t": "trade", "date": "2026-12-28", "role": "", "rate": 0.0, "rateChg": 0.0}]
+    state = {"backfilled": True, "deep": dart.DEPTH, "seen": {}, "pending": []}
+    assert dart.requeue_unparsed(state, evs, "requeued_major", dart.no_rate, "major") == 1
+    assert dart.requeue_unparsed(state, evs, "requeued_major", dart.no_rate, "major") == 0  # once only
+    r = state["retry"][0]
+    assert (r["rcept_no"], r["_k"], r["corp_code"], r["corp_cls"], r["_seen"]) == (
+        "20261228000172", "major", "01234568", "K", "2026-12-28T17:20")
+    store = {}
+    _run_dart(state, {}, store, [], {"01234568": [MAJOR_ROW]})
+    ev = store["20261228000172"]
+    assert (ev["rate"], ev["who"], ev["co"], ev["seen"]) == (46.16, "메가스터디", "메가엠디", "2026-12-28T17:20"), ev
+    assert state["retry"] == []
+
+
+def test_run_requeues_stored_majors_without_rate_once():
+    import json
+    import tempfile
+    import run
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "events", "kr"))
+    with open(os.path.join(d, "events", "kr", "2026-12-28.json"), "w") as f:
+        json.dump([{"id": "20261228000172", "t": "major", "date": "2026-12-28", "rate": 0.0, "rateChg": 0.0, "reason": ""},
+                   {"id": "20261228000173", "t": "major", "date": "2026-12-28", "rate": 7.1, "rateChg": 7.1}], f)
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
+    try:
+        state, logs = {"requeued": 1, "requeued_holder": 1, "requeued_late": 1}, []
+        run.requeue_kr(state, run.Store("kr"), logs.append)
+        assert [r["rcept_no"] for r in state["retry"]] == ["20261228000172"] and state["requeued_major"] == 1
+        assert len(logs) == 1 and "1건" in logs[0], logs
         run.requeue_kr(state, run.Store("kr"), logs.append)  # once only
         assert len(state["retry"]) == 1 and len(logs) == 1
     finally:
