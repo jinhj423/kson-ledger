@@ -548,6 +548,42 @@ def test_resample_saves_buyback_apart():
     assert calls == []
 
 
+def test_resample_saves_major_apart():
+    # 대량보유 보고 62건 (신일제약 20261224000137 등): majorstock never listed the number after 10 reads. Its document goes
+    # to debug/km_ (kr_ would raise ④) with majorstock's answer for the company (is it there under another number?)
+    import io
+    import tempfile
+    import zipfile
+    import run
+    d = tempfile.mkdtemp()
+    listing = os.path.join(d, "resample.txt")
+    with open(listing, "w", encoding="utf-8") as f:
+        f.write("20261224000137 신일제약 대량보유 보유비율 없음\n20261105000118 매커스\n20261126000250 삼성전자\n")
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("doc.xml", "<DOCUMENT>주식등의대량보유상황보고서</DOCUMENT>")
+    calls = []
+
+    def api(no, corp):
+        calls.append((no, corp))
+        return '{"status":"000","list":[{"rcept_no":"20261229000131","stkrt":"8.38"}]}'.encode()
+
+    run.resample(d, listing, lambda no: calls.append(no) or buf.getvalue(), lambda m: None,
+                 buyback={"20261105000118": "00596677"}, api=lambda no, corp: b"{}",
+                 major={"20261224000137": "00137058"}, api_major=api)
+    assert calls == [("20261224000137", "00137058"), "20261224000137", "20261105000118", "20261126000250"], calls
+    dbg = os.path.join(d, "debug")
+    assert sorted(os.listdir(dbg)) == ["kb_20261105000118.json", "kb_20261105000118.xml",
+                                       "km_20261224000137.json", "km_20261224000137.xml", "kr_20261126000250.xml"]
+    with open(os.path.join(dbg, "km_20261224000137.json"), encoding="utf-8") as f:
+        assert "20261229000131" in f.read()
+    calls.clear()
+    run.resample(d, listing, lambda no: calls.append(no) or buf.getvalue(), lambda m: None,
+                 buyback={"20261105000118": "00596677"}, api=lambda no, corp: b"{}",
+                 major={"20261224000137": "00137058"}, api_major=api)
+    assert calls == [], calls
+
+
 def test_prune_debug_keeps_200_and_listed():
     # 200 per market: "원문 확인" samples (②·③·⑥·⑦ checked against the original) are mostly not listed,
     # and pruning by name would drop them first once more originals are fetched (US had 97/100 on 2026-12-19)
@@ -596,7 +632,8 @@ def test_audit_data():
         kr("k1", parsed=False, role=""), kr("k2", buyQ=100, px=[]),  # k1: no role, no holding (⑦)
         kr("k3", sellQ=10, sellAmt=10, px=[["20261120", "s", 10, 1]]),
         {k: v for k, v in kr("k4", buyQ=5, buyAmt=0).items() if k != "px"},  # old record: no px field
-        {"id": "m1", "mk": "kr", "t": "major", "date": "2026-11-20"}])
+        {"id": "m1", "mk": "kr", "t": "major", "date": "2026-11-20"},  # ⑧ majorstock never listed it (62 on 12-30)
+        {"id": "m2", "mk": "kr", "t": "major", "date": "2026-11-20", "rate": 0.0, "rateChg": -5.1, "reason": "장내매도"}])
     put("events/us/2026-11-20.json", [
         us("a1", "ACME", 10), us("a2", "ACME", 11), us("a3", "ACME", 120),  # a3 flagged (10x off median)
         us("b1", "BETA", 5), us("b2", "BETA", 80),  # only one other report: not flagged, still odd
@@ -648,6 +685,7 @@ def test_audit_data():
     # d1 is not odd: its only sibling d2 is flagged, so it is no yardstick
     assert a["us_odd"] == (3, ["b2", "g1", "g2"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
     assert a["nohold_kr"] == (1, ["k1"])
+    assert a.get("norate_kr") == (1, ["m1"]), a.get("norate_kr")  # m2: sold out (rate 0, change -5.1) is a real answer
     assert a["norole_us"] == (1, ["n1"]) and a["norole_raw_us"] == (1, ["n2"]) and a["norole1_us"] == (1, ["n3"]), (
         a.get("norole_us"), a.get("norole_raw_us"), a.get("norole1_us"))
 

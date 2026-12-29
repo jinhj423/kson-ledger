@@ -67,30 +67,32 @@ class Store:
         return out
 
 
-def resample(data, listing, fetch, log, limit=10, buyback=None, api=None):
+def resample(data, listing, fetch, log, limit=10, buyback=None, api=None, major=None, api_major=None):
     """Save the raw DART document of each filing number in `listing` (collect/resample.txt) to
     debug/kr_<no>.xml once, so a parser problem can be fixed from the real text. A stored buyback
     ({no: corp_code}) goes to debug/kb_<no>.xml instead (not a trade report, ④ stays), with `api(no, corp)`'s
-    자사주 API answer in debug/kb_<no>.json (amount 0: that API had no row for the number)."""
+    자사주 API answer in debug/kb_<no>.json (amount 0: that API had no row for the number). A stored major
+    report goes to debug/km_<no>.xml the same way, with `api_major(no, corp)`'s majorstock answer in km_<no>.json."""
     if not os.path.exists(listing):
         return
     with open(listing, encoding="utf-8") as f:
         nos = re.findall(r"^\s*(\d{14})\b", f.read(), re.M)[:limit]
-    buyback = buyback or {}
+    buyback, major = buyback or {}, major or {}
     for no in nos:
-        kb = no in buyback
-        out = os.path.join(data, "debug", f"{'kb' if kb else 'kr'}_{no}.xml")
+        pre, call, corp, what = (("kb", api, buyback.get(no), "자사주") if no in buyback else
+                                 ("km", api_major, major.get(no), "대량보유") if no in major else ("kr", None, "", ""))
+        out = os.path.join(data, "debug", f"{pre}_{no}.xml")
         js = out[:-4] + ".json"
-        if kb and api and not os.path.exists(js):
+        if call and not os.path.exists(js):
             try:
-                body = api(no, buyback[no])
+                body = call(no, corp)
             except Exception as e:
-                log(f"KR: 자사주 API 다시 받기 {no} 실패, 다음 실행에: {type(e).__name__}")
+                log(f"KR: {what} API 다시 받기 {no} 실패, 다음 실행에: {type(e).__name__}")
                 break
             os.makedirs(os.path.dirname(js), exist_ok=True)
             with open(js, "w", encoding="utf-8") as f:
                 f.write((body or b"").decode("utf-8", "replace")[:300000])
-            log(f"KR: 자사주 API 답 받음 {no}")
+            log(f"KR: {what} API 답 받음 {no}")
         if os.path.exists(out):
             continue
         try:
@@ -270,13 +272,17 @@ def main():
     key = os.environ.get("DART_API_KEY")
     if key:
         since = lambda no: (dt.datetime.strptime(no[:8], "%Y%m%d") - dt.timedelta(days=30)).strftime("%Y%m%d")  # noqa: E731
+        stored = kr.prune_and_load()
         resample(DATA, os.path.join(os.path.dirname(__file__), "resample.txt"),
                  lambda no: get(dart.API + "document.xml?" + urllib.parse.urlencode(
                      {"crtfc_key": key, "rcept_no": no}), timeout=30, tries=1), log,
-                 buyback={e["id"]: e.get("corp", "") for e in kr.prune_and_load() if e.get("t") == "buyback"},
+                 buyback={e["id"]: e.get("corp", "") for e in stored if e.get("t") == "buyback"},
                  api=lambda no, corp: get(dart.API + "tsstkAqDecsn.json?" + urllib.parse.urlencode(
                      {"crtfc_key": key, "corp_code": corp, "bgn_de": since(no),
-                      "end_de": now_kst().strftime("%Y%m%d")}), timeout=30, tries=1))
+                      "end_de": now_kst().strftime("%Y%m%d")}), timeout=30, tries=1),
+                 major={e["id"]: e.get("corp", "") for e in stored if e.get("t") == "major"},
+                 api_major=lambda no, corp: get(dart.API + "majorstock.json?" + urllib.parse.urlencode(
+                     {"crtfc_key": key, "corp_code": corp}), timeout=30, tries=1))
     if reread_kr(DATA, kr, log) + reread_kb(DATA, kr, log) + drop_exchange_buybacks(kr, log):
         kr.flush()
 
