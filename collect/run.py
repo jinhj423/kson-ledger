@@ -246,6 +246,10 @@ def requeue_kr(state, store, log):
         n = dart.requeue_unparsed(state, store.prune_and_load(), "requeued_major", dart.no_rate, "major")
         if n:
             log(f"KR: 보유비율 없이 저장된 대량보유 보고 {n}건을 다시 읽기 목록에 넣음")
+    if not state.get("requeued_major_doc"):  # majorstock never listed them after RETRY reads (62 on 12-30): last read
+        n = dart.requeue_unparsed(state, store.prune_and_load(), "requeued_major_doc", dart.no_rate, "major", dart.RETRY)
+        if n:
+            log(f"KR: majorstock에 끝내 없는 대량보유 보고 {n}건을 원문으로 읽게 다시 읽기 목록에 넣음")
 
 
 def main():

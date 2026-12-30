@@ -288,9 +288,10 @@ def no_rate(e):
     return not e.get("rate") and not e.get("rateChg") and not e.get("reason")
 
 
-def requeue_unparsed(state, events, flag="requeued", want=lambda e: e.get("parsed") is False, kind="trade"):
+def requeue_unparsed(state, events, flag="requeued", want=lambda e: e.get("parsed") is False, kind="trade", rt=0):
     """Once per `flag`: stored trade reports that were never read (document not ready, or an older parser;
-    with no_holder: elestock did not list them yet; kind 'major' with no_rate: majorstock did not) -> retry list."""
+    with no_holder: elestock did not list them yet; kind 'major' with no_rate: majorstock did not) -> retry list.
+    `rt`: reads already done (RETRY: the next read is the last one)."""
     if state.get(flag):
         return 0
     state[flag] = 1
@@ -303,23 +304,40 @@ def requeue_unparsed(state, events, flag="requeued", want=lambda e: e.get("parse
             retry.append({"rcept_no": e["id"], "rcept_dt": e["date"].replace("-", ""), "corp_code": e.get("corp", ""),
                           "corp_name": e.get("co", ""), "stock_code": e.get("code", ""),
                           "corp_cls": cls.get(e.get("cls"), ""), "flr_nm": e.get("who", ""),
-                          "_k": kind, "_seen": e.get("seen", "")})
+                          "_k": kind, "_seen": e.get("seen", ""), "_rt": rt})
             n += 1
     return n
 
 
-def build_major(d, item, seen_at):
+def build_major(d, item, seen_at, doc=False):
     ev = base_event(item, "major", seen_at)
     r = d.majorstock(item["corp_code"]).get(item["rcept_no"], {})
     ev["who"] = r.get("repror") or ev["who"]
     ev["rate"] = to_num(r.get("stkrt"))
     ev["rateChg"] = to_num(r.get("stkrt_irds"))
     ev["reason"] = (r.get("report_resn") or "").strip()[:80]
+    if not r and doc:  # last read, still no row (신일제약 20261224000137: only the same-day 정정 000451): the report itself
+        raw = d.call("document.xml", rcept_no=item["rcept_no"])
+        r = parse_major(unzip_text(raw)) if raw else {}
+        ev.update(r)
     ev["new"] = ev["rate"] >= 5 and ("신규" in (r.get("report_tp") or "") + ev["reason"]
                                      or abs(ev["rate"] - ev["rateChg"]) < 0.01)
     if not r:  # read the day it was filed, majorstock lists it about a day later (12-09~): collect() reads it again
         ev["_norow"] = True
     return ev
+
+
+def parse_major(text):
+    """Holding after, change and reason of a 대량보유상황보고서 from its own document, by the form's summary cell codes
+    (majorstock's stkrt / stkrt_irds / report_resn: SUM_TMT_RT / SUM_TMT_RT - SUM_BMT_RT / SUM_CHN_RWN)."""
+    def cell(code):
+        m = re.search(rf'<TE\b[^>]*\bACODE="{code}"[^>]*>(.*?)</TE>', text, re.S)
+        return _clean(m.group(1)) if m else None
+    after = cell("SUM_TMT_RT")
+    if after is None:
+        return {}
+    rate = to_num(after)
+    return {"rate": rate, "rateChg": round(rate - to_num(cell("SUM_BMT_RT")), 2), "reason": (cell("SUM_CHN_RWN") or "")[:80]}
 
 
 def build_buyback(d, item, seen_at):
@@ -454,7 +472,8 @@ def collect(state, store_event, budget_s, log):
                 continue
             try:
                 at = item.get("_seen") or seen_at
-                ev = build_major(d, item, at) if item.get("_k") == "major" else build_trade(d, item, at, debug)
+                last = item.get("_rt", 0) + 1 >= RETRY and _hours(item.get("_seen"), now) >= LATE_H
+                ev = build_major(d, item, at, last) if item.get("_k") == "major" else build_trade(d, item, at, debug)
             except RateLimited:
                 todo.insert(0, item)
                 raise

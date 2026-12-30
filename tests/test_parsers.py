@@ -979,6 +979,75 @@ def test_run_requeues_stored_majors_without_rate_once():
         run.DATA, run.KEEP_DAYS = old_data
 
 
+# debug/km_20261224000137.xml (신일제약 · 더블유앤파트너스, 약식): after RETRY reads majorstock still had no row for it, only
+# the same reporter's same-day 20261224000451 (7.31%, +1.01; a 정정 report, which kind_of does not take). Summary cells,
+# attributes trimmed. All 8 debug/km_ originals have them; where majorstock lists the same-day number (대성하이텍 000600,
+# SK오션플랜트 000074, 엔키AX 000447) stkrt / stkrt_irds / report_resn = SUM_TMT_RT / SUM_TMT_RT - SUM_BMT_RT / SUM_CHN_RWN.
+SHINIL_MAJOR = ('<DOCUMENT-NAME ACODE="00637">주식등의 대량보유상황보고서(약식)</DOCUMENT-NAME>'
+                '<TE ALIGN="CENTER" ACODE="SUM_BMT_RT">6.30</TE><TE ALIGN="CENTER" ACODE="SUM_TMT_RT">8.75</TE>'
+                '<TE COLSPAN="3" ALIGN="CENTER" ACODE="SUM_CHN_RWN">특별관계자의 장내매수에 따른 보유주식수 변동 보고</TE>')
+# debug/km_20261001000566.xml (벡트로보틱스 · 선에셋투자1호조합): a new holding, no earlier report
+SUNASSET_MAJOR = ('<TE ALIGN="CENTER" ACODE="SUM_BMT_RT">-</TE><TE ALIGN="CENTER" ACODE="SUM_TMT_RT">16.05</TE>'
+                  '<TE COLSPAN="3" ACODE="SUM_CHN_RWN">주식양수도계약 체결에 따른 주식등의 신규 보유</TE>')
+
+
+def test_major_from_its_own_document():
+    import dart
+    assert dart.parse_major(SHINIL_MAJOR) == {
+        "rate": 8.75, "rateChg": 2.45, "reason": "특별관계자의 장내매수에 따른 보유주식수 변동 보고"}
+    assert dart.parse_major(SUNASSET_MAJOR) == {
+        "rate": 16.05, "rateChg": 16.05, "reason": "주식양수도계약 체결에 따른 주식등의 신규 보유"}
+    assert dart.parse_major("<DOCUMENT>주식등의 대량보유상황보고서</DOCUMENT>") == {}
+
+
+def test_major_never_listed_reads_its_document_on_the_last_read():
+    # earlier reads do not take the document: majorstock lists most a day later (12-29: 47 of 47 read the next day)
+    import dart
+    item = {"rcept_no": "20261224000137", "rcept_dt": "20261224", "corp_code": "00137058", "corp_name": "신일제약",
+            "stock_code": "012790", "corp_cls": "K", "flr_nm": "더블유앤파트너스", "_k": "major"}
+    state = {"backfilled": True, "deep": dart.DEPTH, "seen": {}, "pending": [item]}
+    docs, store, calls = {"20261224000137": _zip(SHINIL_MAJOR)}, {}, []
+    _run_dart(state, docs, store, calls, {})
+    assert store["20261224000137"]["rate"] == 0.0 and "document.xml" not in calls and len(state["retry"]) == 1
+    _run_dart(state, docs, store, calls, {})
+    assert "document.xml" not in calls and len(state["retry"]) == 1
+    # read RETRY times and then hourly, first seen 3 days and more ago
+    state["retry"][0].update(_rt=dart.RETRY, _seen="2026-12-24T11:28", _at="2026-12-27T11:28")
+    _run_dart(state, docs, store, calls, {})
+    ev = store["20261224000137"]
+    assert (ev["rate"], ev["rateChg"], ev["reason"], ev["who"], ev["seen"], ev["new"]) == (
+        8.75, 2.45, "특별관계자의 장내매수에 따른 보유주식수 변동 보고", "더블유앤파트너스", "2026-12-24T11:28", False), ev
+    assert calls.count("document.xml") == 1 and state["retry"] == []
+
+
+def test_run_requeues_never_listed_majors_for_a_last_read_once():
+    # 62 stored with no rate on 12-30 had left the retry list after RETRY reads: one last read each, from the document
+    import json
+    import tempfile
+    import dart
+    import run
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "events", "kr"))
+    with open(os.path.join(d, "events", "kr", "2026-12-24.json"), "w") as f:
+        json.dump([{"id": "20261224000137", "t": "major", "date": "2026-12-24", "seen": "2026-12-24T11:28", "corp": "00137058",
+                    "co": "신일제약", "code": "012790", "cls": "코스닥", "who": "더블유앤파트너스",
+                    "rate": 0.0, "rateChg": 0.0, "reason": ""},
+                   {"id": "20261224000138", "t": "major", "date": "2026-12-24", "rate": 7.1, "rateChg": 7.1}], f)
+    old_data, run.DATA, run.KEEP_DAYS = (run.DATA, run.KEEP_DAYS), d, NO_PRUNE
+    try:
+        state, logs = {"requeued": 1, "requeued_holder": 1, "requeued_late": 1, "requeued_major": 1}, []
+        run.requeue_kr(state, run.Store("kr"), logs.append)
+        assert [(r["rcept_no"], r["_rt"]) for r in state["retry"]] == [("20261224000137", dart.RETRY)], state["retry"]
+        assert state["requeued_major_doc"] == 1 and len(logs) == 1 and "1건" in logs[0], logs
+        run.requeue_kr(state, run.Store("kr"), logs.append)  # once only
+        assert len(state["retry"]) == 1 and len(logs) == 1
+        store, calls = {}, []
+        _run_dart(state, {"20261224000137": _zip(SHINIL_MAJOR)}, store, calls, {})
+        assert store["20261224000137"]["rate"] == 8.75 and calls.count("document.xml") == 1 and state["retry"] == []
+    finally:
+        run.DATA, run.KEEP_DAYS = old_data
+
+
 def test_resample_us_saves_form4_once():
     # SEC originals for 단가 0 / 이상치 reports, e.g. 0001225208-26-008537 LMT (filer CIK 936468)
     import tempfile
