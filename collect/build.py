@@ -111,6 +111,12 @@ def _key(ev):
     return re.sub(r"[^A-Za-z0-9.\-]", "-", k)
 
 
+def _issuer(ev):
+    """Price yardstick group: the page key, split by issuer CIK on the US side, since two issuers can file
+    under one ticker (USAC: US Alliance Corp CIK 1463913 and USA Compression Partners CIK 1522727)."""
+    return (_key(ev), ev.get("cik", "") if ev["mk"] == "us" else "")
+
+
 PERIODS = (("1m", 20, "1달"), ("2w", 10, "2주"))  # first one is the default view
 PRICE_DAYS = 90
 # US issuers that are funds/ETFs, not operating companies (5-letter tickers ending in X are mutual funds)
@@ -162,7 +168,7 @@ def price_flag(evs):
             bad.add(e["id"])
         if _rows_apart(pts):
             bad.add(e["id"])
-        by_co[_key(e)].append((e["id"], p, dt.date.fromisoformat(e["date"][:10]), e.get("who", "")))
+        by_co[_issuer(e)].append((e["id"], p, dt.date.fromisoformat(e["date"][:10]), e.get("who", "")))
 
     def off(a, b):
         return a > 10 * b or a < b / 10

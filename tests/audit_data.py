@@ -15,7 +15,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "collect"))
-from build import _key, price_flag  # noqa: E402
+from build import _issuer, price_flag  # noqa: E402
 from dart import no_holder, no_rate, parse_trade_rows  # noqa: E402
 from sec import parse_form4  # noqa: E402
 
@@ -88,7 +88,7 @@ def _us_odd(trades, flagged):
     for e in trades:
         pts = [x for x in e.get("px") or [] if x[2] and x[3]]
         if pts and e["id"] not in flagged:
-            by_co.setdefault(_key(e), []).append((e["id"], pts))
+            by_co.setdefault(_issuer(e), []).append((e["id"], pts))
     odd = set()
     for rows in by_co.values():
         for eid, pts in rows:
