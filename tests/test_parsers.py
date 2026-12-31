@@ -440,6 +440,13 @@ def test_price_flag_and_filtered_rank():
     for e in uuu:
         e["who"] = "AULT MILTON C III"
     assert price_flag(uuu) == {"u52"}
+    # one ticker, two issuers: US Alliance Corp (CIK 1463913, 0001437749-26-040969 $1.00) and USA Compression
+    # Partners (CIK 1522727, 0001779172-26-000008 $23.98) both file as "USAC"; another issuer is no yardstick
+    # (u62 is a made-up second US Alliance report so the median rule has 2 others)
+    usac = [ev(60, "USAC", "US Alliance Corp", "Chairman, President, and CEO", 28154, 1.0, day="2026-12-31", cik="1463913"),
+            ev(61, "USAC", "USA Compression Partners, LP", "이사", 5000, 23.98, day="2026-11-30", cik="1522727"),
+            ev(62, "USAC", "US Alliance Corp", "이사", 1000, 1.0, day="2026-12-01", cik="1463913")]
+    assert price_flag(usac) == set()
     # rows of one report on the same side, within 14 days, 10x apart: flagged even when the company has no
     # other report to compare with. LOOP 0001733547-26-000004 bought 15,893,835 @ $203 and 596,165 @ $0.203
     # on 2026-11-25 ($3.2B); 바이오인프라 20261012000115 10,000 @ 6,723,919원 (10-08) and 500 @ 321,838원 (10-12)
@@ -642,6 +649,8 @@ def test_audit_data():
         us("z1", "ZERO", 0, px=[]), us("z2", "ZERO", 0, px=[]), us("z3", "ZERO", 0, px=[]),
         us("e1", "EPSI", 10), us("e2", "EPSI", 11), us("e3", "EPSI", 120),  # e3 flagged, like a3
         us("g1", "GAMA", 5), us("g2", "GAMA", 80),  # odd, like b1/b2
+        # one ticker, two issuers (USAC: US Alliance Corp $1.00, USA Compression Partners $23.98): not odd
+        us("h1", "USAC", 1, cik="1463913"), us("h2", "USAC", 23.98, cik="1522727"),
         # ⑦ no role: only the first of several reporting owners is read (n1 original: 2nd owner is a director),
         # n2 original: no owner marked director/officer/10% (Trustee, isOther), n3 one owner (reference only)
         us("n1", "NONE", 7, role="", who="Fund LP 외 1명"), us("n2", "NTWO", 7, role="", who="Trust A 외 1명"),
