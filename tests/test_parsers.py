@@ -510,6 +510,17 @@ def test_resample_saves_raw_once():
     assert not os.path.exists(os.path.join(d, "debug", "kr_20261124000331.xml"))
     assert any("20261124000331" in x and "014" in x for x in logs), logs
     calls.clear()
+    # 013 (벡트로보틱스 20261217000422 asked every run, 01-02 03:01~04:33): DART has no such number -> mark it, ask no more
+    dart013 = "<result><status>013</status><message>접수번호 오류 : 20261123000001</message></result>".encode()
+    run.resample(d, listing, lambda no: calls.append(no) or (dart013 if no == "20261123000001" else b""), logs.append)
+    assert calls == ["20261124000331", "20261123000001"], calls
+    with open(os.path.join(d, "debug", "kr_20261123000001.none"), encoding="utf-8") as f:
+        assert "013" in f.read()
+    assert not os.path.exists(os.path.join(d, "debug", "kr_20261124000331.none"))  # 014 / empty: may come later
+    calls.clear()
+    run.resample(d, listing, lambda no: calls.append(no) or b"", logs.append)
+    assert calls == ["20261124000331"], calls
+    calls.clear()
 
     def down(no):  # DART unreachable: stop at the first error so the run is not held up
         calls.append(no)
@@ -640,7 +651,9 @@ def test_audit_data():
         kr("k3", sellQ=10, sellAmt=10, px=[["20261120", "s", 10, 1]]),
         {k: v for k, v in kr("k4", buyQ=5, buyAmt=0).items() if k != "px"},  # old record: no px field
         {"id": "m1", "mk": "kr", "t": "major", "date": "2026-11-20"},  # ⑧ majorstock never listed it (62 on 12-30)
-        {"id": "m2", "mk": "kr", "t": "major", "date": "2026-11-20", "rate": 0.0, "rateChg": -5.1, "reason": "장내매도"}])
+        {"id": "m2", "mk": "kr", "t": "major", "date": "2026-11-20", "rate": 0.0, "rateChg": -5.1, "reason": "장내매도"},
+        {"id": "m3", "mk": "kr", "t": "major", "date": "2026-11-20"}])  # 벡트로보틱스 20261217000422: DART 013
+    put("debug/km_m3.none", "013 접수번호 오류 : m3")
     put("events/us/2026-11-20.json", [
         us("a1", "ACME", 10), us("a2", "ACME", 11), us("a3", "ACME", 120),  # a3 flagged (10x off median)
         us("b1", "BETA", 5), us("b2", "BETA", 80),  # only one other report: not flagged, still odd
@@ -695,6 +708,7 @@ def test_audit_data():
     assert a["us_odd"] == (3, ["b2", "g1", "g2"]) and a["odd_raw"] == (1, ["b1"]), (a["us_odd"], a["odd_raw"])
     assert a["nohold_kr"] == (1, ["k1"])
     assert a.get("norate_kr") == (1, ["m1"]), a.get("norate_kr")  # m2: sold out (rate 0, change -5.1) is a real answer
+    assert a.get("norate_raw_kr") == (1, ["m3"]), a.get("norate_raw_kr")  # m3: DART has no document for the number
     assert a["norole_us"] == (1, ["n1"]) and a["norole_raw_us"] == (1, ["n2"]) and a["norole1_us"] == (1, ["n3"]), (
         a.get("norole_us"), a.get("norole_raw_us"), a.get("norole1_us"))
 
