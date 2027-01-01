@@ -5,7 +5,7 @@
   ⑤ runs.log 최근 24시간 실패·남은 대기   ⑥ 미국 단가 이상치인데 플래그 없는 것 (원문 값 그대로인 것은 따로 셈)
   ⑦ 직위 없음: 한국은 직위·지분율 모두 없음, 미국은 보고자가 여럿인데 직위 없음 (첫 보고자만 읽음, 원문에 아무도 직위 표시가
     없는 것은 따로 셈) · 보고자 1명은 참고
-  ⑧ 한국 대량보유 보고 중 보유비율·변동·사유 모두 없음 (majorstock이 그 번호를 싣지 않음)
+  ⑧ 한국 대량보유 보고 중 보유비율·변동·사유 모두 없음 (majorstock이 그 번호를 싣지 않음, DART가 원문도 013으로 답한 것은 따로 셈)
 """
 import datetime as dt
 import glob
@@ -166,6 +166,9 @@ def audit(data):
     nr = [e["id"] for e in ut if not (e.get("role") or "").strip() and " 외 " in e.get("who", "")]
     raw_us = lambda i: os.path.join(data, "debug", f"us_{i}.txt")  # noqa: E731
     nro = [i for i in nr if not os.path.exists(raw_us(i)) or _any_role(raw_us(i))]
+    # ⑧ whose document DART answers 013 (no such number, resample saved debug/km_<id>.none): nothing left to read
+    nrt = [e["id"] for e in kr if e["t"] == "major" and no_rate(e)]
+    gone = lambda i: os.path.exists(os.path.join(data, "debug", f"km_{i}.none"))  # noqa: E731
     return {
         "kr_trades": len(kt), "us_trades": len(ut),
         "parsed": _res(e["id"] for e in kt if not e.get("parsed")),
@@ -176,7 +179,7 @@ def audit(data):
         "debug": _res(debug), "runs": runs, "runs_detail": det,
         "us_odd": _res(ou), "odd_raw": _res(ro),
         "nohold_kr": _res(e["id"] for e in kt if no_holder(e)),
-        "norate_kr": _res(e["id"] for e in kr if e["t"] == "major" and no_rate(e)),
+        "norate_kr": _res(i for i in nrt if not gone(i)), "norate_raw_kr": _res(i for i in nrt if gone(i)),
         "norole_us": _res(nro), "norole_raw_us": _res(i for i in nr if i not in nro),
         "norole1_us": _res(e["id"] for e in ut if not (e.get("role") or "").strip() and " 외 " not in e.get("who", "")),
     }
@@ -189,7 +192,8 @@ ROWS = (("parsed", "① 한국 trade parsed=false"), ("zero_kr", "② 단가 0 (
         ("debug", "④ debug 견본 못 읽음"), ("runs", "⑤ 최근 24시간 실패+남은 대기"), ("us_odd", "⑥ 미국 이상치(플래그 없음)"),
         ("odd_raw", "   원문 값 그대로 (원문 확인, 미국)"), ("nohold_kr", "⑦ 직위·지분율 없음 (한국)"),
         ("norole_us", "⑦ 직위 없음, 보고자 여럿 (미국)"), ("norole_raw_us", "   원문도 모든 보고자 직위 표시 없음 (원문 확인, 미국)"),
-        ("norole1_us", "   직위 없음, 보고자 1명 (미국, 참고)"), ("norate_kr", "⑧ 대량보유 보유비율·변동·사유 없음 (한국)"))
+        ("norole1_us", "   직위 없음, 보고자 1명 (미국, 참고)"), ("norate_kr", "⑧ 대량보유 보유비율·변동·사유 없음 (한국)"),
+        ("norate_raw_kr", "   DART에 원문 없음 (013 접수번호 오류, 원문 확인, 한국)"))
 
 
 def main():

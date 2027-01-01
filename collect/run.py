@@ -72,7 +72,8 @@ def resample(data, listing, fetch, log, limit=10, buyback=None, api=None, major=
     debug/kr_<no>.xml once, so a parser problem can be fixed from the real text. A stored buyback
     ({no: corp_code}) goes to debug/kb_<no>.xml instead (not a trade report, ④ stays), with `api(no, corp)`'s
     자사주 API answer in debug/kb_<no>.json (amount 0: that API had no row for the number). A stored major
-    report goes to debug/km_<no>.xml the same way, with `api_major(no, corp)`'s majorstock answer in km_<no>.json."""
+    report goes to debug/km_<no>.xml the same way, with `api_major(no, corp)`'s majorstock answer in km_<no>.json.
+    DART answering 013 (no such number) leaves <pre>_<no>.none with its answer, and the number is not asked again."""
     if not os.path.exists(listing):
         return
     with open(listing, encoding="utf-8") as f:
@@ -93,7 +94,8 @@ def resample(data, listing, fetch, log, limit=10, buyback=None, api=None, major=
             with open(js, "w", encoding="utf-8") as f:
                 f.write((body or b"").decode("utf-8", "replace")[:300000])
             log(f"KR: {what} API 답 받음 {no}")
-        if os.path.exists(out):
+        none = out[:-4] + ".none"  # DART answered 013 (no such number, 벡트로보틱스 20261217000422): ask no more
+        if os.path.exists(out) or os.path.exists(none):
             continue
         try:
             raw = fetch(no)
@@ -106,8 +108,12 @@ def resample(data, listing, fetch, log, limit=10, buyback=None, api=None, major=
                 f.write(dart.unzip_text(raw)[:300000])
             log(f"KR: 원문 다시 받음 {no}")
         else:
-            why = re.sub(r"<[^>]+>", " ", (raw or b"").decode("utf-8", "replace"))
-            log(f"KR: 원문 다시 받기 {no} 없음: {' '.join(why.split())[:100] or '응답 없음'}")
+            why = " ".join(re.sub(r"<[^>]+>", " ", (raw or b"").decode("utf-8", "replace")).split())[:100]
+            log(f"KR: 원문 다시 받기 {no} 없음: {why or '응답 없음'}")
+            if why.startswith("013 "):
+                os.makedirs(os.path.dirname(none), exist_ok=True)
+                with open(none, "w", encoding="utf-8") as f:
+                    f.write(why)
 
 
 def resample_us(data, listing, fetch, log, limit=10):
