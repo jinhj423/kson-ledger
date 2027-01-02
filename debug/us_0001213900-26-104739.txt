@@ -1,0 +1,230 @@
+<SEC-DOCUMENT>0001213900-26-104739.txt : 20260929
+<SEC-HEADER>0001213900-26-104739.hdr.sgml : 20260929
+<ACCEPTANCE-DATETIME>20260929170002
+ACCESSION NUMBER:		0001213900-26-104739
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20260925
+FILED AS OF DATE:		20260929
+DATE AS OF CHANGE:		20260929
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			3D Opportunity Master Fund
+		CENTRAL INDEX KEY:			0001841536
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			E9
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-33185
+		FILM NUMBER:		261424631
+
+	BUSINESS ADDRESS:	
+		STREET 1:		C/O MAPLES CORPORATE SERVICES LIMITED
+		STREET 2:		PO BOX 309, UGLAND HOUSE
+		CITY:			GRAND CAYMAN
+		STATE:			E9
+		ZIP:			KY1-1104
+		BUSINESS PHONE:		65 6819 0000
+
+	MAIL ADDRESS:	
+		STREET 1:		C/O MAPLES CORPORATE SERVICES LIMITED
+		STREET 2:		PO BOX 309, UGLAND HOUSE
+		CITY:			GRAND CAYMAN
+		STATE:			E9
+		ZIP:			KY1-1104
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			3D Investment Partners Pte. Ltd.
+		CENTRAL INDEX KEY:			0001841538
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			U0
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-33185
+		FILM NUMBER:		261424632
+
+	BUSINESS ADDRESS:	
+		STREET 1:		250 NORTH BRIDGE ROAD
+		STREET 2:		#13-01 RAFFLES CITY TOWER
+		CITY:			SINGAPORE
+		STATE:			U0
+		ZIP:			179101
+		BUSINESS PHONE:		65 6819 0000
+
+	MAIL ADDRESS:	
+		STREET 1:		250 NORTH BRIDGE ROAD
+		STREET 2:		#13-01 RAFFLES CITY TOWER
+		CITY:			SINGAPORE
+		STATE:			U0
+		ZIP:			179101
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			MEDICINOVA INC
+		CENTRAL INDEX KEY:			0001226616
+		STANDARD INDUSTRIAL CLASSIFICATION:	PHARMACEUTICAL PREPARATIONS [2834]
+		ORGANIZATION NAME:           	03 Life Sciences
+		EIN:				330927979
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		4275 EXECUTIVE SQUARE
+		STREET 2:		SUITE 300
+		CITY:			LA JOLLA
+		STATE:			CA
+		ZIP:			92037
+		BUSINESS PHONE:		858-373-1500
+
+	MAIL ADDRESS:	
+		STREET 1:		4275 EXECUTIVE SQUARE
+		STREET 2:		SUITE 300
+		CITY:			LA JOLLA
+		STATE:			CA
+		ZIP:			92037
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-09-25</periodOfReport>
+
+    <notSubjectToSection16>1</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001226616</issuerCik>
+        <issuerName>MEDICINOVA INC</issuerName>
+        <issuerTradingSymbol>MNOV</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001841538</rptOwnerCik>
+            <rptOwnerName>3D Investment Partners Pte. Ltd.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>true</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>1 TEMASEK AVENUE</rptOwnerStreet1>
+            <rptOwnerStreet2>#20-02A MILLENIA TOWER</rptOwnerStreet2>
+            <rptOwnerCity>SINGAPORE</rptOwnerCity>
+            <rptOwnerNonUSStateTerritory></rptOwnerNonUSStateTerritory>
+            <rptOwnerCountry>U0</rptOwnerCountry>
+            <rptOwnerZipCode>039192</rptOwnerZipCode>
+            <rptOwnerStateDescription>SINGAPORE</rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>1</isOther>
+            <officerTitle></officerTitle>
+            <otherText>Formerly 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001841536</rptOwnerCik>
+            <rptOwnerName>3D Opportunity Master Fund</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>true</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>C/O MAPLES CORPORATE SERVICES LIMITED</rptOwnerStreet1>
+            <rptOwnerStreet2>PO BOX 309, UGLAND HOUSE</rptOwnerStreet2>
+            <rptOwnerCity>GRAND CAYMAN</rptOwnerCity>
+            <rptOwnerNonUSStateTerritory></rptOwnerNonUSStateTerritory>
+            <rptOwnerCountry>E9</rptOwnerCountry>
+            <rptOwnerZipCode>KY1-1104</rptOwnerZipCode>
+            <rptOwnerStateDescription>CAYMAN ISLANDS</rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>0</isTenPercentOwner>
+            <isOther>1</isOther>
+            <officerTitle></officerTitle>
+            <otherText>Formerly 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-09-25</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>S</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>640000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>2.7</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>4862047</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>As Investment Manager to 3DOMF</value>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <remarks>The reported Transaction was transacted in Japanese Yen and the reported Price was converted to U.S. dollars</remarks>
+
+    <ownerSignature>
+        <signatureName>/s/ Sai Fai Yip, Director for 3D Investment Partners Pte. Ltd</signatureName>
+        <signatureDate>2026-09-29</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>/s/ Sai Fai Yip, Director for 3D Opportunity Master Fund</signatureName>
+        <signatureDate>2026-09-29</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

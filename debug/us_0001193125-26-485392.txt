@@ -1,0 +1,1352 @@
+<SEC-DOCUMENT>0001193125-26-485392.txt : 20261202
+<SEC-HEADER>0001193125-26-485392.hdr.sgml : 20261202
+<ACCEPTANCE-DATETIME>20261202170011
+ACCESSION NUMBER:		0001193125-26-485392
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		2
+CONFORMED PERIOD OF REPORT:	20261130
+FILED AS OF DATE:		20261202
+DATE AS OF CHANGE:		20261202
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			AMERICAN SECURITIES LLC
+		CENTRAL INDEX KEY:			0001475483
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621096
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE, 38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212 476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE, 38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			ASP Manager Corp.
+		CENTRAL INDEX KEY:			0001621183
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621090
+
+	BUSINESS ADDRESS:	
+		STREET 1:		C/O AMERICAN SECURITIES LLC
+		STREET 2:		299 PARK AVENUE, 34TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10171
+		BUSINESS PHONE:		212 476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		C/O AMERICAN SECURITIES LLC
+		STREET 2:		299 PARK AVENUE, 34TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10171
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			American Securities Partners VIII(B), L.P.
+		CENTRAL INDEX KEY:			0001718376
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621089
+
+	BUSINESS ADDRESS:	
+		STREET 1:		299 PARK AVENUE, 34TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10171
+		BUSINESS PHONE:		(212) 476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		299 PARK AVENUE, 34TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10171
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			ASP VIII Alternative Investments, L.P.
+		CENTRAL INDEX KEY:			0002109985
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621093
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212-476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			AS/ASP VIII Co-Investor, LLC
+		CENTRAL INDEX KEY:			0002109980
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621091
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212-476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			American Securities Associates VIII, LLC
+		CENTRAL INDEX KEY:			0002110518
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621092
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212-476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			ASP SOLV Aggregator LP
+		CENTRAL INDEX KEY:			0002109986
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621094
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212-476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			ASP Endeavor Investco LP
+		CENTRAL INDEX KEY:			0002109987
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621095
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212-476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			ASP VIII CSE Holdings LP
+		CENTRAL INDEX KEY:			0002110366
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621087
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212-476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			ASP VIII SOLV Holdings LP
+		CENTRAL INDEX KEY:			0002110367
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-43117
+		FILM NUMBER:		261621088
+
+	BUSINESS ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+		BUSINESS PHONE:		212-476-8000
+
+	MAIL ADDRESS:	
+		STREET 1:		590 MADISON AVENUE
+		STREET 2:		38TH FLOOR
+		CITY:			NEW YORK
+		STATE:			NY
+		ZIP:			10022
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			SOLV Energy, Inc.
+		CENTRAL INDEX KEY:			0002065636
+		STANDARD INDUSTRIAL CLASSIFICATION:	HEAVY CONSTRUCTION OTHER THAN BUILDING CONST - CONTRACTORS [1600]
+		ORGANIZATION NAME:           	05 Real Estate & Construction
+		EIN:				000000000
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		16680 WEST BERNARDO DRIVE
+		CITY:			SAN DIEGO
+		STATE:			CA
+		ZIP:			92127
+		BUSINESS PHONE:		8582514888
+
+	MAIL ADDRESS:	
+		STREET 1:		16680 WEST BERNARDO DRIVE
+		CITY:			SAN DIEGO
+		STATE:			CA
+		ZIP:			92127
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<DESCRIPTION>4
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-11-30</periodOfReport>
+
+    <issuer>
+        <issuerCik>0002065636</issuerCik>
+        <issuerName>SOLV Energy, Inc.</issuerName>
+        <issuerTradingSymbol>MWH</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001475483</rptOwnerCik>
+            <rptOwnerName>AMERICAN SECURITIES LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002109987</rptOwnerCik>
+            <rptOwnerName>ASP Endeavor Investco LP</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002109986</rptOwnerCik>
+            <rptOwnerName>ASP SOLV Aggregator LP</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002109985</rptOwnerCik>
+            <rptOwnerName>ASP VIII Alternative Investments, L.P.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002110518</rptOwnerCik>
+            <rptOwnerName>American Securities Associates VIII, LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002109980</rptOwnerCik>
+            <rptOwnerName>AS/ASP VIII Co-Investor, LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001621183</rptOwnerCik>
+            <rptOwnerName>ASP Manager Corp.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001718376</rptOwnerCik>
+            <rptOwnerName>American Securities Partners VIII(B), L.P.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002110367</rptOwnerCik>
+            <rptOwnerName>ASP VIII SOLV Holdings LP</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002110366</rptOwnerCik>
+            <rptOwnerName>ASP VIII CSE Holdings LP</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>590 MADISON AVENUE, 38TH FLOOR</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>NEW YORK</rptOwnerCity>
+            <rptOwnerState>NY</rptOwnerState>
+            <rptOwnerZipCode>10022</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>false</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Class A Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>C</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>3465458</value>
+                    <footnoteId id="F4"/>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F4"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>81515899</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>See Notes</value>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                    <footnoteId id="F6"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Class A Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>S</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>8964181</value>
+                    <footnoteId id="F5"/>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F5"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>72551718</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>See Notes</value>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                    <footnoteId id="F6"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <derivativeTable>
+        <derivativeTransaction>
+            <securityTitle>
+                <value>SOLV Energy Holdings LLC Interests</value>
+            </securityTitle>
+            <conversionOrExercisePrice>
+                <footnoteId id="F3"/>
+            </conversionOrExercisePrice>
+            <transactionDate>
+                <value>2026-11-30</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>C</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>3465458</value>
+                    <footnoteId id="F4"/>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F4"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <exerciseDate>
+                <footnoteId id="F3"/>
+            </exerciseDate>
+            <expirationDate>
+                <footnoteId id="F3"/>
+            </expirationDate>
+            <underlyingSecurity>
+                <underlyingSecurityTitle>
+                    <value>Class A Common Stock</value>
+                </underlyingSecurityTitle>
+                <underlyingSecurityShares>
+                    <value>3465458</value>
+                    <footnoteId id="F4"/>
+                </underlyingSecurityShares>
+            </underlyingSecurity>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>45724248</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>See Notes</value>
+                    <footnoteId id="F1"/>
+                    <footnoteId id="F2"/>
+                    <footnoteId id="F6"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </derivativeTransaction>
+    </derivativeTable>
+
+    <footnotes>
+        <footnote id="F1">Shares of Class A common stock of the Issuer (&quot;Class A common stock&quot;) are owned directly by ASP VIII Alternative Investments Solstice, L.P. (&quot;New ASP&quot;) and Class A common stock and common units (&quot;Opco LLC Interests&quot;) of SOLV Energy Holdings LLC (&quot;Opco&quot;) are owned directly by ASP Endeavor Investco LP (&quot;ASP Investco&quot;) and ASP SOLV Aggregator LP (&quot;ASP SOLV Aggregator&quot;). American Securities Partners VIII(B), L.P. (&quot;Sponsor 1&quot;), ASP VIII Alternative Investments L.P. (&quot;Sponsor 2&quot;) and AS/ASP VIII Co-Investor LLC (&quot;Sponsor 3&quot;) are the owners of partnership interests in ASP Investco and ASP SOLV Aggregator. American Securities Associates VIII, LLC (&quot;AS Associates VIII&quot;) is the general partner of Sponsor 1, Sponsor 2, and New ASP. American Securities LLC (&quot;AS LLC&quot;) provides investment advisory services to Sponsor 1, Sponsor 2, and New ASP. ASP VIII SOLV Holdings LP (&quot;Aggregator 1&quot;) and ASP VIII CSE Holdings LP (&quot;Aggregator 2&quot;) are the owners of the partnership interests in New ASP.</footnote>
+        <footnote id="F2">AS LLC is also the sole stockholder of ASP Manager Corp. (&quot;ASP Manager&quot;), which is the general partner of ASP Investco, ASP SOLV Aggregator, Aggregator 1 and Aggregator 2 and the manager of Sponsor 3. ASP Investco, ASP SOLV Aggregator, New ASP, Sponsor 1, Sponsor 2, Sponsor 3, AS Associates VIII, Aggregator 1, Aggregator 2, AS LLC and ASP Manager are referred to herein as &quot;Reporting Persons&quot;.</footnote>
+        <footnote id="F3">Pursuant to the limited liability company agreement (&quot;Opco LLCA&quot;) of OpCo, each of ASP Investco and ASP SOLV Aggregator is entitled to redeem Opco LLC Interests for, at the Issuer's election, shares of Class A common stock on a one-for-one basis or, using proceeds from a substantially contemporaneous follow-on or secondary offering, a cash payment equal to the price per share of the Class A common stock net of any underwriting discounts or commissions paid in such offering, in each case in accordance with the terms of the Opco LLCA. Upon redemption or direct exchange, an equal number of shares of Class B common stock of the Issuer also held by ASP Investco and/or ASP SOLV Aggregator will be surrendered to and cancelled by the Issuer for no additional consideration. Each share of Class B common stock entitles the holder thereof to one vote per share but carries no economic rights. Opco LLC Interests have no expiration date.</footnote>
+        <footnote id="F4">Represents the direct exchange of 898,368 Opco LLC Interests and 2,567,090 Opco LLC Interests by ASP Investco and ASP SOLV Aggregator, respectively, for Class A common stock on a one-for-one basis (and the cancellation of an equal number of shares of Class B common stock of the Issuer held by each such Reporting Person).</footnote>
+        <footnote id="F5">Represents the sale of 901,496 shares of Class A common stock, 2,575,946 shares of Class A common stock and 5,486,739 shares of Class A common stock by ASP Investco, ASP SOLV Aggregator and New ASP, respectively, at a sale price of $26.30 per share of Class A common stock.</footnote>
+        <footnote id="F6">Each of the Reporting Persons disclaims beneficial ownership of the securities listed in this report, and this report shall not be deemed an admission that the Reporting Person is the beneficial owner of such securities for the purpose of Section 16 or for any other purpose, except to the extent of such Reporting Person's pecuniary interest therein.</footnote>
+    </footnotes>
+
+    <remarks>Exhibit 99.1 (Joint Filer Information and Signatures) is incorporated herein by reference. This Form 4 is the first of two identical Form 4s filed relating to the same event. The Form 4 has been split into two filings because there are more than 10 Reporting Persons in total, and the SEC's EDGAR filing system limits a single Form 4 to a maximum of 10 Reporting Persons. Each Form 4 is filed by Designated Filer, American Securities LLC.</remarks>
+
+    <ownerSignature>
+        <signatureName>See Exhibit 99.1</signatureName>
+        <signatureDate>2026-12-02</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+<DOCUMENT>
+<TYPE>EX-99.1
+<SEQUENCE>2
+<FILENAME>ck0002065636-ex99_1.htm
+<DESCRIPTION>EX-99.1
+<TEXT>
+<!-- DFIN ActiveDisclosure (SM) HTML Document - http://www.dfinsolutions.com/ --><!-- Creation Date :2026-12-01T16:26:17.6200+00:00 --><!-- Copyright (c) 2026 Donnelley Financial Solutions, Inc. All Rights Reserved. -->
+<html>
+ <head>
+  <title>EX-99.1</title>
+ </head>
+ <body style="padding:8px;margin:auto!important;z-index:0;-webkit-text-size-adjust:100%;position:relative;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Exhibit 99.1</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Joint Filer Information</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">AMERICAN SECURITIES LLC</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: Chief Executive Officer</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">1</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">ASP Endeavor Investco LP</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">ASP Endeavor Investco LP</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: Vice President and Secretary</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">2</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">ASP SOLV Aggregator L.P.</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">ASP SOLV Aggregator L.P.</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: Vice President and Secretary</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">3</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">ASP VIII Alternative Investments Solstice, L.P.</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:29.5pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">ASP VIII Alternative Investments Solstice, L.P.</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">BY: </font><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">American Securities Associates VIII, LLC, its general partner</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: President</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">4</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities Partners VIII(B), L.P.</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">American Securities Partners VIII(B), L.P.</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">By: American Securities Associates VIII, LLC, its general partner</font><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;"> </font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: President</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">5</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">ASP VIII Alternative Investments L.P.</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">ASP VIII Alternative Investments L.P.</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">By: American Securities Associates VIII, LLC, its general partner</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: President</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">6</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">AS/ASP VIII Co-Investor LLC</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">AS/ASP VIII Co-Investor LLC</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">By: ASP Manager Corp., its MANAGER</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: Vice President and Secretary</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">7</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities Associates VIII, LLC</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">American Securities Associates VIII, LLC</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Michael G. Fisch</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: President</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">8</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">ASP VIII SOLV Holdings LP</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">ASP VIII SOLV Holdings LP</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">By: ASP Manager Corp., its GENERAL PARTNER</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: Vice President and Secretary</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">9</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">ASP VIII CSE Holdings LP</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">ASP VIII CSE Holdings LP</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">By: ASP Manager Corp., its GENERAL PARTNER</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: Vice President and Secretary</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">10</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+  <div style="z-index:2;min-height:1in;position:relative;"></div>
+  <div class="main-content-container" style="z-index:5;position:relative;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:center;"><font style="color:#000000;white-space:pre-wrap;text-decoration:underline solid;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signatures and Joint Filer Information<br>(continued)</font></p>
+   <table style="border-spacing:0;table-layout:auto;width:100.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:34.6%;box-sizing:content-box;"></td>
+     <td style="width:65.4%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">ASP Manager Corp.</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Address of Joint Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">590 Madison Avenue, 38th Floor</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">New York NY 10022</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Relationship of Joint Filer to Issuer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">10% Owner</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Issuer Name and Ticker or Trading Symbol:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">SOLV Energy, Inc. [MWH]</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Date of Earliest Transaction <br>Required to be Reported</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">(Month/Day/Year):</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">11/30/2026</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Designated Filer:</font></p></td>
+     <td style="padding-top:0in;padding-left:0.075in;vertical-align:top;padding-bottom:0in;padding-right:0.075in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">American Securities LLC</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:12pt;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Signature:</font><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;"> </font></p>
+   <table style="border-spacing:0;table-layout:auto;width:54.0%;border-collapse:separate;">
+    <tr style="visibility:collapse;">
+     <td style="width:100%;box-sizing:content-box;"></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="text-transform:uppercase;color:#000000;white-space:pre-wrap;font-weight:bold;font-kerning:none;min-width:fit-content;">ASP Manager Corp.</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="white-space:pre-wrap;font-kerning:none;min-width:fit-content;">&#160;</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;border-bottom:0.5pt solid;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">/s/ Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Name: Eric L. Schondorf</font></p></td>
+    </tr>
+    <tr style="height:9pt;white-space:pre-wrap;word-break:break-word;text-align:left;">
+     <td style="padding-top:0in;padding-left:0in;vertical-align:top;padding-bottom:0in;padding-right:0in;"><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-kerning:none;min-width:fit-content;">Title: Vice President and Secretary</font></p></td>
+    </tr>
+   </table><p style="tab-size:26.66px;font-size:9pt;margin-top:12pt;font-family:Arial;margin-bottom:0;text-align:left;"><font style="color:#000000;white-space:pre-wrap;font-size:9pt;font-family:Arial;font-kerning:none;min-width:fit-content;">Dated: December 2, 2026</font></p></div>
+  <div style="z-index:2;flex-direction:column;display:flex;padding-bottom:0.25in;min-height:1in;justify-content:flex-end;position:relative;box-sizing:border-box;"><p style="tab-size:26.66px;font-size:10pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:center;margin-left:0;margin-right:0;"><font style="color:#000000;white-space:pre-wrap;font-size:10pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">11</font></p><p style="tab-size:26.66px;font-size:9pt;margin-top:0;font-family:Times New Roman;margin-bottom:0;text-align:left;margin-left:0;margin-right:0;"><font style="white-space:pre-wrap;font-size:9pt;font-family:Times New Roman;font-kerning:none;min-width:fit-content;">&#160;</font></p></div>
+  <hr style="margin-inline-start:auto;margin-inline-end:auto;page-break-after:always;">
+ </body>
+</html>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

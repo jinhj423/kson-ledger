@@ -1,0 +1,201 @@
+<SEC-DOCUMENT>0001193125-26-505817.txt : 20261221
+<SEC-HEADER>0001193125-26-505817.hdr.sgml : 20261221
+<ACCEPTANCE-DATETIME>20261221174642
+ACCESSION NUMBER:		0001193125-26-505817
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20261218
+FILED AS OF DATE:		20261221
+DATE AS OF CHANGE:		20261221
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			JPMorgan Chase Bank, N.A.
+		CENTRAL INDEX KEY:			0000835271
+		STANDARD INDUSTRIAL CLASSIFICATION:	ASSET-BACKED SECURITIES [6189]
+		ORGANIZATION NAME:           	Office of Structured Finance
+		STATE OF INCORPORATION:			X1
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	811-04841
+		FILM NUMBER:		261666019
+
+	BUSINESS ADDRESS:	
+		STREET 1:		1111 POLARIS PARKWAY
+		CITY:			COLUMBUS
+		STATE:			OH
+		ZIP:			43240
+		BUSINESS PHONE:		212-648-0466
+
+	MAIL ADDRESS:	
+		STREET 1:		1111 POLARIS PARKWAY
+		CITY:			COLUMBUS
+		STATE:			OH
+		ZIP:			43240
+
+	FORMER NAME:	
+		FORMER CONFORMED NAME:	JPMorgan Chase Bank, National Association
+		DATE OF NAME CHANGE:	20050114
+
+	FORMER NAME:	
+		FORMER CONFORMED NAME:	CHASE MANHATTAN BANK /NY/
+		DATE OF NAME CHANGE:	19960911
+
+	FORMER NAME:	
+		FORMER CONFORMED NAME:	CHEMICAL BANK
+		DATE OF NAME CHANGE:	19930521
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			ABERDEEN MUNICIPAL INCOME FUND
+		CENTRAL INDEX KEY:			0000801961
+		ORGANIZATION NAME:           	
+		EIN:				046554822
+		STATE OF INCORPORATION:			MA
+		FISCAL YEAR END:			1031
+
+	BUSINESS ADDRESS:	
+		STREET 1:		1900 MARKET STREET
+		STREET 2:		SUITE 200
+		CITY:			PHILADELPHIA
+		STATE:			PA
+		ZIP:			19103
+		BUSINESS PHONE:		18006372929
+
+	MAIL ADDRESS:	
+		STREET 1:		1900 MARKET STREET
+		STREET 2:		SUITE 200
+		CITY:			PHILADELPHIA
+		STATE:			PA
+		ZIP:			19103
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	MFS MUNICIPAL INCOME TRUST
+		DATE OF NAME CHANGE:	19920703
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<DESCRIPTION>4
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-18</periodOfReport>
+
+    <issuer>
+        <issuerCik>0000801961</issuerCik>
+        <issuerName>ABERDEEN MUNICIPAL INCOME FUND</issuerName>
+        <issuerTradingSymbol>MFM</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0000835271</rptOwnerCik>
+            <rptOwnerName>JPMorgan Chase Bank, N.A.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>1111 POLARIS PARKWAY</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>COLUMBUS</rptOwnerCity>
+            <rptOwnerState>OH</rptOwnerState>
+            <rptOwnerZipCode>43240</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>false</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Remarketable Variable Rate MuniFund Term Preferred Shares</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-18</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+                <footnoteId id="F1"/>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>600</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>100000</value>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                    <footnoteId id="F1"/>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>600</value>
+                    <footnoteId id="F1"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+        <nonDerivativeHolding>
+            <securityTitle>
+                <value>Remarketable Variable Rate MuniFund Term Preferred Shares</value>
+            </securityTitle>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>2241</value>
+                    <footnoteId id="F2"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>By Trust</value>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeHolding>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">On December 18, 2026, JPMorgan Chase Bank, National Association (&quot;JPMCB&quot;) acquired 600 additional remarketable variable rate munifund term preferred shares, Series 2051 (&quot;RVMTP Shares&quot;) of the Issuer (formerly known as MFS Municipal Income Trust) on initial issuance at a price of $100,000 per share, for an aggregate purchase price of $60,000,000. The 600 RVMTP Shares reported as acquired in Table I represent shares directly beneficially owned by JPMCB. The 600 additional RVMTP Shares are held directly by JPMCB, and voting rights on such RVMTP Shares are retained by JPMCB and the Voting Trust.</footnote>
+        <footnote id="F2">In addition to the 600 RVMTP Shares reported as acquired in Table I above, JPMCB indirectly beneficially owns 2,241 RVMTP Shares of the Issuer held through the J.P. Morgan Putters/Drivers, Series 5072 Trust and the J.P. Morgan Taxable Putters/Taxable Drivers, Series 5073, Series 5074 and Series 5075 Trusts. The 2,241 RVMTP Shares were previously acquired by JPMCB as reported in the Form 3 filing filed by JPMCB with the United States Securities and Exchange Commission on July 27, 2021 as modified by Form 4 filings filed on August 2, 2024, August 16, 2024, and June 9, 2026. Following such purchase, JPMCB beneficially owns 2,841 RVMTP Shares, comprised of 600 RVMTP Shares held directly and 2,241 RVMTP Shares held indirectly through the trusts described above, representing 100% of the outstanding RVMTP Shares.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/   Adrian Budischak, Adrian Budischak, Authorized Signatory</signatureName>
+        <signatureDate>2026-12-21</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

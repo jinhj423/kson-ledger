@@ -1,0 +1,221 @@
+<SEC-DOCUMENT>0001193125-26-401380.txt : 20260924
+<SEC-HEADER>0001193125-26-401380.hdr.sgml : 20260924
+<ACCEPTANCE-DATETIME>20260924205930
+ACCESSION NUMBER:		0001193125-26-401380
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20260923
+FILED AS OF DATE:		20260924
+DATE AS OF CHANGE:		20260924
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Wood River Capital, LLC
+		CENTRAL INDEX KEY:			0001888978
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-36481
+		FILM NUMBER:		261406029
+
+	BUSINESS ADDRESS:	
+		STREET 1:		4111 E. 37TH STREET N
+		CITY:			WICHITA
+		STATE:			KS
+		ZIP:			67220
+		BUSINESS PHONE:		316-828-8310
+
+	MAIL ADDRESS:	
+		STREET 1:		4111 E. 37TH STREET N
+		CITY:			WICHITA
+		STATE:			KS
+		ZIP:			67220
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Koch, Inc.
+		CENTRAL INDEX KEY:			0002027344
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			KS
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-36481
+		FILM NUMBER:		261406028
+
+	BUSINESS ADDRESS:	
+		STREET 1:		4111 E. 37TH STREET NORTH
+		CITY:			WICHITA
+		STATE:			KS
+		ZIP:			67220
+		BUSINESS PHONE:		(316) 828-5500
+
+	MAIL ADDRESS:	
+		STREET 1:		4111 E. 37TH STREET NORTH
+		CITY:			WICHITA
+		STATE:			KS
+		ZIP:			67220
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			ASPEN AEROGELS INC
+		CENTRAL INDEX KEY:			0001145986
+		STANDARD INDUSTRIAL CLASSIFICATION:	WHOLESALE-LUMBER & OTHER CONSTRUCTION MATERIALS [5030]
+		ORGANIZATION NAME:           	07 Trade & Services
+		EIN:				043559972
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		30 FORBES ROAD
+		STREET 2:		BUILDING B
+		CITY:			NORTHBOROUGH
+		STATE:			MA
+		ZIP:			01532
+		BUSINESS PHONE:		5086911111
+
+	MAIL ADDRESS:	
+		STREET 1:		30 FORBES ROAD
+		STREET 2:		BUILDING B
+		CITY:			NORTHBOROUGH
+		STATE:			MA
+		ZIP:			01532
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<DESCRIPTION>4
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-09-23</periodOfReport>
+
+    <notSubjectToSection16>true</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001145986</issuerCik>
+        <issuerName>ASPEN AEROGELS INC</issuerName>
+        <issuerTradingSymbol>ASPN</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001888978</rptOwnerCik>
+            <rptOwnerName>Wood River Capital, LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>4111 E. 37TH STREET NORTH</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>WICHITA</rptOwnerCity>
+            <rptOwnerState>KS</rptOwnerState>
+            <rptOwnerZipCode>67220</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>false</isTenPercentOwner>
+            <isOther>true</isOther>
+            <otherText>Former 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002027344</rptOwnerCik>
+            <rptOwnerName>Koch, Inc.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>4111 E. 37TH STREET NORTH</rptOwnerStreet1>
+            <rptOwnerStreet2></rptOwnerStreet2>
+            <rptOwnerCity>WICHITA</rptOwnerCity>
+            <rptOwnerState>KS</rptOwnerState>
+            <rptOwnerZipCode>67220</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>true</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>false</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-09-23</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>S</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>12280426</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>4.73</value>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>0</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                    <footnoteId id="F2"/>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">The sale was executed in a single block trade at $4.73 per share.</footnote>
+        <footnote id="F2">Wood River is beneficially owned by SCC Holdings, LLC (&quot;SCC&quot;), SCC is beneficially owned by KIM, LLC (&quot;KIM&quot;), KIM is beneficially owned by Koch Investments Group, LLC (&quot;KIG&quot;), KIG is beneficially owned by Koch Investments Group Holdings, LLC (&quot;KIGH&quot;), and KIGH is beneficially owned by Koch Industries, Inc. (&quot;Koch Industries&quot;), in each case by means of ownership of all voting equity instruments. Koch Industries, SCC, KIM, KIG, and KIGH may be deemed to beneficially own the shares of the Issuer's common stock beneficially owned by Wood River by virtue of (i) Koch Industries' beneficial ownership of KIGH, (ii) KIGH's beneficial ownership of KIG, (iii) KIG's beneficial ownership of KIM, (iv) KIM's beneficial ownership of SCC and (v) SCC's beneficial ownership of Wood River.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>Wood River Capital, LLC /s/ Adam Schaeffer, Vice President and Secretary</signatureName>
+        <signatureDate>2026-09-24</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>Koch, Inc. /s/ Adam Fitzsimmons, Assistant Secretary</signatureName>
+        <signatureDate>2026-09-24</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

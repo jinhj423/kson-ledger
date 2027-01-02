@@ -1,0 +1,336 @@
+<SEC-DOCUMENT>0001193125-26-490041.txt : 20261207
+<SEC-HEADER>0001193125-26-490041.hdr.sgml : 20261207
+<ACCEPTANCE-DATETIME>20261207204504
+ACCESSION NUMBER:		0001193125-26-490041
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20261203
+FILED AS OF DATE:		20261207
+DATE AS OF CHANGE:		20261207
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Bailey John P.
+		CENTRAL INDEX KEY:			0001684319
+		ORGANIZATION NAME:           	
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-42852
+		FILM NUMBER:		261631607
+
+	MAIL ADDRESS:	
+		STREET 1:		570 10TH STREET
+		CITY:			OAKLAND
+		STATE:			CA
+		ZIP:			94607
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			KLC Fund I UGP LLC
+		CENTRAL INDEX KEY:			0002086943
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-42852
+		FILM NUMBER:		261631608
+
+	BUSINESS ADDRESS:	
+		STREET 1:		C/O KNOX LANE LP
+		STREET 2:		655 MONTGOMERY STREET, SUITE 1905
+		CITY:			SAN FRANCISCO
+		STATE:			CA
+		ZIP:			94111
+		BUSINESS PHONE:		415-651-2279
+
+	MAIL ADDRESS:	
+		STREET 1:		C/O KNOX LANE LP
+		STREET 2:		655 MONTGOMERY STREET, SUITE 1905
+		CITY:			SAN FRANCISCO
+		STATE:			CA
+		ZIP:			94111
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			KL Pattern Holdings LP
+		CENTRAL INDEX KEY:			0002087149
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-42852
+		FILM NUMBER:		261631610
+
+	BUSINESS ADDRESS:	
+		STREET 1:		C/O KNOX LANE LP
+		STREET 2:		655 MONTGOMERY STREET, SUITE 1905
+		CITY:			SAN FRANCISCO
+		STATE:			CA
+		ZIP:			94111
+		BUSINESS PHONE:		(415) 651-2279
+
+	MAIL ADDRESS:	
+		STREET 1:		C/O KNOX LANE LP
+		STREET 2:		655 MONTGOMERY STREET, SUITE 1905
+		CITY:			SAN FRANCISCO
+		STATE:			CA
+		ZIP:			94111
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			KLC Fund I GP LP
+		CENTRAL INDEX KEY:			0002087049
+		ORGANIZATION NAME:           	
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	001-42852
+		FILM NUMBER:		261631609
+
+	BUSINESS ADDRESS:	
+		STREET 1:		C/O KNOX LANE LP
+		STREET 2:		655 MONTGOMERY STREET, SUITE 1905
+		CITY:			SAN FRANCISCO
+		STATE:			CA
+		ZIP:			94111
+		BUSINESS PHONE:		415-651-2279
+
+	MAIL ADDRESS:	
+		STREET 1:		C/O KNOX LANE LP
+		STREET 2:		655 MONTGOMERY STREET, SUITE 1905
+		CITY:			SAN FRANCISCO
+		STATE:			CA
+		ZIP:			94111
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Pattern Group Inc.
+		CENTRAL INDEX KEY:			0001811935
+		STANDARD INDUSTRIAL CLASSIFICATION:	RETAIL-CATALOG & MAIL-ORDER HOUSES [5961]
+		ORGANIZATION NAME:           	07 Trade & Services
+		EIN:				832556861
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		1441 WEST INNOVATION WAY, SUITE 500
+		CITY:			LEHI
+		STATE:			UT
+		ZIP:			84043
+		BUSINESS PHONE:		866-765-1355
+
+	MAIL ADDRESS:	
+		STREET 1:		1441 WEST INNOVATION WAY, SUITE 500
+		CITY:			LEHI
+		STATE:			UT
+		ZIP:			84043
+
+	FORMER COMPANY:	
+		FORMER CONFORMED NAME:	Covalent Group, Inc.
+		DATE OF NAME CHANGE:	20200513
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<DESCRIPTION>4
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-03</periodOfReport>
+
+    <notSubjectToSection16>true</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001811935</issuerCik>
+        <issuerName>Pattern Group Inc.</issuerName>
+        <issuerTradingSymbol>PTRN</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002087149</rptOwnerCik>
+            <rptOwnerName>KL Pattern Holdings LP</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>C/O KNOX LANE LP</rptOwnerStreet1>
+            <rptOwnerStreet2>655 MONTGOMERY STREET, SUITE 1905</rptOwnerStreet2>
+            <rptOwnerCity>SAN FRANCISCO</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>94111</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>false</isTenPercentOwner>
+            <isOther>true</isOther>
+            <otherText>Former 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002087049</rptOwnerCik>
+            <rptOwnerName>KLC Fund I GP LP</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>C/O KNOX LANE LP</rptOwnerStreet1>
+            <rptOwnerStreet2>655 MONTGOMERY STREET, SUITE 1905</rptOwnerStreet2>
+            <rptOwnerCity>SAN FRANCISCO</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>94111</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>false</isTenPercentOwner>
+            <isOther>true</isOther>
+            <otherText>Former 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0002086943</rptOwnerCik>
+            <rptOwnerName>KLC Fund I UGP LLC</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>C/O KNOX LANE LP</rptOwnerStreet1>
+            <rptOwnerStreet2>655 MONTGOMERY STREET, SUITE 1905</rptOwnerStreet2>
+            <rptOwnerCity>SAN FRANCISCO</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>94111</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>false</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>false</isTenPercentOwner>
+            <isOther>true</isOther>
+            <otherText>Former 10% Owner</otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001684319</rptOwnerCik>
+            <rptOwnerName>Bailey John P.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>C/O KNOX LANE LP</rptOwnerStreet1>
+            <rptOwnerStreet2>655 MONTGOMERY STREET, SUITE 1905</rptOwnerStreet2>
+            <rptOwnerCity>SAN FRANCISCO</rptOwnerCity>
+            <rptOwnerState>CA</rptOwnerState>
+            <rptOwnerZipCode>94111</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>true</isDirector>
+            <isOfficer>false</isOfficer>
+            <isTenPercentOwner>false</isTenPercentOwner>
+            <isOther>false</isOther>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>false</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Series A Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-03</value>
+            </transactionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>S</transactionCode>
+                <equitySwapInvolved>false</equitySwapInvolved>
+            </transactionCoding>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>5000000</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <value>22.17</value>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>D</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>13976542</value>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>I</value>
+                </directOrIndirectOwnership>
+                <natureOfOwnership>
+                    <value>See footnote</value>
+                    <footnoteId id="F1"/>
+                </natureOfOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">The reported securities are directly held as follows: 12,375,341 by KL Pattern Holdings LP (&quot;the KL Shareholder&quot;), 302,256 by KLC Fund I LP (&quot;KLC Fund I&quot;) and 1,298,945 by KL Pattern Co-Invest Partners LP (&quot;KL Pattern Co-Invest&quot;). The management of the KL Shareholder and the management of KLC Fund I are controlled by KLC Fund I GP LP (&quot;KLC Fund GP&quot;). The management of KL Pattern Co-Invest is controlled by KL CIP GP LP (&quot;KL CIP GP&quot;). KLC Fund I UGP LLC (&quot;KLC Fund UGP&quot;) is the general partner of KLC Fund GP and KL CIP GP. The management of KLC Fund UGP is controlled by its managing member, John Bailey. As such, Mr. Bailey may be deemed to have voting and dispositive power with respect to the shares held by the KL Shareholder, KLC Fund I and KL Pattern Co-Invest but disclaims beneficial ownership except to the extent of his pecuniary interest therein.</footnote>
+    </footnotes>
+
+    <remarks>As a result of the transaction reported on this Statement, the Reporting Persons' ownership of the reported securities dropped below 10% and the KL Shareholder, KLC Fund GP and KLC Fund UGP are therefore no longer subject to Section 16 of the Securities Exchange Act of 1934, as amended. Mr. Bailey, as a director of the Issuer, remains subject to Section 16.</remarks>
+
+    <ownerSignature>
+        <signatureName>KL Pattern Holdings LP, By: KLC Fund I GP LP, its General Partner, By: KLC Fund I UGP LLC, its General Partner, By: /s/ John P. Bailey, Name: John P. Bailey, Title: Managing Member</signatureName>
+        <signatureDate>2026-12-07</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>KLC Fund I GP LP, By: KLC Fund I UGP LLC, its General Partner, By: /s/ John P. Bailey, Name: John P. Bailey, Title: Managing Member</signatureName>
+        <signatureDate>2026-12-07</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>KLC Fund I UGP LLC, By: /s/ John P. Bailey, Name: John P. Bailey, Title: Managing Member</signatureName>
+        <signatureDate>2026-12-07</signatureDate>
+    </ownerSignature>
+
+    <ownerSignature>
+        <signatureName>/s/ John P. Bailey</signatureName>
+        <signatureDate>2026-12-07</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>

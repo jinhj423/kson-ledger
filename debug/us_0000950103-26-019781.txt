@@ -1,0 +1,172 @@
+<SEC-DOCUMENT>0000950103-26-019781.txt : 20261223
+<SEC-HEADER>0000950103-26-019781.hdr.sgml : 20261223
+<ACCEPTANCE-DATETIME>20261223184220
+ACCESSION NUMBER:		0000950103-26-019781
+CONFORMED SUBMISSION TYPE:	4
+PUBLIC DOCUMENT COUNT:		1
+CONFORMED PERIOD OF REPORT:	20261222
+FILED AS OF DATE:		20261223
+DATE AS OF CHANGE:		20261223
+
+REPORTING-OWNER:	
+
+	OWNER DATA:	
+		COMPANY CONFORMED NAME:			Great Elm Group, Inc.
+		CENTRAL INDEX KEY:			0001831096
+		STANDARD INDUSTRIAL CLASSIFICATION:	SERVICES-PREPACKAGED SOFTWARE [7372]
+		ORGANIZATION NAME:           	06 Technology
+		STATE OF INCORPORATION:			DE
+		FISCAL YEAR END:			0630
+
+	FILING VALUES:
+		FORM TYPE:		4
+		SEC ACT:		1934 Act
+		SEC FILE NUMBER:	814-01211
+		FILM NUMBER:		261677655
+
+	BUSINESS ADDRESS:	
+		STREET 1:		3801 PGA BOULEVARD
+		STREET 2:		SUITE 603
+		CITY:			PALM BEACH GARDENS
+		STATE:			FL
+		ZIP:			33410
+		BUSINESS PHONE:		(617) 375-3006
+
+	MAIL ADDRESS:	
+		STREET 1:		3801 PGA BOULEVARD
+		STREET 2:		SUITE 603
+		CITY:			PALM BEACH GARDENS
+		STATE:			FL
+		ZIP:			33410
+
+ISSUER:		
+
+	COMPANY DATA:	
+		COMPANY CONFORMED NAME:			Great Elm Capital Corp.
+		CENTRAL INDEX KEY:			0001675033
+		ORGANIZATION NAME:           	
+		EIN:				812621577
+		STATE OF INCORPORATION:			MD
+		FISCAL YEAR END:			1231
+
+	BUSINESS ADDRESS:	
+		STREET 1:		3801 PGA BOULEVARD
+		STREET 2:		SUITE 603
+		CITY:			PALM BEACH GARDENS
+		STATE:			FL
+		ZIP:			33410
+		BUSINESS PHONE:		617-375-3006
+
+	MAIL ADDRESS:	
+		STREET 1:		3801 PGA BOULEVARD
+		STREET 2:		SUITE 603
+		CITY:			PALM BEACH GARDENS
+		STATE:			FL
+		ZIP:			33410
+</SEC-HEADER>
+<DOCUMENT>
+<TYPE>4
+<SEQUENCE>1
+<FILENAME>ownership.xml
+<DESCRIPTION>FORM 4
+<TEXT>
+<XML>
+<?xml version="1.0"?>
+<ownershipDocument>
+
+    <schemaVersion>X0609</schemaVersion>
+
+    <documentType>4</documentType>
+
+    <periodOfReport>2026-12-22</periodOfReport>
+
+    <notSubjectToSection16>0</notSubjectToSection16>
+
+    <issuer>
+        <issuerCik>0001675033</issuerCik>
+        <issuerName>Great Elm Capital Corp.</issuerName>
+        <issuerTradingSymbol>GECC</issuerTradingSymbol>
+        <issuerForeignTradingSymbol></issuerForeignTradingSymbol>
+    </issuer>
+
+    <reportingOwner>
+        <reportingOwnerId>
+            <rptOwnerCik>0001831096</rptOwnerCik>
+            <rptOwnerName>Great Elm Group, Inc.</rptOwnerName>
+        </reportingOwnerId>
+        <reportingOwnerAddress>
+            <rptOwnerNonUSAddressFlag>false</rptOwnerNonUSAddressFlag>
+            <rptOwnerStreet1>3801 PGA BOULEVARD</rptOwnerStreet1>
+            <rptOwnerStreet2>SUITE 603</rptOwnerStreet2>
+            <rptOwnerCity>PALM BEACH GARDENS</rptOwnerCity>
+            <rptOwnerState>FL</rptOwnerState>
+            <rptOwnerZipCode>33410</rptOwnerZipCode>
+            <rptOwnerStateDescription></rptOwnerStateDescription>
+        </reportingOwnerAddress>
+        <reportingOwnerRelationship>
+            <isDirector>0</isDirector>
+            <isOfficer>0</isOfficer>
+            <isTenPercentOwner>1</isTenPercentOwner>
+            <isOther>0</isOther>
+            <officerTitle></officerTitle>
+            <otherText></otherText>
+        </reportingOwnerRelationship>
+    </reportingOwner>
+
+    <aff10b5One>0</aff10b5One>
+
+    <nonDerivativeTable>
+        <nonDerivativeTransaction>
+            <securityTitle>
+                <value>Common Stock</value>
+            </securityTitle>
+            <transactionDate>
+                <value>2026-12-22</value>
+            </transactionDate>
+            <deemedExecutionDate></deemedExecutionDate>
+            <transactionCoding>
+                <transactionFormType>4</transactionFormType>
+                <transactionCode>P</transactionCode>
+                <equitySwapInvolved>0</equitySwapInvolved>
+                <footnoteId id="F1"/>
+            </transactionCoding>
+            <transactionTimeliness></transactionTimeliness>
+            <transactionAmounts>
+                <transactionShares>
+                    <value>2350766</value>
+                </transactionShares>
+                <transactionPricePerShare>
+                    <footnoteId id="F1"/>
+                </transactionPricePerShare>
+                <transactionAcquiredDisposedCode>
+                    <value>A</value>
+                </transactionAcquiredDisposedCode>
+            </transactionAmounts>
+            <postTransactionAmounts>
+                <sharesOwnedFollowingTransaction>
+                    <value>3594933</value>
+                    <footnoteId id="F2"/>
+                </sharesOwnedFollowingTransaction>
+            </postTransactionAmounts>
+            <ownershipNature>
+                <directOrIndirectOwnership>
+                    <value>D</value>
+                </directOrIndirectOwnership>
+            </ownershipNature>
+        </nonDerivativeTransaction>
+    </nonDerivativeTable>
+
+    <footnotes>
+        <footnote id="F1">On December 22, 2026, Great Elm Group, Inc. (&quot;GEG&quot;) acquired all of the remaining outstanding limited liability company interests of Great Elm Strategic Partnership I, LLC (&quot;GESP&quot;) and Prosper Peak Holdings, LLC (&quot;PPH&quot;) for an aggregate purchase price of $8,932,398, as a result of which GEG became the sole member of each of GESP and PPH, and may therefore be deemed to beneficially own the 1,378,260 shares of common stock of the Issuer held directly by GESP and the 972,506 shares of common stock of the Issuer held directly by PPH.</footnote>
+        <footnote id="F2">Includes shares of common stock of the Issuer held by GESP and PPH. GEG disclaims beneficial ownership of the reported securities, except to the extent of its pecuniary interest therein.</footnote>
+    </footnotes>
+
+    <ownerSignature>
+        <signatureName>/s/ Adam M. Kleinman, attorney-in-fact</signatureName>
+        <signatureDate>2026-12-23</signatureDate>
+    </ownerSignature>
+</ownershipDocument>
+</XML>
+</TEXT>
+</DOCUMENT>
+</SEC-DOCUMENT>
